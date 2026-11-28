@@ -1,6 +1,6 @@
 {
   "note": "archive/*.md 가 단일 출처 — 이 파일을 직접 편집하지 말 것.",
-  "checked_at": "2026-11-28",
+  "checked_at": "2026-11-29",
   "days": [
     {
       "date": "2026-11-27",
@@ -33,6 +33,18 @@
             "보고한 실험은 H200 1개 학습+7개 rollout을 썼다. 튜토리얼의 H200 2개·약 5시간·약 $50 안내는 별도 재현 구성으로, 보고 실험의 전체 비용이 아니다. 작은 수 정렬·공유 정책 사례이며 Claude·Codex 병렬 코딩의 정확도나 실제 비용 절감, 새 범용 swarm 제품 GA를 입증하지 않는다."
           ],
           "takeaway": "협력을 학습할 때 agent 수와 메시지·token·학습/평가 집합을 어떻게 구분할지 보여준다. 실제 업무에서는 단독 실행도 가능한 과제로 token·시간 budget을 맞춘 비교가 추가로 필요하다."
+        },
+        {
+          "title": "Nemotron 3.5 Parse 후속 공개 — 합성 데이터·미세조정 recipe·DFlash2 추론",
+          "category": "비전",
+          "url": "https://huggingface.co/blog/nvidia/building-on-nemotron-35-parse-open-data-fine-tunin",
+          "facts": [
+            "NVIDIA 팀은 11-26 기존 Nemotron 3.5 Parse에 이어 합성 학습 데이터 3종·SFT/RLVR recipe·DFlash2 speculator를 소개했다. 페이지 이미지에서 읽기 순서·content class·bounding box·표·차트 구조를 뽑아 RAG와 agent 입력으로 만드는 작업이다. 새 범용 Claude·Codex 모델 출시가 아니다.",
+            "공개 데이터는 Synthetic Charts V1 약 998만·Synthetic Tables V1 100만·OCR Synthetic Multilingual v2 약 790만 예제다. 세 데이터 카드의 라이선스는 CC BY 4.0이다. 데이터·정답·생성 및 학습 형식과 도메인별 verifier를 활용한 문서 미세조정 경로를 제공한다.",
+            "2,078개 ParseBench 페이지의 같은 채점·decode 설정으로 비교한 개발 checkpoint에서 SFT→GRPO의 점수는 66.24→71.38, 반복 판정 페이지는 126→29였다. 이는 최종 배포 모델의 leaderboard 점수나 환각 비율이 아니다. 별도 치과 합성 양식 256개·페이지당 8개 표본의 sampled pass@1은 SFT 95.85%·RLVR 96.58%이며 실제 임상 문서 정확도나 8회 중 하나라도 성공한 비율과 다르다.",
+            "H200 1개·BF16·같은 2,078페이지의 native single-pass 측정에서 DFlash2는 Parse 3.5 추측 디코딩 없음 대비 concurrency 1에서 7.62배·512에서 1.52배 throughput을 보고했다. 512일 때 13.48→20.44 pages/s다. 전처리·prefill·decode는 포함하지만 시작·이미지 로딩·warmup·직렬화·HTTP는 제외하고, concurrency별 가장 좋은 draft 길이를 썼다. crop 재처리·multi-pass 비용은 별도다. 측정 원문: https://huggingface.co/datasets/nvidia/Nemotron-Parse-Blog-Assets/blob/main/measurement-notes.md"
+          ],
+          "takeaway": "agent의 문서 읽기 경로를 도메인 데이터·정답 검사·추측 디코딩으로 개선하는 공개 사례다. 학습 checkpoint·합성 평가·추론 처리량·전체 요청 지연을 나눠 검증해야 실제 효과를 판단할 수 있다."
         }
       ]
     },
@@ -417,6 +429,18 @@
             "현재 본문의 별도 super-adapter 평가에서 thinking 기본 effort xhigh의 6개 하네스·평가 조합 평균 pass@1은 base 55.5%→63.5%였다. 같은 모델의 학습 전후 비교이며 Astra·Sol·Luna·Fable·Opus·Sonnet 직접 순위가 아니다. 병합 가중치를 Terminal-Bench에서 골라 해당 수치가 다소 낙관적일 수 있고 thinking off에서도 짧은 추론 같은 텍스트가 생겨 실제 무추론과 같다고 볼 수 없다는 한계를 저자가 명시했다."
           ],
           "takeaway": "하네스를 고정한 평가와 학습으로 정확도·도구 사용을 함께 개선하는 공개 기법이다. 낮은 token·tool 수를 전체 실행 비용·지연 절감률로 바꾸지 말고 대상 하네스의 별도 검증을 거쳐 적용해야 한다."
+        },
+        {
+          "title": "OpenResearch Intelligence Index — Opus·Astra·Sol의 연구 점수·토큰 비용·시간 비교",
+          "category": "연구",
+          "url": "https://www.alphaxiv.org/blog/introducing-openresearch-intelligence-index",
+          "facts": [
+            "alphaXiv는 11-20 연구 agent의 공개 복합 지수를 소개했다. 과학 실험 20개·post-training 6개·문헌 검색 45질문을 묶은 3개 task에 모델당 3회, 총 87 attempts를 수행한다. 과학 40%·학습 40%·문헌 20% 가중 합으로 단순 코딩 정답률이 아니다.",
+            "과학 과제는 CPU·8시간, post-training은 H100 1개·4시간·인터넷, 문헌은 지정 검색 도구만 허용한다. OpenResearch 환경 안에서 Anthropic은 Claude Code, OpenAI는 Codex, 나머지는 OpenCode를 사용하므로 모델과 하네스 조합의 평가다. 원래 Terminal-Bench-Science·PostTrainBench·PaperFindingBench 전체 순위와 직접 비교할 수 없다.",
+            "공식 표의 지수/attempt당 평균 API 비용/평균 경과 시간은 Opus 5.5 0.618/$16.46/153분, GPT-6 Astra 0.566/$22.44/94분, GPT-6.1 Sol 0.549/$3.83/106분이다. 비용은 모델 token의 API 정가만 포함해 GPU·도구·구독 비용과 다르며 본문의 전체 benchmark 비용과 attempt당 평균을 혼동하지 않는다. 점수가 높다는 것과 빠르거나 저렴하다는 것은 별개다.",
+            "Fable 5.1은 87회 중 74회만 완료한 0.511로 표시해 완주 모델과 같은 조건의 순위로 읽지 않는다. 표의 ±는 표준오차 1배이며 95% 신뢰구간이 아니다. 글은 effort flag별 결과를 공개하지 않아 low/mid/high/xhigh/max 값을 채울 수 없다. 최신 Astra/Sol 6.2·Fable 5.2·Luna·Sonnet의 전체 비교가 아니고 benchmark 소스 코드 공개도 발표 당시 추후 계획으로 명시했다."
+          ],
+          "takeaway": "이 연구 설정에서는 Opus가 높은 종합 점수, Sol이 낮은 token 비용, Astra가 더 짧은 평균 시간을 보인다. 실제 연구 업무의 비중·하네스·effort·GPU 비용을 맞춰 추가 검증할 때 참고할 수 있다."
         }
       ]
     },
