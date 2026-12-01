@@ -208,7 +208,30 @@
     <p class="subtitle">안을 들여다볼 수 있는가 — 겹쳐 담긴 개념을 풀어내기</p>
     <p class="dek">모델에게 "왜 그렇게 답했니"라고 물어 얻는 설명은 <strong>또 하나의 생성물</strong>이지 내부 과정의 기록이 아니다. 해석가능성은 가중치와 활성값을 직접 본다. 가장 큰 걸림돌은 <em>중첩</em>이었다 — 개념 수가 차원 수보다 많아 뉴런 하나에 여러 뜻이 겹쳐 담긴다. 희소 오토인코더가 이것을 펼쳐 놓는다.</p>
   </header>
-
+<!-- vision-reel:start -->
+<link rel="stylesheet" href="../vision-reels.css">
+<script src="../vision-reels.js?v=2" defer></script>
+<details class="vision-reel" id="video-explainer">
+  <summary><span>영상 기반 설명 보기</span><small>Grad-CAM · 2분 07초</small></summary>
+  <div class="vr-content">
+    <p class="vr-title">같은 사진에서 Grad-CAM은 어디를 강조할까?</p>
+    <div class="vr-layout">
+      <video controls playsinline preload="none" data-poster="../media/vision/gradcam-class-map/poster.jpg" width="720" height="1280"
+             aria-label="Grad-CAM 한국어 해설 영상" src="../media/vision/gradcam-class-map/video.mp4">
+        <track kind="captions" src="../media/vision/gradcam-class-map/ko.vtt" srclang="ko" label="한국어">
+        <a href="../media/vision/gradcam-class-map/video.mp4">영상 파일 열기</a>
+      </video>
+      <fieldset class="vr-demo"><legend>같은 합성 사진에서 설명할 클래스를 골라 보세요. 흰 원은 원래 7×14 지도에서 값이 가장 큰 칸의 중심입니다.</legend>
+        <input class="vr-choice vr-a" type="radio" name="vr-layer" id="vr-a" checked><label for="vr-a">줄무늬 고양이</label><input class="vr-choice vr-b" type="radio" name="vr-layer" id="vr-b"><label for="vr-b">에스프레소</label>
+        <div class="vr-view vr-view-a"><img width="660" height="430" loading="lazy" src="../media/vision/gradcam-class-map/view-a.jpg" alt="줄무늬 고양이 설명용 도식"><p>고양이 점수로 계산하면 왼쪽의 6행 2열에서 값이 가장 큽니다. 색의 밝기는 이 지도 안의 상대값입니다.</p></div><div class="vr-view vr-view-b"><img width="660" height="430" loading="lazy" src="../media/vision/gradcam-class-map/view-b.jpg" alt="에스프레소 설명용 도식"><p>에스프레소 점수로 계산하면 오른쪽의 3행 11열에서 값이 가장 큽니다. 두 지도의 색을 분류 확률로 비교할 수는 없습니다.</p></div>
+      </fieldset>
+    </div>
+    <div class="vr-links"><a href="../media/vision/gradcam-class-map/script.txt">시간표와 전체 대본</a>
+      <a href="https://openaccess.thecvf.com/content_iccv_2017/html/Selvaraju_Grad-CAM_Visual_Explanations_ICCV_2017_paper.html">Selvaraju 외 · ICCV 2017 · 식 1–2 · ResNet-18 재현</a>
+      <a href="../media/vision/gradcam-class-map/video.mp4" download>MP4 다운로드</a></div>
+  </div>
+</details>
+<!-- vision-reel:end -->
   <dl class="spec">
     <div><dt>보는 대상</dt><dd>가중치 · 활성값</dd></div>
     <div><dt>핵심 걸림돌</dt><dd>중첩 · 다의성</dd></div>

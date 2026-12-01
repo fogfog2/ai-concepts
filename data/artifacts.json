@@ -1263,7 +1263,7 @@
       ],
       "url": "docs/interpretability.html",
       "local": true,
-      "hasVideo": false
+      "hasVideo": true
     },
     {
       "title": "① Object Detection 계보",
