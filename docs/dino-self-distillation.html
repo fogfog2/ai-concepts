@@ -208,7 +208,30 @@
     <p class="subtitle">라벨 없이 배운 특징이 어떻게 기반 모델이 됐나</p>
     <p class="dek">교사가 학생 자신의 과거 평균인데도 학습이 무너지지 않는다. 센터링과 샤프닝이라는 <strong>반대 방향의 두 힘</strong>이 그것을 붙잡는다. 그렇게 배운 특징에서는 아무도 시키지 않은 <em>물체 경계</em>가 어텐션 맵에 떠오르고, 지금은 검출기와 깊이 추정이 그 위에 머리만 얹는다.</p>
   </header>
-
+<!-- vision-reel:start -->
+<link rel="stylesheet" href="../vision-reels.css">
+<script src="../vision-reels.js?v=2" defer></script>
+<details class="vision-reel" id="video-explainer">
+  <summary><span>영상 기반 설명 보기</span><small>DINOv3 · Gram anchoring · 1분 54초</small></summary>
+  <div class="vr-content">
+    <p class="vr-title">패치 벡터가 움직여도 장면의 관계는 보존될까?</p>
+    <div class="vr-layout">
+      <video controls playsinline preload="none" data-poster="../media/vision/dinov3-gram/poster.jpg" width="720" height="1280"
+             aria-label="DINOv3 · Gram anchoring 한국어 해설 영상" src="../media/vision/dinov3-gram/video.mp4">
+        <track kind="captions" src="../media/vision/dinov3-gram/ko.vtt" srclang="ko" label="한국어">
+        <a href="../media/vision/dinov3-gram/video.mp4">영상 파일 열기</a>
+      </video>
+      <fieldset class="vr-demo"><legend>같은 교사 특징에서 학생의 패치 벡터를 회전해 보세요.</legend>
+        <input class="vr-choice vr-a" type="radio" name="vr-layer" id="vr-a" checked><label for="vr-a">둘 다 회전</label><input class="vr-choice vr-b" type="radio" name="vr-layer" id="vr-b"><label for="vr-b">B만 회전</label>
+        <div class="vr-view vr-view-a"><img width="660" height="430" loading="lazy" src="../media/vision/dinov3-gram/view-a.jpg" alt="둘 다 회전 설명용 도식"><p>A와 B를 모두 60° 돌리면 두 벡터 사이 각은 60°입니다. 두 Gram 행렬은 같고 손실은 0입니다.</p></div><div class="vr-view vr-view-b"><img width="660" height="430" loading="lazy" src="../media/vision/dinov3-gram/view-b.jpg" alt="B만 회전 설명용 도식"><p>B만 60° 돌리면 학생의 끼인각은 120°입니다. 비대각 원소 두 개가 0.5에서 −0.5로 변해 제곱 차이의 합은 2입니다.</p></div>
+      </fieldset>
+    </div>
+    <div class="vr-links"><a href="../media/vision/dinov3-gram/script.txt">시간표와 전체 대본</a>
+      <a href="https://arxiv.org/abs/2508.10104">DINOv3 · 2025 · 절 4.2, 식 2</a>
+      <a href="../media/vision/dinov3-gram/video.mp4" download>MP4 다운로드</a></div>
+  </div>
+</details>
+<!-- vision-reel:end -->
   <dl class="spec">
     <div><dt>무엇인가</dt><dd>라벨 없는 자기증류</dd></div>
     <div><dt>붕괴 방지</dt><dd>센터링 + 샤프닝</dd></div>

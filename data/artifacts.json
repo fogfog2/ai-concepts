@@ -382,7 +382,7 @@
       ],
       "url": "docs/efficient-backbone.html",
       "local": true,
-      "hasVideo": false
+      "hasVideo": true
     },
     {
       "title": "Graph Neural Networks",
@@ -523,7 +523,7 @@
       ],
       "url": "docs/dino-self-distillation.html",
       "local": true,
-      "hasVideo": false
+      "hasVideo": true
     },
     {
       "title": "ControlNet",
@@ -744,7 +744,7 @@
       ],
       "url": "docs/flash-attention.html",
       "local": true,
-      "hasVideo": false
+      "hasVideo": true
     },
     {
       "title": "KV Cache & PagedAttention",
@@ -1106,7 +1106,7 @@
       ],
       "url": "docs/vision-language-models.html",
       "local": true,
-      "hasVideo": false
+      "hasVideo": true
     },
     {
       "title": "벡터 검색",
@@ -1502,7 +1502,7 @@
       ],
       "url": "docs/iou-losses.html",
       "local": true,
-      "hasVideo": false
+      "hasVideo": true
     },
     {
       "title": "NMS",

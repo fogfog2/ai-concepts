@@ -208,7 +208,30 @@
     <p class="subtitle">상자를 좌표가 아니라 겹침으로 배우기 — L1 에서 GIoU·DIoU·CIoU 까지</p>
     <p class="dek">검출기는 IoU 로 채점되는데 오래도록 L1 으로 학습됐다. 가르치는 자와 채점하는 자가 다르다는 뜻이다. IoU 를 그대로 손실로 쓰면 되지 않을까 — 그러면 <strong>겹치지 않는 구간에서 기울기가 통째로 사라진다.</strong> 그 평지를 기하로 메워 온 십 년의 기록이다.</p>
   </header>
-
+<!-- vision-reel:start -->
+<link rel="stylesheet" href="../vision-reels.css">
+<script src="../vision-reels.js?v=2" defer></script>
+<details class="vision-reel" id="video-explainer">
+  <summary><span>영상 기반 설명 보기</span><small>GIoU · 1분 37초</small></summary>
+  <div class="vr-content">
+    <p class="vr-title">두 상자가 겹치기 전에도 거리를 줄일 수 있을까?</p>
+    <div class="vr-layout">
+      <video controls playsinline preload="none" data-poster="../media/vision/giou-enclosure/poster.jpg" width="720" height="1280"
+             aria-label="GIoU 한국어 해설 영상" src="../media/vision/giou-enclosure/video.mp4">
+        <track kind="captions" src="../media/vision/giou-enclosure/ko.vtt" srclang="ko" label="한국어">
+        <a href="../media/vision/giou-enclosure/video.mp4">영상 파일 열기</a>
+      </video>
+      <fieldset class="vr-demo"><legend>크기가 같은 두 상자의 가장자리 사이 간격을 바꿔 보세요.</legend>
+        <input class="vr-choice vr-a" type="radio" name="vr-layer" id="vr-a" checked><label for="vr-a">간격 4칸</label><input class="vr-choice vr-b" type="radio" name="vr-layer" id="vr-b"><label for="vr-b">간격 1칸</label>
+        <div class="vr-view vr-view-a"><img width="660" height="430" loading="lazy" src="../media/vision/giou-enclosure/view-a.jpg" alt="간격 4칸 설명용 도식"><p>합집합 넓이는 8, 둘을 감싸는 직사각형 넓이는 16입니다. IoU는 0이고 GIoU는 −0.50입니다.</p></div><div class="vr-view vr-view-b"><img width="660" height="430" loading="lazy" src="../media/vision/giou-enclosure/view-b.jpg" alt="간격 1칸 설명용 도식"><p>합집합 넓이는 여전히 8이지만 둘을 감싸는 넓이는 10입니다. IoU는 0이고 GIoU는 −0.20입니다.</p></div>
+      </fieldset>
+    </div>
+    <div class="vr-links"><a href="../media/vision/giou-enclosure/script.txt">시간표와 전체 대본</a>
+      <a href="https://openaccess.thecvf.com/content_CVPR_2019/html/Rezatofighi_Generalized_Intersection_Over_Union_A_Metric_and_a_Loss_for_CVPR_2019_paper.html">GIoU · CVPR 2019 · 알고리즘 1</a>
+      <a href="../media/vision/giou-enclosure/video.mp4" download>MP4 다운로드</a></div>
+  </div>
+</details>
+<!-- vision-reel:end -->
   <dl class="spec">
     <div><dt>고치려는 것</dt><dd>손실 ≠ 평가 지표</dd></div>
     <div><dt>IoU 손실의 결함</dt><dd>비겹침 구간 기울기 0</dd></div>

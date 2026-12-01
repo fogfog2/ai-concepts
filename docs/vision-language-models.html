@@ -208,7 +208,30 @@
     <p class="subtitle">비교에서 생성으로 — CLIP 이 못 하던 것</p>
     <p class="dek">CLIP 은 이미지와 텍스트의 <strong>유사도</strong>만 잰다. 후보 목록이 있어야 고를 수 있고, "무엇이 보이는지 설명해라"에는 답하지 못한다. VLM 은 시각 인코더와 언어 모델을 이어 <em>텍스트를 생성</em>하게 만든다. 관건은 이미지를 <strong>토큰으로 어떻게 옮기느냐</strong>다.</p>
   </header>
-
+<!-- vision-reel:start -->
+<link rel="stylesheet" href="../vision-reels.css">
+<script src="../vision-reels.js?v=2" defer></script>
+<details class="vision-reel" id="video-explainer">
+  <summary><span>영상 기반 설명 보기</span><small>HAWK · 1분 48초</small></summary>
+  <div class="vr-content">
+    <p class="vr-title">그림을 읽는 헤드마다 한 표씩 주면 무엇을 놓칠까?</p>
+    <div class="vr-layout">
+      <video controls playsinline preload="none" data-poster="../media/vision/hawk-visual-tokens/poster.jpg" width="720" height="1280"
+             aria-label="HAWK 한국어 해설 영상" src="../media/vision/hawk-visual-tokens/video.mp4">
+        <track kind="captions" src="../media/vision/hawk-visual-tokens/ko.vtt" srclang="ko" label="한국어">
+        <a href="../media/vision/hawk-visual-tokens/video.mp4">영상 파일 열기</a>
+      </video>
+      <fieldset class="vr-demo"><legend>같은 네 패치에서 두 헤드의 점수를 합치는 방법을 바꿔 보세요.</legend>
+        <input class="vr-choice vr-a" type="radio" name="vr-layer" id="vr-a" checked><label for="vr-a">같은 가중치</label><input class="vr-choice vr-b" type="radio" name="vr-layer" id="vr-b"><label for="vr-b">중요도 가중치</label>
+        <div class="vr-view vr-view-a"><img width="660" height="430" loading="lazy" src="../media/vision/hawk-visual-tokens/view-a.jpg" alt="같은 가중치 설명용 도식"><p>헤드 점수를 반씩 반영하면 상위 두 패치는 B와 A입니다.</p></div><div class="vr-view vr-view-b"><img width="660" height="430" loading="lazy" src="../media/vision/hawk-visual-tokens/view-b.jpg" alt="중요도 가중치 설명용 도식"><p>합성 중요도 0.8과 0.2를 쓰면 A와 C가 남습니다. 고정된 두 자리 중 한 자리가 달라집니다.</p></div>
+      </fieldset>
+    </div>
+    <div class="vr-links"><a href="../media/vision/hawk-visual-tokens/script.txt">시간표와 전체 대본</a>
+      <a href="https://openaccess.thecvf.com/content/CVPR2026/html/Zhu_HAWK_Head_Importance-Aware_Visual_Token_Pruning_in_Multimodal_Models_CVPR_2026_paper.html">HAWK · CVPR 2026 · 식 3–7, 표 1</a>
+      <a href="../media/vision/hawk-visual-tokens/video.mp4" download>MP4 다운로드</a></div>
+  </div>
+</details>
+<!-- vision-reel:end -->
   <dl class="spec">
     <div><dt>CLIP 과 차이</dt><dd>판별 → 생성</dd></div>
     <div><dt>구조</dt><dd>인코더 + 커넥터 + LM</dd></div>
