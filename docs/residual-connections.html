@@ -208,7 +208,30 @@
     <p class="subtitle">깊이를 가능하게 만든 한 줄의 덧셈 — ResNet 에서 잔차 스트림까지</p>
     <p class="dek">층을 더 쌓았더니 <strong>학습</strong> 오차가 올라갔다. 과적합이 아니라 최적화의 실패였다. 해법은 층이 사상을 직접 배우게 하는 대신 <strong>입력을 그대로 더해 두고 차이만 배우게</strong> 하는 것이었다. 다만 그것만으로는 이번엔 기울기가 터진다 — 직접 재 보면 130층에서 5.06e21 이다. 그 절반의 이야기까지 함께 적는다.</p>
   </header>
-
+<!-- vision-reel:start -->
+<link rel="stylesheet" href="../vision-reels.css">
+<script src="../vision-reels.js?v=2" defer></script>
+<details class="vision-reel" id="video-explainer">
+  <summary><span>영상 기반 설명 보기</span><small>ResNet · 잔차 연결 · 1분 37초</small></summary>
+  <div class="vr-content">
+    <p class="vr-title">ResNet에서 지름길을 끄면 무엇이 사라질까?</p>
+    <div class="vr-layout">
+      <video controls playsinline preload="none" data-poster="../media/vision/resnet-skip/poster.jpg" width="720" height="1280"
+             aria-label="ResNet · 잔차 연결 한국어 해설 영상" src="../media/vision/resnet-skip/video.mp4">
+        <track kind="captions" src="../media/vision/resnet-skip/ko.vtt" srclang="ko" label="한국어">
+        <a href="../media/vision/resnet-skip/video.mp4">영상 파일 열기</a>
+      </video>
+      <fieldset class="vr-demo"><legend>같은 블록의 같은 채널에서 지름길을 켜거나 꺼 보세요. 원은 두 지도에서 동일한 위치입니다.</legend>
+        <input class="vr-choice vr-a" type="radio" name="vr-layer" id="vr-a" checked><label for="vr-a">지름길 켜기</label><input class="vr-choice vr-b" type="radio" name="vr-layer" id="vr-b"><label for="vr-b">지름길 끄기</label>
+        <div class="vr-view vr-view-a"><img width="660" height="430" loading="lazy" src="../media/vision/resnet-skip/view-a.jpg" alt="지름길 켜기 설명용 도식"><p>입력과 잔차를 더하면 표시한 칸에 3.03이 남습니다. 두 지도는 같은 색 척도를 씁니다.</p></div><div class="vr-view vr-view-b"><img width="660" height="430" loading="lazy" src="../media/vision/resnet-skip/view-b.jpg" alt="지름길 끄기 설명용 도식"><p>같은 칸의 잔차는 −0.50입니다. 입력을 더하지 않으면 ReLU를 지난 값이 0이 됩니다.</p></div>
+      </fieldset>
+    </div>
+    <div class="vr-links"><a href="../media/vision/resnet-skip/script.txt">시간표와 전체 대본</a>
+      <a href="https://openaccess.thecvf.com/content_cvpr_2016/html/He_Deep_Residual_Learning_CVPR_2016_paper.html">He 외 · CVPR 2016 · 식 1 / ResNet-18 실행</a>
+      <a href="../media/vision/resnet-skip/video.mp4" download>MP4 다운로드</a></div>
+  </div>
+</details>
+<!-- vision-reel:end -->
   <dl class="spec">
     <div><dt>고치려는 것</dt><dd>깊이의 퇴화 (학습 오차 증가)</dd></div>
     <div><dt>바꾸는 것</dt><dd>블록의 기본값 = 항등</dd></div>

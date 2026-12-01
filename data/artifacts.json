@@ -241,7 +241,7 @@
       ],
       "url": "docs/residual-connections.html",
       "local": true,
-      "hasVideo": false
+      "hasVideo": true
     },
     {
       "title": "Transformer",
