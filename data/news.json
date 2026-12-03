@@ -1,7 +1,72 @@
 {
   "note": "archive/*.md 가 단일 출처 — 이 파일을 직접 편집하지 말 것.",
-  "checked_at": "2026-12-03",
+  "checked_at": "2026-12-04",
   "days": [
+    {
+      "date": "2026-12-03",
+      "items": [
+        {
+          "title": "Claude Code 2.1.335·336 안정판 — harness 점검·조직 설정과 장기 세션 복구",
+          "category": "도구",
+          "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.336",
+          "facts": [
+            "12월 3일 00:17:36 UTC의 2.1.335와 20:16:11 UTC의 2.1.336을 안정판으로 배포했다. 335의 /claude-api harness-audit는 이전 모델에 맞춘 loop 한도·subagent·context 관리·주입 지침 등 agent harness 코드를 찾아 수정안을 diff로 제안한다.",
+            "335는 유료 plan에서 claude mcp add --web으로 원격 MCP를 claude.ai connector에 추가하는 기능과 Linux desktop 연결을 추가했다. 336은 Enterprise Admin Console의 hook·status line·cloud base URL 설정과 Bedrock proxy의 IdP 로그인을 지원한다. proxy 로그인은 관리자의 callback 등록이 선행돼야 한다.",
+            "336은 Remote Control에서 in-process teammate의 승인 요청에 답할 수 있게 했다. 중단한 background turn이 재시작 뒤 작업을 반복하거나, 완료한 tool call이 큰 transcript에서 승인 응답 중복으로 다시 실행되던 문제도 수정했다.",
+            "느린 git 때문에 subagent·/clear의 첫 요청이 30초 지연되거나 worktree 종료가 최대 10분 멈추던 문제, 일부 HTTP MCP 도구 표시가 최대 25초 늦던 문제를 수정했다. 335에서 생긴 무응답 회귀도 고쳤다. 이는 특정 정체 수정이며 모델 추론 속도의 보편적인 개선률이 아니다."
+          ],
+          "takeaway": "Claude Code를 여러 agent·MCP·조직 gateway와 함께 쓰는 팀에 유용한 안정성 업데이트다. harness-audit의 제안은 코드 검토 후 적용하고, 이전 모델의 제약을 최신 모델에도 그대로 강제하는지 살펴볼 수 있다."
+        },
+        {
+          "title": "Anthropic 공식 Terraform provider 공개 베타 — agent·조직 자원을 코드로 관리",
+          "category": "도구",
+          "url": "https://platform.claude.com/docs/en/release-notes/overview#december-3-2026",
+          "facts": [
+            "12월 3일 Claude Platform 변경 이력이 Terraform provider beta 출시를 공지했다. 공식 source 주소는 anthropics/anthropic이며 공개 GitHub 저장소도 public beta·호환성 파괴 가능성을 명시한다. 유사 이름의 타 namespace provider와 구분해야 한다.",
+            "workspace·service account·Workload Identity Federation issuer/rule 등 조직 자원과 Managed Agents의 agent·environment·vault·skill 등을 관리한다. 변경을 Terraform plan·리뷰·apply 흐름에 넣을 수 있다.",
+            "플랫폼별 자원 범위는 다르다. Claude Platform on AWS·Anthropic 운영 Google Cloud 경로는 각 지원 목록을 따르고, Bedrock Managed Agents에서는 agent·memory store·memory의 별도 자원을 사용한다. 모든 플랫폼에서 같은 자원을 지원하는 것은 아니다.",
+            "Claude API의 provider는 organization_id로 자격 증명 소속을 검증하고, cloud 경로는 workspace_id와 해당 cloud IAM을 사용한다. 베타 중 resource 인수가 바뀔 수 있어 lock file 고정이 권장된다. provider 자체는 모델의 비용·effort·성능을 바꾸는 기능이 아니다."
+          ],
+          "takeaway": "콘솔에서 수동으로 바꾸던 agent·조직 설정을 재현하고 검토할 수 있게 됐다. 먼저 해당 cloud의 지원 자원·인증 범위를 확인한 뒤 버전을 고정해 도입하는 편이 좋다."
+        },
+        {
+          "title": "Gemini Interactions 공개 Preview — 캐시를 유지하며 지침·함수 도구를 중간 갱신",
+          "category": "도구",
+          "url": "https://aistudio.google.com/docs/changelog#12-03-2026",
+          "facts": [
+            "Google은 12월 3일 v1beta Interactions API의 system_input을 공개 Preview로 추가했다. Gemini 4 Carbon·Neon·Hydrogen의 model interaction을 지원하며 agent interaction·generateContent에는 적용되지 않는다.",
+            "새 규칙을 대화에 추가하거나 added_tools·removed_tools로 함수 도구를 갱신하면서 앞선 prompt cache를 유지한다. 이전 지침은 삭제·교체되지 않고 계속 context에 남으며 충돌 시 최근 지침을 우선하므로, 규칙 철회 시 무엇을 바꿨는지 명시해야 한다.",
+            "system_input은 user_input 바로 앞에 turn당 최대 하나를 보내야 한다. 단독 전송·function_result를 돌려주는 도구 실행 loop 중 삽입은 400 오류다. 도구 변경이 없으면 text content도 필요하다.",
+            "후속 turn에도 최초 tools 목록은 그대로 보내야 한다. added_tools로 넣은 활성 함수를 최상위 tools에 다시 선언하면 400이며, tool_choice는 최초 tools에만 적용돼 중간 추가 도구까지 통제하지 않는다. API 표면은 정식 제공 전 바뀔 수 있다."
+          ],
+          "takeaway": "OAuth 완료 뒤 기능을 열거나 세션 중 예산·지역 규칙을 추가할 때 전체 이력을 다시 처리하는 부담을 줄일 수 있다. 비용 절감률이 고정된 기능은 아니며 도구 활성화·회수와 호출 정책을 별도로 점검해야 한다."
+        },
+        {
+          "title": "VisionPsy2 공개 — 850M·490M 온디바이스 VLM의 속도·메모리 측정 조건",
+          "category": "비전",
+          "url": "https://huggingface.co/blog/qvac/visionpsy2-blog",
+          "facts": [
+            "Tether AI Research는 12월 3일 VisionPsy2-850M·490M과 GGUF 가중치, 배포 코드를 공개했다. 문서·OCR·이미지 이해와 다중 이미지·다중 turn을 겨냥하며, 490M은 depth·MLP width·vocabulary pruning 뒤 증류 기반 복구로 압축했다.",
+            "저자 내부 26개 multimodal benchmark 평균은 850M 69.30·490M 60.98이다. 같은 harness·prompt·설정의 non-thinking 평가이며 MME Perception/Cognition을 각각 절반 가중했다. '4B 미만 최고'는 이 글에서 평가한 비교군 안의 주장이다.",
+            "모바일 실험은 Galaxy S26+·llama.cpp Q4_0 GGUF·512×512 이미지 한 장 조건이다. 응답 시간은 첫 token 시간 + 128/decode throughput으로 계산했으며 peak RSS로 메모리를 측정했다. 850M 약 4초 미만·1.2GB, 490M 2.9초·0.8GB는 이 조건의 저자 수치다.",
+            "AlignEval은 자체 3,262문항·Qwen3.6-27B judge 평가다. 일반적인 독립 안전 인증이나 최신 Claude·Codex agent의 코딩·장기 작업 비교 결과가 아니며, 다른 기기·이미지 수·양자화에서는 지연과 메모리가 달라질 수 있다."
+          ],
+          "takeaway": "클라우드 호출 없이 이미지·문서를 처리할 작은 모델 후보가 늘었다. 휴대폰 배포 시 parameter 수만 보지 말고 실제 양자화·입력 크기·출력 길이와 메모리를 같은 조건에서 비교할 만하다."
+        },
+        {
+          "title": "Datacurve 장기 코딩 RL 연구 — 256k context의 학습·추론 오차와 일반화 한계",
+          "category": "연구",
+          "url": "https://datacurve.ai/research/scaling-rl-long-horizons",
+          "facts": [
+            "Datacurve는 12월 3일 Qwen3.8-Flash-Next 176B를 256,000 context·128 H200으로 fine-tuning한 연구를 공개했다. 비교적 쉬운 자체 소프트웨어 과제 부분집합에서 장기 RL infrastructure를 검증한 사례이며 상용 Claude·Codex의 새 모델 출시가 아니다.",
+            "학습과 rollout을 겹치되 policy 지연을 한 update로 제한하는 one-step asynchronous 방식을 사용했다. 대기 GPU를 다음 batch 준비에 활용하고, 실패한 episode 복구·LoRA serving·expert 경로 replay 등을 다뤄 학습 처리량과 실험 신뢰성을 개선한다.",
+            "bf16 가중치에 작은 LoRA 차이를 매 sync마다 누적 병합하자 약 78%의 adapter parameter update가 serving weight를 바꾸지 못했다고 보고했다. 저장한 base에서 재구성하고 fp16 kernel을 적용하는 등 학습/추론의 수치 차이를 줄였으며, 이 비율이 전체 task 실패율을 뜻하지는 않는다.",
+            "평가는 자체 held-out 128개·공개 DeepSWE 113개·학습에 없던 150개 저장소의 164개 과제에서 과제당 8회 시도했다. 새 저장소 pass@1은 27 step 동안 약 34%→42%였지만 개선은 원래 어느 정도 풀던 과제에 집중됐다. 형식·tool call 오류 감소와 새 문제 해결 능력, pass@1과 8회 중 한 번 성공을 구분해야 한다."
+          ],
+          "takeaway": "긴 코딩 agent를 학습할 때 context 확대만큼 rollout 복구와 policy·수치 일치가 중요하다는 사례다. 성능 향상 여부는 미학습 저장소·난도별 일반화까지 확인해야 하며 Claude·Codex effort 순위로 환산할 수 없다."
+        }
+      ]
+    },
     {
       "date": "2026-12-02",
       "items": [
@@ -40,6 +105,30 @@
             "각각 이전 Live·Translate 모델과 토큰 단가가 같다. Live 유료 음성 입력/출력은 100만 토큰당 $3/$12, Translate는 $3.50/$21이다. 모델·도구 요청량이 달라지면 총비용은 달라지며, Search Live의 수주간 rollout·12월 10일 안경 출시는 API 출시와 별개다."
           ],
           "takeaway": "음성 agent는 빠른 기본 대화와 복잡한 비동기 추론을 같은 endpoint에서 선택할 수 있다. 첫 음성 지연 개선을 모든 high 추론·전체 작업 완료 시간의 동일한 속도 개선으로 적용하지 않아야 한다."
+        },
+        {
+          "title": "Codex 구형 모델 선택 종료 — 기존 thread 유지와 12월 23일 자동 전환을 구분",
+          "category": "모델",
+          "url": "https://learn.chatgpt.com/docs/changelog",
+          "facts": [
+            "OpenAI의 12월 2일 Codex 변경 이력은 대부분 사용자의 model picker에서 GPT-5.6 Sol·GPT-5.6 Terra를 제거했다고 명시한다. 앞서 공지한 장래 지원 종료 일정과 별개로 실제 선택 화면에 적용된 후속 변경이다.",
+            "기존 thread에서는 계속 작업할 수 있다. 12월 23일부터 영향받는 thread에 다음 메시지를 보낼 때 GPT-5.6 Sol은 GPT-6.2 Sol, GPT-5.6 Terra는 GPT-6.1 Terra로 자동 전환할 예정이다.",
+            "11월 23일 모델 release notes는 GPT-5.6 Luna가 Work·Codex에 남고, Sol의 Daybreak Blue 및 UAE inference residency의 Terra 접근 예외가 있음을 안내했다. 새 Codex 공지도 '대부분 사용자' 범위이므로 전 플랫폼·모든 계정 즉시 종료로 쓰지 않는다.",
+            "이번 글은 제품 내 선택·기존 thread 이행 공지다. OpenAI API endpoint 전체 중단, 새 6.2 모델 출시, 같은 effort에서 성능·비용이 일정하게 변한다는 측정 결과와는 구분된다."
+          ],
+          "takeaway": "기존 작업을 이어가더라도 12월 23일 이후 실제 모델이 바뀔 수 있다. 재현성에 민감한 코딩 작업은 모델명과 effort를 함께 기록하고 자동 전환 후 도구 동작·비용·결과를 다시 확인할 필요가 있다."
+        },
+        {
+          "title": "MolmoWeb 2 공개 — RL로 개선한 시각 웹 agent와 구형 Opus 비교의 범위",
+          "category": "비전",
+          "url": "https://allenai.org/blog/molmoweb2",
+          "facts": [
+            "Ai2는 12월 2일 Qwen3.5 기반 MolmoWeb 2를 세 크기(4B부터 27B)로 공개했다. 가중치·학습 데이터·생성 pipeline·학습 코드·평가 harness를 제공하며 화면을 보고 장기 browsing 작업을 수행한다.",
+            "두 단계 SFT 뒤 live website에서 RL했다. 27B의 Online-Mind2Web 성공률은 SFT 64.8%→RL 75.3%, Odysseys 완전 성공률은 37.8%→46.0%라는 저자 평가다. 비동기 RL 학습 step의 약 3배 가속을 사용자 browsing 완료 속도로 해석하면 안 된다.",
+            "Online-Mind2Web 최종 평가는 GPT-6 Luna judge를 사용했다. 본문 비교의 Claude는 Opus 4.6(65.8%)이며, Odysseys 비교도 구형 Opus 4.6의 보고치 44.5%다. 최신 Fable·Opus·Sonnet 또는 Astra·Sol·Luna effort별 동등 비교가 아니다.",
+            "4K one-step 거절 예제를 추가하자 WebTailBench-Refusals의 유해 요청 거절률은 61.9%→95.5%로 올라 RL 뒤에도 유지됐다. 이는 해당 시험의 거절률이지 전체 task 정확도나 prompt injection 면역률이 아니다. 저자도 live site 변화와 judge·평가 setup 차이를 한계로 설명한다."
+          ],
+          "takeaway": "공개 recipe로 특정 사이트·업무의 시각 agent를 학습·평가할 선택지가 늘었다. 업무 성공률과 위험 요청 거절률을 따로 측정하고, 과거 Claude 결과를 최신 제품보다 우수하다는 순위로 사용하지 않아야 한다."
         }
       ]
     },
@@ -1924,59 +2013,6 @@
             "공식 Workspace 공지는 Rapid·Scheduled Release 모두 현재 제공이며, Gemini 앱을 사용할 수 있는 모든 연령·지원 언어의 Workspace·Workspace Individual·개인 Google 계정을 대상으로 안내한다. 기능별 별도 관리자 스위치는 없고 조직의 Gemini 앱 접근 설정은 유지된다."
           ],
           "takeaway": "자료 작성·검토·편집을 대화에서 실제 파일로 이어가는 전환 단계가 줄어든다. 업무 도입 시 지원되는 형식과 웹·모바일 범위를 구분해 확인할 수 있다."
-        }
-      ]
-    },
-    {
-      "date": "2026-10-28",
-      "items": [
-        {
-          "title": "Copilot 클라우드 경험 정식 제공 — 기기 간 세션 이어쓰기·Actions 자원 공유",
-          "category": "도구",
-          "url": "https://github.blog/changelog/2026-10-28-work-from-anywhere-with-a-new-connected-copilot-cloud-experience/",
-          "facts": [
-            "GitHub는 10월 28일 유료 Copilot 플랜에 연결된 클라우드 경험과 클라우드 샌드박스를 정식 제공하고 순차 배포한다고 발표했다. 웹·모바일·Copilot 앱·CLI·VS Code·Slack·Teams에서 같은 세션을 이어갈 수 있다. Copilot Free의 기존 Chat 제공과 새 유료 경험은 구분한다.",
-            "기본 실행 환경은 GitHub 관리형 샌드박스이며 종료 때 snapshot을 저장해 다른 화면에서 재개한다. Skills·커넥터·MCP로 작업 맥락을 더하고 조직 정책·도구 승인·MCP 허용 목록을 적용한다. 저장소 쓰기 권한이 없으면 해당 저장소에서는 읽기 전용이라고 안내한다.",
-            "플랜에 포함된 Actions 컴퓨팅 혜택은 고정 표준 러너 분에서 같은 가치의 달러 기준 공유 풀로 바뀌며 표준 러너·클라우드 샌드박스, Team·Enterprise Cloud의 더 큰 호스팅 러너에 쓸 수 있다. 제품별 계측·요율은 유지되고 비싼 실행 자원은 풀을 더 빨리 소모한다. 포함 금액 자체의 증가나 모델 토큰 단가 인하 발표가 아니다.",
-            "발표문은 클라우드 샌드박스 과금을 2026년 11월부터 시작하고 포함 Actions 혜택에서 차감한다고 명시하지만 정확한 시작 일자는 적지 않는다. 11월 1일 일괄 청구가 이미 실행됐다고 확정하지 않는다. 기존 Foundry Copilot 하네스 공개 미리보기와도 다른 제품의 정식 제공이다."
-          ],
-          "takeaway": "Claude·Codex와 클라우드 작업을 비교할 때 세션 재개·조직 권한 외에 추론과 별도의 샌드박스 자원 소모도 확인해야 한다. 빌드와 에이전트가 공유 혜택을 함께 쓰므로 실제 사용량·예산을 맞춰 비교할 수 있다."
-        },
-        {
-          "title": "Gemini 4 Carbon 발표 — 사이버 방어 중심 제한 접근, 일반 공개는 추후",
-          "category": "모델",
-          "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-carbon/",
-          "facts": [
-            "Google은 10월 28일 장기 에이전트 작업·소프트웨어 개발·사이버 방어를 겨냥한 Gemini 4 Carbon을 발표했다. 발표 당시 일부 사이버 방어 조직부터 주중 제공하고 Fairwind의 신뢰된 파트너로 확대할 계획이며, 일반 개발자·기업·소비자 대상 제품 제공은 추후라고 설명했다.",
-            "SEC-bench Pro 88.2%·ExploitGym 54.8%·CWE-bench 71.0%를 제시했다. 이는 Google이 공개한 평가 결과이며 해당 사이버 벤치마크는 guardrail 없이 평가했다고 명시한다. 외부 벤치마크를 썼다는 사실을 독립 제3자 재측정이나 실제 서비스의 동일 조건 성능 보장과 혼동하지 않는다.",
-            "출시 시 도입 가격으로 100만 토큰당 입력 $2·출력 $10과 캐시 입력 95% 할인을 예고했다. 각주상 도입 기간이 끝나면 입력 $4·출력 $20이 적용된다. 일반 고객이 지금 이 단가로 API를 호출할 수 있다는 발표가 아니며 도입 가격을 영구 요율로 쓰지 않는다.",
-            "Carbon의 공급사 평가를 기존 Claude·Codex의 독립 벤치마크 스냅샷에 합산하지 않았다. 모델·하네스·effort·보호 장치가 다른 결과를 같은 설정의 우열로 해석하지 않는다."
-          ],
-          "takeaway": "장기 코딩·보안 에이전트의 비교 후보가 늘었지만 현재 접근 자격과 출시 후 요율을 확인해야 한다. 일반 이용 가능 시점과 독립 평가가 확보되면 같은 조건으로 비교할 수 있다."
-        },
-        {
-          "title": "OpenAI, 적격 Pro·Business에 API 크레딧 혜택 — Codex 사용량과 별도",
-          "category": "도구",
-          "url": "https://help.openai.com/en/articles/20001626-api-credits-benefit-for-eligible-chatgpt-subscriptions",
-          "facts": [
-            "OpenAI는 10월 28일 API 변경 기록과 ChatGPT 릴리스 노트에서 적격 유료 Pro·Business의 API 크레딧 혜택을 발표했다. 본인이 소유한 API 조직 하나에 연결해 활성화하며, 로그인한 Codex·ChatGPT 사용 한도가 늘어나는 혜택과 다르다. API 키를 통한 Codex 사용에도 적용되지 않는다고 안내한다.",
-            "월 결제 기간 전체 기준 Pro 100·200·500 티어는 각각 $100·$200·$500다. Business는 유료 Standard 좌석당 $20·Premium당 $100을 합산하되 워크스페이스 월 최대 $500이며, 연간 선결제는 연 최대 $6,000 조건이다. 첫 지급은 남은 결제 기간에 따라 비례 계산한다.",
-            "적격 유료 구독이 최소 7일 활성 상태여야 하고 동일 이메일·양쪽 소유 권한·조직 연결 조건을 충족해야 한다. Plus·무료 체험은 대상이 아니며 Enterprise·Edu·기존 Codex 좌석도 적격으로 안내되지 않는다. 국가·제공 집단에 따른 노출 차이가 있어 실제 혜택과 지급을 확인해야 한다.",
-            "미사용 크레딧은 결제 주기 말 만료돼 이월되지 않으며 API 요율·요청/토큰 한도는 유지된다. API 과금과 구독 과금도 별도다."
-          ],
-          "takeaway": "API로 에이전트나 도구를 만드는 이용자는 실험 예산을 줄일 수 있지만, Codex 구독 작업이나 API 키 Codex 실행 비용까지 무료라고 가정하면 안 된다. 실제 지급액·대상 조직·만료와 API 사용 범위를 확인해야 한다."
-        },
-        {
-          "title": "Microsoft Copilot 하네스, Foundry Agent Service 공개 미리보기",
-          "category": "도구",
-          "url": "https://devblogs.microsoft.com/foundry/microsoft-copilot-harness-in-foundry/",
-          "facts": [
-            "Microsoft는 10월 28일 Foundry Agent Service의 Copilot 하네스 공개 미리보기를 발표했다. Microsoft·GitHub의 여러 Copilot 제품에 쓰는 실행 기반을 관리형 서비스로 제공하는 변화이며 새 모델 발표는 아니다. 함께 발표한 hosted agents의 장기 실행 복원력 정식 제공과 하네스 미리보기를 구분한다.",
-            "Microsoft가 에이전트 루프·샌드박스를 운영하고 개발자는 지식·절차·스킬·도구와 지원 모델을 선택한다. 재사용 스킬, 인증·승인을 명시한 MCP 도구, 파일·코드 실행과 제한된 하위 작업 위임, 소스 관리 가능한 에이전트 정의를 묶는다. 공급사의 성능·효율 주장을 독립 모델 벤치마크와 합산하지 않는다.",
-            "미리보기에서는 에이전트 생성 시 하네스를 선택하며 생성 후 하네스 전환은 아직 지원하지 않는다. 기존 에이전트는 바뀌지 않고 실행 환경의 CPU·메모리·유휴 설정은 Foundry가 관리한다. 지역·모델·도구 지원 한도도 별도로 확인해야 한다.",
-            "하네스 실행 사용료는 2026년 12월 1일부터 소비량 기준으로 부과할 예정이다. 그 전에도 모델 추론·별도 과금 도구·연결 서비스는 과금 대상이다. 공지 기준 샌드박스는 vCPU 시간당 $0.0994·GiB 시간당 $0.0118이며 지역·계약에 따라 달라질 수 있다."
-          ],
-          "takeaway": "여러 모델을 같은 실행 기반에서 평가·운영하는 관리형 선택지가 늘었다. Claude·Codex 도구와 비교할 때 모델·effort 외에 하네스·도구 권한·샌드박스 비용과 복구 조건을 함께 비교해야 한다."
         }
       ]
     }
