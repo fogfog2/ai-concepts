@@ -209,12 +209,13 @@
     <p class="dek">학습된 신경망은 가중치의 80~90%를 잘라내도 정확도를 유지한다. 그런데 <strong>90%를 잘라도 대개 전혀 빨라지지 않는다</strong> — GPU에게 0을 곱하는 비용과 다른 수를 곱하는 비용이 같기 때문이다. 자유롭게 자를수록 정확도는 지키지만 느리고, 규칙적으로 자를수록 빠르지만 손실이 크다.</p>
   </header>
 <!-- vision-reel:start -->
-<link rel="stylesheet" href="../vision-reels.css">
-<script src="../vision-reels.js?v=2" defer></script>
+<link rel="stylesheet" href="../vision-reels.css?v=3">
+<script src="../vision-reels.js?v=3" defer></script>
 <details class="vision-reel" id="video-explainer">
   <summary><span>영상 기반 설명 보기</span><small>NuWa · 1분 51초</small></summary>
   <div class="vr-content">
     <p class="vr-title">두 종류만 구별할 기기에 어떤 ViT를 남길까?</p>
+    <p><strong>제작 방식</strong> · Remotion으로 대본의 도식과 애니메이션을 그리고 한국어 해설과 자막을 붙였습니다.</p>
     <div class="vr-layout">
       <video controls playsinline preload="none" data-poster="../media/vision/nuwa-vit/poster.jpg" width="720" height="1280"
              aria-label="NuWa 한국어 해설 영상" src="../media/vision/nuwa-vit/video.mp4">
@@ -226,11 +227,17 @@
         <div class="vr-view vr-view-a"><img width="660" height="430" loading="lazy" src="../media/vision/nuwa-vit/view-a.jpg" alt="모든 채널 설명용 도식"><p>설명용 MLP의 여섯 중간 채널이 다음 선형층에 모두 연결됩니다.</p></div><div class="vr-view vr-view-b"><img width="660" height="430" loading="lazy" src="../media/vision/nuwa-vit/view-b.jpg" alt="마스크 적용 설명용 도식"><p>예시 마스크가 둘째와 다섯째 채널을 제거합니다. 남은 네 채널은 두 선형층 사이에 연결됩니다.</p></div>
       </fieldset>
     </div>
-    <div class="vr-links"><a href="../media/vision/nuwa-vit/script.txt">시간표와 전체 대본</a>
+    <div class="vr-votes" role="group" aria-label="내 영상 평가" data-video-id="nuwa-vit/video.mp4">
+      <button type="button" data-vote="like" aria-pressed="false">좋아요</button>
+      <button type="button" data-vote="dislike" aria-pressed="false">싫어요</button>
+      <span role="status"></span></div>
+    <div class="vr-links"><a href="../videos.html">영상 보관함에서 내 평가 보기</a>
+      <a href="../media/vision/nuwa-vit/script.txt">시간표와 전체 대본</a>
       <a href="https://openaccess.thecvf.com/content/CVPR2026/html/Wei_NuWa_Deriving_Lightweight_Class-Specific_Vision_Transformers_for_Edge_Devices_CVPR_2026_paper.html">NuWa · CVPR 2026 · 표 3</a>
       <a href="../media/vision/nuwa-vit/video.mp4" download>MP4 다운로드</a></div>
   </div>
 </details>
+
 <!-- vision-reel:end -->
   <dl class="spec">
     <div><dt>가장 단순한 기준</dt><dd>가중치 크기</dd></div>

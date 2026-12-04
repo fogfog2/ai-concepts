@@ -209,12 +209,13 @@
     <p class="dek">표준 합성곱은 <strong>공간과 채널을 동시에</strong> 섞는다. 둘을 분리하면 연산량이 대략 <code>1/C + 1/k²</code> 로 줄어든다 — 3×3 이면 8~9배다. 그런데 실측하면 그만큼 빨라지지 않는다. FLOPs 는 곱셈만 세고 <em>메모리 이동</em>을 세지 않기 때문이다.</p>
   </header>
 <!-- vision-reel:start -->
-<link rel="stylesheet" href="../vision-reels.css">
-<script src="../vision-reels.js?v=2" defer></script>
+<link rel="stylesheet" href="../vision-reels.css?v=3">
+<script src="../vision-reels.js?v=3" defer></script>
 <details class="vision-reel" id="video-explainer">
   <summary><span>영상 기반 설명 보기</span><small>MobileNetV4 · UIB · 1분 43초</small></summary>
   <div class="vr-content">
     <p class="vr-title">모바일 합성곱은 채널을 늘리기 전과 후, 어디에 둘까?</p>
+    <p><strong>제작 방식</strong> · Remotion으로 대본의 도식과 애니메이션을 그리고 한국어 해설과 자막을 붙였습니다.</p>
     <div class="vr-layout">
       <video controls playsinline preload="none" data-poster="../media/vision/mobilenetv4-uib/poster.jpg" width="720" height="1280"
              aria-label="MobileNetV4 · UIB 한국어 해설 영상" src="../media/vision/mobilenetv4-uib/video.mp4">
@@ -226,11 +227,17 @@
         <div class="vr-view vr-view-a"><img width="660" height="430" loading="lazy" src="../media/vision/mobilenetv4-uib/view-a.jpg" alt="확장 후만 설명용 도식"><p>스트라이드 1에서 3×3 공간 합성곱 한 번을 거치면 중앙 출력의 이론적 수용 영역은 3×3입니다.</p></div><div class="vr-view vr-view-b"><img width="660" height="430" loading="lazy" src="../media/vision/mobilenetv4-uib/view-b.jpg" alt="확장 전후 설명용 도식"><p>확장 전후에 3×3 공간 합성곱을 두면 같은 중앙 출력에 이론적으로 5×5 입력 위치가 연결됩니다.</p></div>
       </fieldset>
     </div>
-    <div class="vr-links"><a href="../media/vision/mobilenetv4-uib/script.txt">시간표와 전체 대본</a>
+    <div class="vr-votes" role="group" aria-label="내 영상 평가" data-video-id="mobilenetv4-uib/video.mp4">
+      <button type="button" data-vote="like" aria-pressed="false">좋아요</button>
+      <button type="button" data-vote="dislike" aria-pressed="false">싫어요</button>
+      <span role="status"></span></div>
+    <div class="vr-links"><a href="../videos.html">영상 보관함에서 내 평가 보기</a>
+      <a href="../media/vision/mobilenetv4-uib/script.txt">시간표와 전체 대본</a>
       <a href="https://arxiv.org/abs/2404.10518">MobileNetV4 · ECCV 2024 · 그림 4, 표 1</a>
       <a href="../media/vision/mobilenetv4-uib/video.mp4" download>MP4 다운로드</a></div>
   </div>
 </details>
+
 <!-- vision-reel:end -->
   <dl class="spec">
     <div><dt>핵심</dt><dd>공간 · 채널 분리</dd></div>

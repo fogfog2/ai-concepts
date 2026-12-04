@@ -180,7 +180,7 @@
       ],
       "url": "docs/normalization.html",
       "local": true,
-      "hasVideo": false
+      "hasVideo": true
     },
     {
       "title": "Embeddings & Positional Encoding",
@@ -226,7 +226,7 @@
       ],
       "url": "docs/cnn-basics.html",
       "local": true,
-      "hasVideo": false
+      "hasVideo": true
     },
     {
       "title": "잔차 연결",
@@ -350,7 +350,7 @@
       ],
       "url": "docs/u-net-encoder-decoder.html",
       "local": true,
-      "hasVideo": false
+      "hasVideo": true
     },
     {
       "title": "NAS",
@@ -507,7 +507,7 @@
       ],
       "url": "docs/metric-learning.html",
       "local": true,
-      "hasVideo": false
+      "hasVideo": true
     },
     {
       "title": "DINO 와 자기증류",
@@ -807,7 +807,7 @@
       ],
       "url": "docs/quantization.html",
       "local": true,
-      "hasVideo": false
+      "hasVideo": true
     },
     {
       "title": "온디바이스 양자화",
@@ -839,7 +839,7 @@
       ],
       "url": "docs/calibration.html",
       "local": true,
-      "hasVideo": false
+      "hasVideo": true
     },
     {
       "title": "QAT",
@@ -855,7 +855,7 @@
       ],
       "url": "docs/qat.html",
       "local": true,
-      "hasVideo": false
+      "hasVideo": true
     },
     {
       "title": "Knowledge Distillation",
@@ -871,7 +871,7 @@
       ],
       "url": "docs/knowledge-distillation.html",
       "local": true,
-      "hasVideo": false
+      "hasVideo": true
     },
     {
       "title": "Pruning & Sparsity",
@@ -1122,7 +1122,7 @@
       ],
       "url": "docs/vector-search.html",
       "local": true,
-      "hasVideo": false
+      "hasVideo": true
     },
     {
       "title": "모바일 추론 런타임",
@@ -1185,7 +1185,7 @@
       ],
       "url": "docs/similarity-threshold.html",
       "local": true,
-      "hasVideo": false
+      "hasVideo": true
     },
     {
       "title": "화질 평가 지표",

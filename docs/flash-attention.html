@@ -209,12 +209,13 @@
     <p class="dek">A100에서 연산은 대역폭보다 200배 빠르다. 이런 장비에서 어텐션이 느린 이유는 <code>O(N²)</code> 곱셈이 아니라 <strong>N×N 중간 행렬을 HBM에 왕복시키는 것</strong>이었다. FlashAttention은 수식을 그대로 두고 계산 장소만 바꿔 메모리를 <code>O(N)</code>으로 줄인다 — 근사 없이.</p>
   </header>
 <!-- vision-reel:start -->
-<link rel="stylesheet" href="../vision-reels.css">
-<script src="../vision-reels.js?v=2" defer></script>
+<link rel="stylesheet" href="../vision-reels.css?v=3">
+<script src="../vision-reels.js?v=3" defer></script>
 <details class="vision-reel" id="video-explainer">
   <summary><span>영상 기반 설명 보기</span><small>FlashAttention · 1분 52초</small></summary>
   <div class="vr-content">
     <p class="vr-title">어텐션 점수표를 다 저장하지 않고 같은 답을 낼까?</p>
+    <p><strong>제작 방식</strong> · Remotion으로 대본의 도식과 애니메이션을 그리고 한국어 해설과 자막을 붙였습니다.</p>
     <div class="vr-layout">
       <video controls playsinline preload="none" data-poster="../media/vision/flashattention-online/poster.jpg" width="720" height="1280"
              aria-label="FlashAttention 한국어 해설 영상" src="../media/vision/flashattention-online/video.mp4">
@@ -226,11 +227,17 @@
         <div class="vr-view vr-view-a"><img width="660" height="430" loading="lazy" src="../media/vision/flashattention-online/view-a.jpg" alt="한꺼번에 설명용 도식"><p>세 지수 가중치 1, 2, 4를 합산하면 가중합 27, 분모 7입니다. 출력은 27/7입니다.</p></div><div class="vr-view vr-view-b"><img width="660" height="430" loading="lazy" src="../media/vision/flashattention-online/view-b.jpg" alt="블록별 갱신 설명용 도식"><p>둘째 블록의 더 큰 최댓값에 맞춰 이전 누적값을 절반으로 줄입니다. 최종 가중합 6.75와 분모 1.75의 비도 27/7입니다.</p></div>
       </fieldset>
     </div>
-    <div class="vr-links"><a href="../media/vision/flashattention-online/script.txt">시간표와 전체 대본</a>
+    <div class="vr-votes" role="group" aria-label="내 영상 평가" data-video-id="flashattention-online/video.mp4">
+      <button type="button" data-vote="like" aria-pressed="false">좋아요</button>
+      <button type="button" data-vote="dislike" aria-pressed="false">싫어요</button>
+      <span role="status"></span></div>
+    <div class="vr-links"><a href="../videos.html">영상 보관함에서 내 평가 보기</a>
+      <a href="../media/vision/flashattention-online/script.txt">시간표와 전체 대본</a>
       <a href="https://arxiv.org/abs/2205.14135">FlashAttention · NeurIPS 2022 · 알고리즘 1, 그림 2</a>
       <a href="../media/vision/flashattention-online/video.mp4" download>MP4 다운로드</a></div>
   </div>
 </details>
+
 <!-- vision-reel:end -->
   <dl class="spec">
     <div><dt>병목</dt><dd>HBM 왕복 (memory-bound)</dd></div>

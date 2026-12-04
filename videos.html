@@ -1,0 +1,781 @@
+<!doctype html>
+<html lang="ko"><head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>영상 보관함 · AI Concepts</title>
+  <link rel="stylesheet" href="style.css?v=20261026">
+  <link rel="stylesheet" href="vision-reels.css?v=3">
+  <script src="vision-reels.js?v=3" defer></script>
+</head><body class="video-library">
+<header class="site-header"><div class="header-inner"><a class="brand" href="index.html">AI Concepts</a></div></header>
+<main class="shell">
+  <h1>영상 보관함</h1>
+  <p>제목을 누르면 해당 영상이 열립니다. 좋아요와 싫어요는 이 브라우저에 저장되며, 같은 버튼을 다시 누르면 취소됩니다.</p>
+  <div class="video-tools">
+    <label>영상 찾기 <input type="search" id="video-search" placeholder="주제 또는 제작 방식"></label>
+    <label>내 평가 <select id="video-filter"><option value="">전체</option><option value="like">좋아요</option><option value="dislike">싫어요</option><option value="unrated">미평가</option></select></label>
+    <button type="button" id="video-export">내 평가 내려받기</button>
+  </div>
+  <p id="video-count" role="status"></p>
+  <div class="video-grid"><article class="video-card"><a class="video-thumb" href="docs/cnn-basics.html#candidate-d147f8374529f1e6" tabindex="-1" aria-hidden="true"><img loading="lazy" decoding="async" src="media/vision/planned-candidates/conv-filter-pair/compare.preview.jpg" alt=""></a>
+          <small>CNN 합성곱</small><h2><a href="docs/cnn-basics.html#candidate-d147f8374529f1e6">34편 미리보기 · 동시 비교</a></h2>
+          <p>대본의 두 조건을 같은 척도로 그려 한 화면에 놓고 한국어 음성으로 차이를 설명합니다.</p><div class="vr-votes" role="group" aria-label="내 영상 평가" data-video-id="planned-candidates/conv-filter-pair/compare.mp4">
+      <button type="button" data-vote="like" aria-pressed="false">좋아요</button>
+      <button type="button" data-vote="dislike" aria-pressed="false">싫어요</button>
+      <span role="status"></span></div></article>
+<article class="video-card"><a class="video-thumb" href="docs/cnn-basics.html#candidate-e677bac8d099791d" tabindex="-1" aria-hidden="true"><img loading="lazy" decoding="async" src="media/vision/planned-candidates/conv-filter-pair/step.preview.jpg" alt=""></a>
+          <small>CNN 합성곱</small><h2><a href="docs/cnn-basics.html#candidate-e677bac8d099791d">34편 미리보기 · 순차 해설</a></h2>
+          <p>같은 대본과 한국어 음성을 쓰고 설명 순서에 따라 조건별 도식과 자막을 전환합니다.</p><div class="vr-votes" role="group" aria-label="내 영상 평가" data-video-id="planned-candidates/conv-filter-pair/step.mp4">
+      <button type="button" data-vote="like" aria-pressed="false">좋아요</button>
+      <button type="button" data-vote="dislike" aria-pressed="false">싫어요</button>
+      <span role="status"></span></div></article>
+<article class="video-card"><a class="video-thumb" href="docs/normalization.html#candidate-985ee28be6270467" tabindex="-1" aria-hidden="true"><img loading="lazy" decoding="async" src="media/vision/planned-candidates/batchnorm-fold/compare.preview.jpg" alt=""></a>
+          <small>BatchNorm 폴딩</small><h2><a href="docs/normalization.html#candidate-985ee28be6270467">35편 미리보기 · 동시 비교</a></h2>
+          <p>대본의 두 조건을 같은 척도로 그려 한 화면에 놓고 한국어 음성으로 차이를 설명합니다.</p><div class="vr-votes" role="group" aria-label="내 영상 평가" data-video-id="planned-candidates/batchnorm-fold/compare.mp4">
+      <button type="button" data-vote="like" aria-pressed="false">좋아요</button>
+      <button type="button" data-vote="dislike" aria-pressed="false">싫어요</button>
+      <span role="status"></span></div></article>
+<article class="video-card"><a class="video-thumb" href="docs/normalization.html#candidate-62069af7ce25134c" tabindex="-1" aria-hidden="true"><img loading="lazy" decoding="async" src="media/vision/planned-candidates/batchnorm-fold/step.preview.jpg" alt=""></a>
+          <small>BatchNorm 폴딩</small><h2><a href="docs/normalization.html#candidate-62069af7ce25134c">35편 미리보기 · 순차 해설</a></h2>
+          <p>같은 대본과 한국어 음성을 쓰고 설명 순서에 따라 조건별 도식과 자막을 전환합니다.</p><div class="vr-votes" role="group" aria-label="내 영상 평가" data-video-id="planned-candidates/batchnorm-fold/step.mp4">
+      <button type="button" data-vote="like" aria-pressed="false">좋아요</button>
+      <button type="button" data-vote="dislike" aria-pressed="false">싫어요</button>
+      <span role="status"></span></div></article>
+<article class="video-card"><a class="video-thumb" href="docs/u-net-encoder-decoder.html#candidate-93f69bef10072d34" tabindex="-1" aria-hidden="true"><img loading="lazy" decoding="async" src="media/vision/planned-candidates/unet-skip-detail/compare.preview.jpg" alt=""></a>
+          <small>U-Net 가로 연결</small><h2><a href="docs/u-net-encoder-decoder.html#candidate-93f69bef10072d34">36편 미리보기 · 동시 비교</a></h2>
+          <p>대본의 두 조건을 같은 척도로 그려 한 화면에 놓고 한국어 음성으로 차이를 설명합니다.</p><div class="vr-votes" role="group" aria-label="내 영상 평가" data-video-id="planned-candidates/unet-skip-detail/compare.mp4">
+      <button type="button" data-vote="like" aria-pressed="false">좋아요</button>
+      <button type="button" data-vote="dislike" aria-pressed="false">싫어요</button>
+      <span role="status"></span></div></article>
+<article class="video-card"><a class="video-thumb" href="docs/u-net-encoder-decoder.html#candidate-867f35cd0b9e3482" tabindex="-1" aria-hidden="true"><img loading="lazy" decoding="async" src="media/vision/planned-candidates/unet-skip-detail/step.preview.jpg" alt=""></a>
+          <small>U-Net 가로 연결</small><h2><a href="docs/u-net-encoder-decoder.html#candidate-867f35cd0b9e3482">36편 미리보기 · 순차 해설</a></h2>
+          <p>같은 대본과 한국어 음성을 쓰고 설명 순서에 따라 조건별 도식과 자막을 전환합니다.</p><div class="vr-votes" role="group" aria-label="내 영상 평가" data-video-id="planned-candidates/unet-skip-detail/step.mp4">
+      <button type="button" data-vote="like" aria-pressed="false">좋아요</button>
+      <button type="button" data-vote="dislike" aria-pressed="false">싫어요</button>
+      <span role="status"></span></div></article>
+<article class="video-card"><a class="video-thumb" href="docs/quantization.html#candidate-66087ae6fc3a0e53" tabindex="-1" aria-hidden="true"><img loading="lazy" decoding="async" src="media/vision/planned-candidates/int8-channel-scale/compare.preview.jpg" alt=""></a>
+          <small>채널별 INT8</small><h2><a href="docs/quantization.html#candidate-66087ae6fc3a0e53">37편 미리보기 · 동시 비교</a></h2>
+          <p>대본의 두 조건을 같은 척도로 그려 한 화면에 놓고 한국어 음성으로 차이를 설명합니다.</p><div class="vr-votes" role="group" aria-label="내 영상 평가" data-video-id="planned-candidates/int8-channel-scale/compare.mp4">
+      <button type="button" data-vote="like" aria-pressed="false">좋아요</button>
+      <button type="button" data-vote="dislike" aria-pressed="false">싫어요</button>
+      <span role="status"></span></div></article>
+<article class="video-card"><a class="video-thumb" href="docs/quantization.html#candidate-f66e2266699a1dcf" tabindex="-1" aria-hidden="true"><img loading="lazy" decoding="async" src="media/vision/planned-candidates/int8-channel-scale/step.preview.jpg" alt=""></a>
+          <small>채널별 INT8</small><h2><a href="docs/quantization.html#candidate-f66e2266699a1dcf">37편 미리보기 · 순차 해설</a></h2>
+          <p>같은 대본과 한국어 음성을 쓰고 설명 순서에 따라 조건별 도식과 자막을 전환합니다.</p><div class="vr-votes" role="group" aria-label="내 영상 평가" data-video-id="planned-candidates/int8-channel-scale/step.mp4">
+      <button type="button" data-vote="like" aria-pressed="false">좋아요</button>
+      <button type="button" data-vote="dislike" aria-pressed="false">싫어요</button>
+      <span role="status"></span></div></article>
+<article class="video-card"><a class="video-thumb" href="docs/calibration.html#candidate-a02e0426413fdcb9" tabindex="-1" aria-hidden="true"><img loading="lazy" decoding="async" src="media/vision/planned-candidates/activation-range-tail/compare.preview.jpg" alt=""></a>
+          <small>활성값 캘리브레이션</small><h2><a href="docs/calibration.html#candidate-a02e0426413fdcb9">38편 미리보기 · 동시 비교</a></h2>
+          <p>대본의 두 조건을 같은 척도로 그려 한 화면에 놓고 한국어 음성으로 차이를 설명합니다.</p><div class="vr-votes" role="group" aria-label="내 영상 평가" data-video-id="planned-candidates/activation-range-tail/compare.mp4">
+      <button type="button" data-vote="like" aria-pressed="false">좋아요</button>
+      <button type="button" data-vote="dislike" aria-pressed="false">싫어요</button>
+      <span role="status"></span></div></article>
+<article class="video-card"><a class="video-thumb" href="docs/calibration.html#candidate-7ccdadff17a0674e" tabindex="-1" aria-hidden="true"><img loading="lazy" decoding="async" src="media/vision/planned-candidates/activation-range-tail/step.preview.jpg" alt=""></a>
+          <small>활성값 캘리브레이션</small><h2><a href="docs/calibration.html#candidate-7ccdadff17a0674e">38편 미리보기 · 순차 해설</a></h2>
+          <p>같은 대본과 한국어 음성을 쓰고 설명 순서에 따라 조건별 도식과 자막을 전환합니다.</p><div class="vr-votes" role="group" aria-label="내 영상 평가" data-video-id="planned-candidates/activation-range-tail/step.mp4">
+      <button type="button" data-vote="like" aria-pressed="false">좋아요</button>
+      <button type="button" data-vote="dislike" aria-pressed="false">싫어요</button>
+      <span role="status"></span></div></article>
+<article class="video-card"><a class="video-thumb" href="docs/qat.html#candidate-99b6da272ad97637" tabindex="-1" aria-hidden="true"><img loading="lazy" decoding="async" src="media/vision/planned-candidates/qat-rounding-step/compare.preview.jpg" alt=""></a>
+          <small>양자화 인식 학습</small><h2><a href="docs/qat.html#candidate-99b6da272ad97637">39편 미리보기 · 동시 비교</a></h2>
+          <p>대본의 두 조건을 같은 척도로 그려 한 화면에 놓고 한국어 음성으로 차이를 설명합니다.</p><div class="vr-votes" role="group" aria-label="내 영상 평가" data-video-id="planned-candidates/qat-rounding-step/compare.mp4">
+      <button type="button" data-vote="like" aria-pressed="false">좋아요</button>
+      <button type="button" data-vote="dislike" aria-pressed="false">싫어요</button>
+      <span role="status"></span></div></article>
+<article class="video-card"><a class="video-thumb" href="docs/qat.html#candidate-cfea7950d6149c6b" tabindex="-1" aria-hidden="true"><img loading="lazy" decoding="async" src="media/vision/planned-candidates/qat-rounding-step/step.preview.jpg" alt=""></a>
+          <small>양자화 인식 학습</small><h2><a href="docs/qat.html#candidate-cfea7950d6149c6b">39편 미리보기 · 순차 해설</a></h2>
+          <p>같은 대본과 한국어 음성을 쓰고 설명 순서에 따라 조건별 도식과 자막을 전환합니다.</p><div class="vr-votes" role="group" aria-label="내 영상 평가" data-video-id="planned-candidates/qat-rounding-step/step.mp4">
+      <button type="button" data-vote="like" aria-pressed="false">좋아요</button>
+      <button type="button" data-vote="dislike" aria-pressed="false">싫어요</button>
+      <span role="status"></span></div></article>
+<article class="video-card"><a class="video-thumb" href="docs/knowledge-distillation.html#candidate-4a0fb28cc21d27d0" tabindex="-1" aria-hidden="true"><img loading="lazy" decoding="async" src="media/vision/planned-candidates/distill-temperature/compare.preview.jpg" alt=""></a>
+          <small>지식 증류</small><h2><a href="docs/knowledge-distillation.html#candidate-4a0fb28cc21d27d0">40편 미리보기 · 동시 비교</a></h2>
+          <p>대본의 두 조건을 같은 척도로 그려 한 화면에 놓고 한국어 음성으로 차이를 설명합니다.</p><div class="vr-votes" role="group" aria-label="내 영상 평가" data-video-id="planned-candidates/distill-temperature/compare.mp4">
+      <button type="button" data-vote="like" aria-pressed="false">좋아요</button>
+      <button type="button" data-vote="dislike" aria-pressed="false">싫어요</button>
+      <span role="status"></span></div></article>
+<article class="video-card"><a class="video-thumb" href="docs/knowledge-distillation.html#candidate-23c9c87c051a28a6" tabindex="-1" aria-hidden="true"><img loading="lazy" decoding="async" src="media/vision/planned-candidates/distill-temperature/step.preview.jpg" alt=""></a>
+          <small>지식 증류</small><h2><a href="docs/knowledge-distillation.html#candidate-23c9c87c051a28a6">40편 미리보기 · 순차 해설</a></h2>
+          <p>같은 대본과 한국어 음성을 쓰고 설명 순서에 따라 조건별 도식과 자막을 전환합니다.</p><div class="vr-votes" role="group" aria-label="내 영상 평가" data-video-id="planned-candidates/distill-temperature/step.mp4">
+      <button type="button" data-vote="like" aria-pressed="false">좋아요</button>
+      <button type="button" data-vote="dislike" aria-pressed="false">싫어요</button>
+      <span role="status"></span></div></article>
+<article class="video-card"><a class="video-thumb" href="docs/metric-learning.html#candidate-ac0cadafe0b42ee3" tabindex="-1" aria-hidden="true"><img loading="lazy" decoding="async" src="media/vision/planned-candidates/triplet-margin/compare.preview.jpg" alt=""></a>
+          <small>트리플릿 손실</small><h2><a href="docs/metric-learning.html#candidate-ac0cadafe0b42ee3">41편 미리보기 · 동시 비교</a></h2>
+          <p>대본의 두 조건을 같은 척도로 그려 한 화면에 놓고 한국어 음성으로 차이를 설명합니다.</p><div class="vr-votes" role="group" aria-label="내 영상 평가" data-video-id="planned-candidates/triplet-margin/compare.mp4">
+      <button type="button" data-vote="like" aria-pressed="false">좋아요</button>
+      <button type="button" data-vote="dislike" aria-pressed="false">싫어요</button>
+      <span role="status"></span></div></article>
+<article class="video-card"><a class="video-thumb" href="docs/metric-learning.html#candidate-bf5b25c8a4e31837" tabindex="-1" aria-hidden="true"><img loading="lazy" decoding="async" src="media/vision/planned-candidates/triplet-margin/step.preview.jpg" alt=""></a>
+          <small>트리플릿 손실</small><h2><a href="docs/metric-learning.html#candidate-bf5b25c8a4e31837">41편 미리보기 · 순차 해설</a></h2>
+          <p>같은 대본과 한국어 음성을 쓰고 설명 순서에 따라 조건별 도식과 자막을 전환합니다.</p><div class="vr-votes" role="group" aria-label="내 영상 평가" data-video-id="planned-candidates/triplet-margin/step.mp4">
+      <button type="button" data-vote="like" aria-pressed="false">좋아요</button>
+      <button type="button" data-vote="dislike" aria-pressed="false">싫어요</button>
+      <span role="status"></span></div></article>
+<article class="video-card"><a class="video-thumb" href="docs/vector-search.html#candidate-240818eee5f82736" tabindex="-1" aria-hidden="true"><img loading="lazy" decoding="async" src="media/vision/planned-candidates/ivf-probes/compare.preview.jpg" alt=""></a>
+          <small>IVF 벡터 검색</small><h2><a href="docs/vector-search.html#candidate-240818eee5f82736">42편 미리보기 · 동시 비교</a></h2>
+          <p>대본의 두 조건을 같은 척도로 그려 한 화면에 놓고 한국어 음성으로 차이를 설명합니다.</p><div class="vr-votes" role="group" aria-label="내 영상 평가" data-video-id="planned-candidates/ivf-probes/compare.mp4">
+      <button type="button" data-vote="like" aria-pressed="false">좋아요</button>
+      <button type="button" data-vote="dislike" aria-pressed="false">싫어요</button>
+      <span role="status"></span></div></article>
+<article class="video-card"><a class="video-thumb" href="docs/vector-search.html#candidate-9d26688f613ef3a8" tabindex="-1" aria-hidden="true"><img loading="lazy" decoding="async" src="media/vision/planned-candidates/ivf-probes/step.preview.jpg" alt=""></a>
+          <small>IVF 벡터 검색</small><h2><a href="docs/vector-search.html#candidate-9d26688f613ef3a8">42편 미리보기 · 순차 해설</a></h2>
+          <p>같은 대본과 한국어 음성을 쓰고 설명 순서에 따라 조건별 도식과 자막을 전환합니다.</p><div class="vr-votes" role="group" aria-label="내 영상 평가" data-video-id="planned-candidates/ivf-probes/step.mp4">
+      <button type="button" data-vote="like" aria-pressed="false">좋아요</button>
+      <button type="button" data-vote="dislike" aria-pressed="false">싫어요</button>
+      <span role="status"></span></div></article>
+<article class="video-card"><a class="video-thumb" href="docs/similarity-threshold.html#candidate-564c758b6ec1c0ff" tabindex="-1" aria-hidden="true"><img loading="lazy" decoding="async" src="media/vision/planned-candidates/match-threshold/compare.preview.jpg" alt=""></a>
+          <small>유사도 임계값</small><h2><a href="docs/similarity-threshold.html#candidate-564c758b6ec1c0ff">43편 미리보기 · 동시 비교</a></h2>
+          <p>대본의 두 조건을 같은 척도로 그려 한 화면에 놓고 한국어 음성으로 차이를 설명합니다.</p><div class="vr-votes" role="group" aria-label="내 영상 평가" data-video-id="planned-candidates/match-threshold/compare.mp4">
+      <button type="button" data-vote="like" aria-pressed="false">좋아요</button>
+      <button type="button" data-vote="dislike" aria-pressed="false">싫어요</button>
+      <span role="status"></span></div></article>
+<article class="video-card"><a class="video-thumb" href="docs/similarity-threshold.html#candidate-5648cc2aa5375850" tabindex="-1" aria-hidden="true"><img loading="lazy" decoding="async" src="media/vision/planned-candidates/match-threshold/step.preview.jpg" alt=""></a>
+          <small>유사도 임계값</small><h2><a href="docs/similarity-threshold.html#candidate-5648cc2aa5375850">43편 미리보기 · 순차 해설</a></h2>
+          <p>같은 대본과 한국어 음성을 쓰고 설명 순서에 따라 조건별 도식과 자막을 전환합니다.</p><div class="vr-votes" role="group" aria-label="내 영상 평가" data-video-id="planned-candidates/match-threshold/step.mp4">
+      <button type="button" data-vote="like" aria-pressed="false">좋아요</button>
+      <button type="button" data-vote="dislike" aria-pressed="false">싫어요</button>
+      <span role="status"></span></div></article>
+<article class="video-card"><a class="video-thumb" href="docs/yolox.html#candidate-fbe6b650e87fc342" tabindex="-1" aria-hidden="true"><img loading="lazy" decoding="async" src="media/vision/planned-candidates/yolox-head-decode/compare.preview.jpg" alt=""></a>
+          <small>YOLOX 분리 헤드</small><h2><a href="docs/yolox.html#candidate-fbe6b650e87fc342">44편 미리보기 · 동시 비교</a></h2>
+          <p>대본의 두 조건을 같은 척도로 그려 한 화면에 놓고 한국어 음성으로 차이를 설명합니다.</p><div class="vr-votes" role="group" aria-label="내 영상 평가" data-video-id="planned-candidates/yolox-head-decode/compare.mp4">
+      <button type="button" data-vote="like" aria-pressed="false">좋아요</button>
+      <button type="button" data-vote="dislike" aria-pressed="false">싫어요</button>
+      <span role="status"></span></div></article>
+<article class="video-card"><a class="video-thumb" href="docs/yolox.html#candidate-6cae071718520049" tabindex="-1" aria-hidden="true"><img loading="lazy" decoding="async" src="media/vision/planned-candidates/yolox-head-decode/step.preview.jpg" alt=""></a>
+          <small>YOLOX 분리 헤드</small><h2><a href="docs/yolox.html#candidate-6cae071718520049">44편 미리보기 · 순차 해설</a></h2>
+          <p>같은 대본과 한국어 음성을 쓰고 설명 순서에 따라 조건별 도식과 자막을 전환합니다.</p><div class="vr-votes" role="group" aria-label="내 영상 평가" data-video-id="planned-candidates/yolox-head-decode/step.mp4">
+      <button type="button" data-vote="like" aria-pressed="false">좋아요</button>
+      <button type="button" data-vote="dislike" aria-pressed="false">싫어요</button>
+      <span role="status"></span></div></article>
+<article class="video-card"><a class="video-thumb" href="docs/detr-lineage.html#candidate-b30efebf1e4f3c17" tabindex="-1" aria-hidden="true"><img loading="lazy" decoding="async" src="media/vision/planned-candidates/detr-global-matching/compare.preview.jpg" alt=""></a>
+          <small>DETR 헝가리안 매칭</small><h2><a href="docs/detr-lineage.html#candidate-b30efebf1e4f3c17">45편 미리보기 · 동시 비교</a></h2>
+          <p>대본의 두 조건을 같은 척도로 그려 한 화면에 놓고 한국어 음성으로 차이를 설명합니다.</p><div class="vr-votes" role="group" aria-label="내 영상 평가" data-video-id="planned-candidates/detr-global-matching/compare.mp4">
+      <button type="button" data-vote="like" aria-pressed="false">좋아요</button>
+      <button type="button" data-vote="dislike" aria-pressed="false">싫어요</button>
+      <span role="status"></span></div></article>
+<article class="video-card"><a class="video-thumb" href="docs/detr-lineage.html#candidate-df6c6e5671a65aae" tabindex="-1" aria-hidden="true"><img loading="lazy" decoding="async" src="media/vision/planned-candidates/detr-global-matching/step.preview.jpg" alt=""></a>
+          <small>DETR 헝가리안 매칭</small><h2><a href="docs/detr-lineage.html#candidate-df6c6e5671a65aae">45편 미리보기 · 순차 해설</a></h2>
+          <p>같은 대본과 한국어 음성을 쓰고 설명 순서에 따라 조건별 도식과 자막을 전환합니다.</p><div class="vr-votes" role="group" aria-label="내 영상 평가" data-video-id="planned-candidates/detr-global-matching/step.mp4">
+      <button type="button" data-vote="like" aria-pressed="false">좋아요</button>
+      <button type="button" data-vote="dislike" aria-pressed="false">싫어요</button>
+      <span role="status"></span></div></article>
+<article class="video-card"><a class="video-thumb" href="docs/object-tracking.html#candidate-505c2d457e95a827" tabindex="-1" aria-hidden="true"><img loading="lazy" decoding="async" src="media/vision/planned-candidates/bytetrack-low-score/compare.preview.jpg" alt=""></a>
+          <small>ByteTrack 2단계 연결</small><h2><a href="docs/object-tracking.html#candidate-505c2d457e95a827">46편 미리보기 · 동시 비교</a></h2>
+          <p>대본의 두 조건을 같은 척도로 그려 한 화면에 놓고 한국어 음성으로 차이를 설명합니다.</p><div class="vr-votes" role="group" aria-label="내 영상 평가" data-video-id="planned-candidates/bytetrack-low-score/compare.mp4">
+      <button type="button" data-vote="like" aria-pressed="false">좋아요</button>
+      <button type="button" data-vote="dislike" aria-pressed="false">싫어요</button>
+      <span role="status"></span></div></article>
+<article class="video-card"><a class="video-thumb" href="docs/object-tracking.html#candidate-c34c1692016123c6" tabindex="-1" aria-hidden="true"><img loading="lazy" decoding="async" src="media/vision/planned-candidates/bytetrack-low-score/step.preview.jpg" alt=""></a>
+          <small>ByteTrack 2단계 연결</small><h2><a href="docs/object-tracking.html#candidate-c34c1692016123c6">46편 미리보기 · 순차 해설</a></h2>
+          <p>같은 대본과 한국어 음성을 쓰고 설명 순서에 따라 조건별 도식과 자막을 전환합니다.</p><div class="vr-votes" role="group" aria-label="내 영상 평가" data-video-id="planned-candidates/bytetrack-low-score/step.mp4">
+      <button type="button" data-vote="like" aria-pressed="false">좋아요</button>
+      <button type="button" data-vote="dislike" aria-pressed="false">싫어요</button>
+      <span role="status"></span></div></article>
+<article class="video-card"><a class="video-thumb" href="docs/segmentation.html#candidate-67969105c77f8502" tabindex="-1" aria-hidden="true"><img loading="lazy" decoding="async" src="media/vision/planned-candidates/panoptic-pixel-ids/compare.preview.jpg" alt=""></a>
+          <small>의미·인스턴스·파놉틱 분할</small><h2><a href="docs/segmentation.html#candidate-67969105c77f8502">47편 미리보기 · 동시 비교</a></h2>
+          <p>대본의 두 조건을 같은 척도로 그려 한 화면에 놓고 한국어 음성으로 차이를 설명합니다.</p><div class="vr-votes" role="group" aria-label="내 영상 평가" data-video-id="planned-candidates/panoptic-pixel-ids/compare.mp4">
+      <button type="button" data-vote="like" aria-pressed="false">좋아요</button>
+      <button type="button" data-vote="dislike" aria-pressed="false">싫어요</button>
+      <span role="status"></span></div></article>
+<article class="video-card"><a class="video-thumb" href="docs/segmentation.html#candidate-e91466fa378e6f14" tabindex="-1" aria-hidden="true"><img loading="lazy" decoding="async" src="media/vision/planned-candidates/panoptic-pixel-ids/step.preview.jpg" alt=""></a>
+          <small>의미·인스턴스·파놉틱 분할</small><h2><a href="docs/segmentation.html#candidate-e91466fa378e6f14">47편 미리보기 · 순차 해설</a></h2>
+          <p>같은 대본과 한국어 음성을 쓰고 설명 순서에 따라 조건별 도식과 자막을 전환합니다.</p><div class="vr-votes" role="group" aria-label="내 영상 평가" data-video-id="planned-candidates/panoptic-pixel-ids/step.mp4">
+      <button type="button" data-vote="like" aria-pressed="false">좋아요</button>
+      <button type="button" data-vote="dislike" aria-pressed="false">싫어요</button>
+      <span role="status"></span></div></article>
+<article class="video-card"><a class="video-thumb" href="docs/iou-losses.html#candidate-baf945e3423e0800" tabindex="-1" aria-hidden="true"><img loading="lazy" decoding="async" src="media/vision/planned-candidates/diou-ciou-shape/compare.preview.jpg" alt=""></a>
+          <small>DIoU와 CIoU</small><h2><a href="docs/iou-losses.html#candidate-baf945e3423e0800">48편 미리보기 · 동시 비교</a></h2>
+          <p>대본의 두 조건을 같은 척도로 그려 한 화면에 놓고 한국어 음성으로 차이를 설명합니다.</p><div class="vr-votes" role="group" aria-label="내 영상 평가" data-video-id="planned-candidates/diou-ciou-shape/compare.mp4">
+      <button type="button" data-vote="like" aria-pressed="false">좋아요</button>
+      <button type="button" data-vote="dislike" aria-pressed="false">싫어요</button>
+      <span role="status"></span></div></article>
+<article class="video-card"><a class="video-thumb" href="docs/iou-losses.html#candidate-21eb23604126091f" tabindex="-1" aria-hidden="true"><img loading="lazy" decoding="async" src="media/vision/planned-candidates/diou-ciou-shape/step.preview.jpg" alt=""></a>
+          <small>DIoU와 CIoU</small><h2><a href="docs/iou-losses.html#candidate-21eb23604126091f">48편 미리보기 · 순차 해설</a></h2>
+          <p>같은 대본과 한국어 음성을 쓰고 설명 순서에 따라 조건별 도식과 자막을 전환합니다.</p><div class="vr-votes" role="group" aria-label="내 영상 평가" data-video-id="planned-candidates/diou-ciou-shape/step.mp4">
+      <button type="button" data-vote="like" aria-pressed="false">좋아요</button>
+      <button type="button" data-vote="dislike" aria-pressed="false">싫어요</button>
+      <span role="status"></span></div></article>
+<article class="video-card"><a class="video-thumb" href="docs/depth-estimation.html#candidate-0bbc6f9355a7bfd5" tabindex="-1" aria-hidden="true"><img loading="lazy" decoding="async" src="media/vision/planned-candidates/monocular-scale/compare.preview.jpg" alt=""></a>
+          <small>단안 깊이의 스케일</small><h2><a href="docs/depth-estimation.html#candidate-0bbc6f9355a7bfd5">49편 미리보기 · 동시 비교</a></h2>
+          <p>대본의 두 조건을 같은 척도로 그려 한 화면에 놓고 한국어 음성으로 차이를 설명합니다.</p><div class="vr-votes" role="group" aria-label="내 영상 평가" data-video-id="planned-candidates/monocular-scale/compare.mp4">
+      <button type="button" data-vote="like" aria-pressed="false">좋아요</button>
+      <button type="button" data-vote="dislike" aria-pressed="false">싫어요</button>
+      <span role="status"></span></div></article>
+<article class="video-card"><a class="video-thumb" href="docs/depth-estimation.html#candidate-b6b2a81558ba782b" tabindex="-1" aria-hidden="true"><img loading="lazy" decoding="async" src="media/vision/planned-candidates/monocular-scale/step.preview.jpg" alt=""></a>
+          <small>단안 깊이의 스케일</small><h2><a href="docs/depth-estimation.html#candidate-b6b2a81558ba782b">49편 미리보기 · 순차 해설</a></h2>
+          <p>같은 대본과 한국어 음성을 쓰고 설명 순서에 따라 조건별 도식과 자막을 전환합니다.</p><div class="vr-votes" role="group" aria-label="내 영상 평가" data-video-id="planned-candidates/monocular-scale/step.mp4">
+      <button type="button" data-vote="like" aria-pressed="false">좋아요</button>
+      <button type="button" data-vote="dislike" aria-pressed="false">싫어요</button>
+      <span role="status"></span></div></article>
+<article class="video-card"><a class="video-thumb" href="docs/optical-flow.html#candidate-fef9c9bf8d0f8e18" tabindex="-1" aria-hidden="true"><img loading="lazy" decoding="async" src="media/vision/planned-candidates/flow-aperture/compare.preview.jpg" alt=""></a>
+          <small>광류의 조리개 문제</small><h2><a href="docs/optical-flow.html#candidate-fef9c9bf8d0f8e18">50편 미리보기 · 동시 비교</a></h2>
+          <p>대본의 두 조건을 같은 척도로 그려 한 화면에 놓고 한국어 음성으로 차이를 설명합니다.</p><div class="vr-votes" role="group" aria-label="내 영상 평가" data-video-id="planned-candidates/flow-aperture/compare.mp4">
+      <button type="button" data-vote="like" aria-pressed="false">좋아요</button>
+      <button type="button" data-vote="dislike" aria-pressed="false">싫어요</button>
+      <span role="status"></span></div></article>
+<article class="video-card"><a class="video-thumb" href="docs/optical-flow.html#candidate-c3596747d46a23a4" tabindex="-1" aria-hidden="true"><img loading="lazy" decoding="async" src="media/vision/planned-candidates/flow-aperture/step.preview.jpg" alt=""></a>
+          <small>광류의 조리개 문제</small><h2><a href="docs/optical-flow.html#candidate-c3596747d46a23a4">50편 미리보기 · 순차 해설</a></h2>
+          <p>같은 대본과 한국어 음성을 쓰고 설명 순서에 따라 조건별 도식과 자막을 전환합니다.</p><div class="vr-votes" role="group" aria-label="내 영상 평가" data-video-id="planned-candidates/flow-aperture/step.mp4">
+      <button type="button" data-vote="like" aria-pressed="false">좋아요</button>
+      <button type="button" data-vote="dislike" aria-pressed="false">싫어요</button>
+      <span role="status"></span></div></article>
+<article class="video-card"><a class="video-thumb" href="docs/nerf-3d.html#candidate-37ce9291afbe9564" tabindex="-1" aria-hidden="true"><img loading="lazy" decoding="async" src="media/vision/planned-candidates/nerf-density-step/compare.preview.jpg" alt=""></a>
+          <small>NeRF 볼륨 렌더링</small><h2><a href="docs/nerf-3d.html#candidate-37ce9291afbe9564">51편 미리보기 · 동시 비교</a></h2>
+          <p>대본의 두 조건을 같은 척도로 그려 한 화면에 놓고 한국어 음성으로 차이를 설명합니다.</p><div class="vr-votes" role="group" aria-label="내 영상 평가" data-video-id="planned-candidates/nerf-density-step/compare.mp4">
+      <button type="button" data-vote="like" aria-pressed="false">좋아요</button>
+      <button type="button" data-vote="dislike" aria-pressed="false">싫어요</button>
+      <span role="status"></span></div></article>
+<article class="video-card"><a class="video-thumb" href="docs/nerf-3d.html#candidate-9abb4580515250c5" tabindex="-1" aria-hidden="true"><img loading="lazy" decoding="async" src="media/vision/planned-candidates/nerf-density-step/step.preview.jpg" alt=""></a>
+          <small>NeRF 볼륨 렌더링</small><h2><a href="docs/nerf-3d.html#candidate-9abb4580515250c5">51편 미리보기 · 순차 해설</a></h2>
+          <p>같은 대본과 한국어 음성을 쓰고 설명 순서에 따라 조건별 도식과 자막을 전환합니다.</p><div class="vr-votes" role="group" aria-label="내 영상 평가" data-video-id="planned-candidates/nerf-density-step/step.mp4">
+      <button type="button" data-vote="like" aria-pressed="false">좋아요</button>
+      <button type="button" data-vote="dislike" aria-pressed="false">싫어요</button>
+      <span role="status"></span></div></article>
+<article class="video-card"><a class="video-thumb" href="docs/residual-connections.html#candidate-cc301a15d090ac89" tabindex="-1" aria-hidden="true"><img loading="lazy" decoding="async" src="media/vision/planned-candidates/resnet-backward-path/compare.preview.jpg" alt=""></a>
+          <small>잔차 블록의 역전파</small><h2><a href="docs/residual-connections.html#candidate-cc301a15d090ac89">52편 미리보기 · 동시 비교</a></h2>
+          <p>대본의 두 조건을 같은 척도로 그려 한 화면에 놓고 한국어 음성으로 차이를 설명합니다.</p><div class="vr-votes" role="group" aria-label="내 영상 평가" data-video-id="planned-candidates/resnet-backward-path/compare.mp4">
+      <button type="button" data-vote="like" aria-pressed="false">좋아요</button>
+      <button type="button" data-vote="dislike" aria-pressed="false">싫어요</button>
+      <span role="status"></span></div></article>
+<article class="video-card"><a class="video-thumb" href="docs/residual-connections.html#candidate-52fc5c40464a3b8e" tabindex="-1" aria-hidden="true"><img loading="lazy" decoding="async" src="media/vision/planned-candidates/resnet-backward-path/step.preview.jpg" alt=""></a>
+          <small>잔차 블록의 역전파</small><h2><a href="docs/residual-connections.html#candidate-52fc5c40464a3b8e">52편 미리보기 · 순차 해설</a></h2>
+          <p>같은 대본과 한국어 음성을 쓰고 설명 순서에 따라 조건별 도식과 자막을 전환합니다.</p><div class="vr-votes" role="group" aria-label="내 영상 평가" data-video-id="planned-candidates/resnet-backward-path/step.mp4">
+      <button type="button" data-vote="like" aria-pressed="false">좋아요</button>
+      <button type="button" data-vote="dislike" aria-pressed="false">싫어요</button>
+      <span role="status"></span></div></article>
+<article class="video-card"><a class="video-thumb" href="docs/lora.html#candidate-e736c2b61ee69cc3" tabindex="-1" aria-hidden="true"><img loading="lazy" decoding="async" src="media/vision/planned-candidates/lora-merge-matrix/compare.preview.jpg" alt=""></a>
+          <small>LoRA 가중치 병합</small><h2><a href="docs/lora.html#candidate-e736c2b61ee69cc3">53편 미리보기 · 동시 비교</a></h2>
+          <p>대본의 두 조건을 같은 척도로 그려 한 화면에 놓고 한국어 음성으로 차이를 설명합니다.</p><div class="vr-votes" role="group" aria-label="내 영상 평가" data-video-id="planned-candidates/lora-merge-matrix/compare.mp4">
+      <button type="button" data-vote="like" aria-pressed="false">좋아요</button>
+      <button type="button" data-vote="dislike" aria-pressed="false">싫어요</button>
+      <span role="status"></span></div></article>
+<article class="video-card"><a class="video-thumb" href="docs/lora.html#candidate-bcec858102434c39" tabindex="-1" aria-hidden="true"><img loading="lazy" decoding="async" src="media/vision/planned-candidates/lora-merge-matrix/step.preview.jpg" alt=""></a>
+          <small>LoRA 가중치 병합</small><h2><a href="docs/lora.html#candidate-bcec858102434c39">53편 미리보기 · 순차 해설</a></h2>
+          <p>같은 대본과 한국어 음성을 쓰고 설명 순서에 따라 조건별 도식과 자막을 전환합니다.</p><div class="vr-votes" role="group" aria-label="내 영상 평가" data-video-id="planned-candidates/lora-merge-matrix/step.mp4">
+      <button type="button" data-vote="like" aria-pressed="false">좋아요</button>
+      <button type="button" data-vote="dislike" aria-pressed="false">싫어요</button>
+      <span role="status"></span></div></article>
+<article class="video-card"><a class="video-thumb" href="docs/dino-self-distillation.html#candidate-37e5b895c5918a25" tabindex="-1" aria-hidden="true"><img loading="lazy" decoding="async" src="media/vision/planned-candidates/dino-multicrop-teacher/compare.preview.jpg" alt=""></a>
+          <small>DINO 멀티크롭 자기증류</small><h2><a href="docs/dino-self-distillation.html#candidate-37e5b895c5918a25">54편 미리보기 · 동시 비교</a></h2>
+          <p>대본의 두 조건을 같은 척도로 그려 한 화면에 놓고 한국어 음성으로 차이를 설명합니다.</p><div class="vr-votes" role="group" aria-label="내 영상 평가" data-video-id="planned-candidates/dino-multicrop-teacher/compare.mp4">
+      <button type="button" data-vote="like" aria-pressed="false">좋아요</button>
+      <button type="button" data-vote="dislike" aria-pressed="false">싫어요</button>
+      <span role="status"></span></div></article>
+<article class="video-card"><a class="video-thumb" href="docs/dino-self-distillation.html#candidate-a2f0f6210f906064" tabindex="-1" aria-hidden="true"><img loading="lazy" decoding="async" src="media/vision/planned-candidates/dino-multicrop-teacher/step.preview.jpg" alt=""></a>
+          <small>DINO 멀티크롭 자기증류</small><h2><a href="docs/dino-self-distillation.html#candidate-a2f0f6210f906064">54편 미리보기 · 순차 해설</a></h2>
+          <p>같은 대본과 한국어 음성을 쓰고 설명 순서에 따라 조건별 도식과 자막을 전환합니다.</p><div class="vr-votes" role="group" aria-label="내 영상 평가" data-video-id="planned-candidates/dino-multicrop-teacher/step.mp4">
+      <button type="button" data-vote="like" aria-pressed="false">좋아요</button>
+      <button type="button" data-vote="dislike" aria-pressed="false">싫어요</button>
+      <span role="status"></span></div></article>
+<article class="video-card"><a class="video-thumb" href="docs/interpretability.html#candidate-91b4cd4f2907510c" tabindex="-1" aria-hidden="true"><img loading="lazy" decoding="async" src="media/vision/planned-candidates/sae-sparse-code/compare.preview.jpg" alt=""></a>
+          <small>희소 오토인코더</small><h2><a href="docs/interpretability.html#candidate-91b4cd4f2907510c">55편 미리보기 · 동시 비교</a></h2>
+          <p>대본의 두 조건을 같은 척도로 그려 한 화면에 놓고 한국어 음성으로 차이를 설명합니다.</p><div class="vr-votes" role="group" aria-label="내 영상 평가" data-video-id="planned-candidates/sae-sparse-code/compare.mp4">
+      <button type="button" data-vote="like" aria-pressed="false">좋아요</button>
+      <button type="button" data-vote="dislike" aria-pressed="false">싫어요</button>
+      <span role="status"></span></div></article>
+<article class="video-card"><a class="video-thumb" href="docs/interpretability.html#candidate-0304d837028c5f9b" tabindex="-1" aria-hidden="true"><img loading="lazy" decoding="async" src="media/vision/planned-candidates/sae-sparse-code/step.preview.jpg" alt=""></a>
+          <small>희소 오토인코더</small><h2><a href="docs/interpretability.html#candidate-0304d837028c5f9b">55편 미리보기 · 순차 해설</a></h2>
+          <p>같은 대본과 한국어 음성을 쓰고 설명 순서에 따라 조건별 도식과 자막을 전환합니다.</p><div class="vr-votes" role="group" aria-label="내 영상 평가" data-video-id="planned-candidates/sae-sparse-code/step.mp4">
+      <button type="button" data-vote="like" aria-pressed="false">좋아요</button>
+      <button type="button" data-vote="dislike" aria-pressed="false">싫어요</button>
+      <span role="status"></span></div></article>
+<article class="video-card"><a class="video-thumb" href="docs/super-resolution.html#candidate-f1852197a37d96a5" tabindex="-1" aria-hidden="true"><img loading="lazy" decoding="async" src="media/vision/sr-weave-test/compare.preview.jpg" alt=""></a>
+          <small>모바일 INT8 초해상도</small><h2><a href="docs/super-resolution.html#candidate-f1852197a37d96a5">가는 무늬 · 세 방식 동시 비교</a></h2>
+          <p>Remotion 발췌, Google Flow, Wan을 같은 8초에 맞춰 배치하고 공통 해설을 붙였습니다.</p><div class="vr-votes" role="group" aria-label="내 영상 평가" data-video-id="sr-weave-test/compare.mp4">
+      <button type="button" data-vote="like" aria-pressed="false">좋아요</button>
+      <button type="button" data-vote="dislike" aria-pressed="false">싫어요</button>
+      <span role="status"></span></div></article>
+<article class="video-card"><a class="video-thumb" href="docs/super-resolution.html#candidate-e44aca0521f4f6ab" tabindex="-1" aria-hidden="true"><img loading="lazy" decoding="async" src="media/vision/sr-weave-test/existing.preview.jpg" alt=""></a>
+          <small>모바일 INT8 초해상도</small><h2><a href="docs/super-resolution.html#candidate-e44aca0521f4f6ab">가는 무늬 · 기존 Remotion</a></h2>
+          <p>기존 해설에서 두 반올림 조건을 4초씩 발췌했습니다.</p><div class="vr-votes" role="group" aria-label="내 영상 평가" data-video-id="sr-weave-test/existing.mp4">
+      <button type="button" data-vote="like" aria-pressed="false">좋아요</button>
+      <button type="button" data-vote="dislike" aria-pressed="false">싫어요</button>
+      <span role="status"></span></div></article>
+<article class="video-card"><a class="video-thumb" href="docs/super-resolution.html#candidate-7eacbc2408851d40" tabindex="-1" aria-hidden="true"><img loading="lazy" decoding="async" src="media/vision/sr-weave-test/flow.preview.jpg" alt=""></a>
+          <small>모바일 INT8 초해상도</small><h2><a href="docs/super-resolution.html#candidate-7eacbc2408851d40">가는 무늬 · Google Flow</a></h2>
+          <p>시작과 끝의 무늬 견본을 이미지로 만들고 Google Flow의 Veo 3.1 Lite로 연결했습니다.</p><div class="vr-votes" role="group" aria-label="내 영상 평가" data-video-id="sr-weave-test/flow.mp4">
+      <button type="button" data-vote="like" aria-pressed="false">좋아요</button>
+      <button type="button" data-vote="dislike" aria-pressed="false">싫어요</button>
+      <span role="status"></span></div></article>
+<article class="video-card"><a class="video-thumb" href="docs/super-resolution.html#candidate-211c567a1e309480" tabindex="-1" aria-hidden="true"><img loading="lazy" decoding="async" src="media/vision/sr-weave-test/wan.preview.jpg" alt=""></a>
+          <small>모바일 INT8 초해상도</small><h2><a href="docs/super-resolution.html#candidate-211c567a1e309480">가는 무늬 · Wan</a></h2>
+          <p>두 무늬와 수치 표식의 움직임을 직접 그려 로컬 Wan 2.1에 입력했습니다.</p><div class="vr-votes" role="group" aria-label="내 영상 평가" data-video-id="sr-weave-test/wan.mp4">
+      <button type="button" data-vote="like" aria-pressed="false">좋아요</button>
+      <button type="button" data-vote="dislike" aria-pressed="false">싫어요</button>
+      <span role="status"></span></div></article>
+<article class="video-card"><a class="video-thumb" href="docs/object-tracking.html#candidate-fcc44cdce3f81113" tabindex="-1" aria-hidden="true"><img loading="lazy" decoding="async" src="media/vision/bytetrack-occlusion-test/compare.preview.jpg" alt=""></a>
+          <small>ByteTrack</small><h2><a href="docs/object-tracking.html#candidate-fcc44cdce3f81113">공 가림 · 세 생성 조건 비교</a></h2>
+          <p>Flow와 Wan 텍스트 생성본, Wan 가이드 적용본의 공 위치를 동시에 보여줍니다.</p><div class="vr-votes" role="group" aria-label="내 영상 평가" data-video-id="bytetrack-occlusion-test/compare.mp4">
+      <button type="button" data-vote="like" aria-pressed="false">좋아요</button>
+      <button type="button" data-vote="dislike" aria-pressed="false">싫어요</button>
+      <span role="status"></span></div></article>
+<article class="video-card"><a class="video-thumb" href="docs/object-tracking.html#candidate-ec1e870402a026ff" tabindex="-1" aria-hidden="true"><img loading="lazy" decoding="async" src="media/vision/bytetrack-occlusion-test/ball-occlusion-guide.preview.jpg" alt=""></a>
+          <small>ByteTrack</small><h2><a href="docs/object-tracking.html#candidate-ec1e870402a026ff">공 가림 · 움직임 가이드</a></h2>
+          <p>탁자 위에서 공을 수평으로 이동시키고 기둥 뒤를 지날 때 가려지도록 합성했습니다.</p><div class="vr-votes" role="group" aria-label="내 영상 평가" data-video-id="bytetrack-occlusion-test/ball-occlusion-guide.mp4">
+      <button type="button" data-vote="like" aria-pressed="false">좋아요</button>
+      <button type="button" data-vote="dislike" aria-pressed="false">싫어요</button>
+      <span role="status"></span></div></article>
+<article class="video-card"><a class="video-thumb" href="docs/object-tracking.html#candidate-4873c217ec2ae0b6" tabindex="-1" aria-hidden="true"><img loading="lazy" decoding="async" src="media/vision/bytetrack-occlusion-test/flow.preview.jpg" alt=""></a>
+          <small>ByteTrack</small><h2><a href="docs/object-tracking.html#candidate-4873c217ec2ae0b6">공 가림 · Google Flow</a></h2>
+          <p>고정 카메라 앞에서 공이 기둥 뒤를 지나도록 문장으로 지시해 Veo 3.1 Lite로 생성했습니다.</p><div class="vr-votes" role="group" aria-label="내 영상 평가" data-video-id="bytetrack-occlusion-test/flow.mp4">
+      <button type="button" data-vote="like" aria-pressed="false">좋아요</button>
+      <button type="button" data-vote="dislike" aria-pressed="false">싫어요</button>
+      <span role="status"></span></div></article>
+<article class="video-card"><a class="video-thumb" href="docs/object-tracking.html#candidate-62fe73a9d0eda654" tabindex="-1" aria-hidden="true"><img loading="lazy" decoding="async" src="media/vision/bytetrack-occlusion-test/wan.preview.jpg" alt=""></a>
+          <small>ByteTrack</small><h2><a href="docs/object-tracking.html#candidate-62fe73a9d0eda654">공 가림 · Wan 텍스트</a></h2>
+          <p>Flow와 같은 장면 설명을 로컬 Wan 2.1에 입력했습니다.</p><div class="vr-votes" role="group" aria-label="내 영상 평가" data-video-id="bytetrack-occlusion-test/wan.mp4">
+      <button type="button" data-vote="like" aria-pressed="false">좋아요</button>
+      <button type="button" data-vote="dislike" aria-pressed="false">싫어요</button>
+      <span role="status"></span></div></article>
+<article class="video-card"><a class="video-thumb" href="docs/object-tracking.html#candidate-eeba179855e187f7" tabindex="-1" aria-hidden="true"><img loading="lazy" decoding="async" src="media/vision/bytetrack-occlusion-test/wan-guided.preview.jpg" alt=""></a>
+          <small>ByteTrack</small><h2><a href="docs/object-tracking.html#candidate-eeba179855e187f7">공 가림 · Wan 가이드 적용</a></h2>
+          <p>공과 그림자의 경로를 그린 영상에 Wan 2.1을 적용했습니다.</p><div class="vr-votes" role="group" aria-label="내 영상 평가" data-video-id="bytetrack-occlusion-test/wan-guided.mp4">
+      <button type="button" data-vote="like" aria-pressed="false">좋아요</button>
+      <button type="button" data-vote="dislike" aria-pressed="false">싫어요</button>
+      <span role="status"></span></div></article>
+<article class="video-card"><a class="video-thumb" href="docs/object-tracking.html#candidate-0da159a2e651dc34" tabindex="-1" aria-hidden="true"><img loading="lazy" decoding="async" src="media/vision/bytetrack-occlusion-test/prompt-study/compare-prompts.preview.jpg" alt=""></a>
+          <small>ByteTrack</small><h2><a href="docs/object-tracking.html#candidate-0da159a2e651dc34">공 가림 · 프롬프트 비교 편집</a></h2>
+          <p>프롬프트와 시드, 시작·끝 이미지 조건에 따른 가림 장면을 함께 편집했습니다.</p><div class="vr-votes" role="group" aria-label="내 영상 평가" data-video-id="bytetrack-occlusion-test/prompt-study/compare-prompts.mp4">
+      <button type="button" data-vote="like" aria-pressed="false">좋아요</button>
+      <button type="button" data-vote="dislike" aria-pressed="false">싫어요</button>
+      <span role="status"></span></div></article>
+<article class="video-card"><a class="video-thumb" href="docs/object-tracking.html#candidate-ac002b2386a91ccc" tabindex="-1" aria-hidden="true"><img loading="lazy" decoding="async" src="media/vision/bytetrack-occlusion-test/prompt-study/flow-frames.preview.jpg" alt=""></a>
+          <small>ByteTrack</small><h2><a href="docs/object-tracking.html#candidate-ac002b2386a91ccc">공 가림 · Flow 시작·끝 이미지</a></h2>
+          <p>공의 시작 위치와 끝 위치를 이미지로 지정해 Google Flow에서 생성했습니다.</p><div class="vr-votes" role="group" aria-label="내 영상 평가" data-video-id="bytetrack-occlusion-test/prompt-study/flow-frames.mp4">
+      <button type="button" data-vote="like" aria-pressed="false">좋아요</button>
+      <button type="button" data-vote="dislike" aria-pressed="false">싫어요</button>
+      <span role="status"></span></div></article>
+<article class="video-card"><a class="video-thumb" href="docs/object-tracking.html#candidate-630299e9d749f43e" tabindex="-1" aria-hidden="true"><img loading="lazy" decoding="async" src="media/vision/bytetrack-occlusion-test/prompt-study/original-33053.preview.jpg" alt=""></a>
+          <small>ByteTrack</small><h2><a href="docs/object-tracking.html#candidate-630299e9d749f43e">공 가림 · Wan 기본 문안 (33053)</a></h2>
+          <p>기본 동작 프롬프트와 시드 33053으로 로컬 Wan에서 생성했습니다.</p><div class="vr-votes" role="group" aria-label="내 영상 평가" data-video-id="bytetrack-occlusion-test/prompt-study/original-33053.mp4">
+      <button type="button" data-vote="like" aria-pressed="false">좋아요</button>
+      <button type="button" data-vote="dislike" aria-pressed="false">싫어요</button>
+      <span role="status"></span></div></article>
+<article class="video-card"><a class="video-thumb" href="docs/object-tracking.html#candidate-e57363e2cb13a95e" tabindex="-1" aria-hidden="true"><img loading="lazy" decoding="async" src="media/vision/bytetrack-occlusion-test/prompt-study/spatial-33052.preview.jpg" alt=""></a>
+          <small>ByteTrack</small><h2><a href="docs/object-tracking.html#candidate-e57363e2cb13a95e">공 가림 · Wan 위치 지시 (33052)</a></h2>
+          <p>공과 기둥의 앞뒤 관계를 지정하고 시드 33052로 생성했습니다.</p><div class="vr-votes" role="group" aria-label="내 영상 평가" data-video-id="bytetrack-occlusion-test/prompt-study/spatial-33052.mp4">
+      <button type="button" data-vote="like" aria-pressed="false">좋아요</button>
+      <button type="button" data-vote="dislike" aria-pressed="false">싫어요</button>
+      <span role="status"></span></div></article>
+<article class="video-card"><a class="video-thumb" href="docs/object-tracking.html#candidate-f739817d3eb3f275" tabindex="-1" aria-hidden="true"><img loading="lazy" decoding="async" src="media/vision/bytetrack-occlusion-test/prompt-study/spatial-33053.preview.jpg" alt=""></a>
+          <small>ByteTrack</small><h2><a href="docs/object-tracking.html#candidate-f739817d3eb3f275">공 가림 · Wan 위치 지시 (33053)</a></h2>
+          <p>같은 공간 관계 프롬프트를 유지하고 시드를 33053으로 바꿔 생성했습니다.</p><div class="vr-votes" role="group" aria-label="내 영상 평가" data-video-id="bytetrack-occlusion-test/prompt-study/spatial-33053.mp4">
+      <button type="button" data-vote="like" aria-pressed="false">좋아요</button>
+      <button type="button" data-vote="dislike" aria-pressed="false">싫어요</button>
+      <span role="status"></span></div></article>
+<article class="video-card"><a class="video-thumb" href="docs/residual-connections.html#candidate-d46b30e08e21b4ac" tabindex="-1" aria-hidden="true"><img loading="lazy" decoding="async" src="media/vision/resnet-skip-flow/clean-info/lesson-ko.preview.jpg" alt=""></a>
+          <small>ResNet 잔차 연결</small><h2><a href="docs/residual-connections.html#candidate-d46b30e08e21b4ac">잔차 합류 · 한국어 편집본</a></h2>
+          <p>경로와 셀 밝기를 두 장면으로 나누고 실측값과 한국어 설명을 합성했습니다.</p><div class="vr-votes" role="group" aria-label="내 영상 평가" data-video-id="resnet-skip-flow/clean-info/lesson-ko.mp4">
+      <button type="button" data-vote="like" aria-pressed="false">좋아요</button>
+      <button type="button" data-vote="dislike" aria-pressed="false">싫어요</button>
+      <span role="status"></span></div></article>
+<article class="video-card"><a class="video-thumb" href="docs/residual-connections.html#candidate-db9ca29ad9c85e2a" tabindex="-1" aria-hidden="true"><img loading="lazy" decoding="async" src="media/vision/resnet-skip-flow/clean-info/compare.preview.jpg" alt=""></a>
+          <small>ResNet 잔차 연결</small><h2><a href="docs/residual-connections.html#candidate-db9ca29ad9c85e2a">잔차 합류 · 시작과 끝 상태 비교</a></h2>
+          <p>이전 Wan, 새 Wan, 직접 그린 기준 도식을 같은 시점에 재생합니다.</p><div class="vr-votes" role="group" aria-label="내 영상 평가" data-video-id="resnet-skip-flow/clean-info/compare.mp4">
+      <button type="button" data-vote="like" aria-pressed="false">좋아요</button>
+      <button type="button" data-vote="dislike" aria-pressed="false">싫어요</button>
+      <span role="status"></span></div></article>
+<article class="video-card"><a class="video-thumb" href="docs/residual-connections.html#candidate-eb6a635f24300a2f" tabindex="-1" aria-hidden="true"><img loading="lazy" decoding="async" src="media/vision/resnet-skip-flow/clean-info/01_S01_KF01_paths_guide.preview.jpg" alt=""></a>
+          <small>ResNet 잔차 연결</small><h2><a href="docs/residual-connections.html#candidate-eb6a635f24300a2f">경로 합류 · 기준 도식</a></h2>
+          <p>두 갈래가 같은 점에서 만나도록 경로와 중간 움직임을 코드로 그렸습니다.</p><div class="vr-votes" role="group" aria-label="내 영상 평가" data-video-id="resnet-skip-flow/clean-info/01_S01_KF01_paths_guide.mp4">
+      <button type="button" data-vote="like" aria-pressed="false">좋아요</button>
+      <button type="button" data-vote="dislike" aria-pressed="false">싫어요</button>
+      <span role="status"></span></div></article>
+<article class="video-card"><a class="video-thumb" href="docs/residual-connections.html#candidate-bde79b8000160d32" tabindex="-1" aria-hidden="true"><img loading="lazy" decoding="async" src="media/vision/resnet-skip-flow/clean-info/01_S01_KF01_paths_wan.preview.jpg" alt=""></a>
+          <small>ResNet 잔차 연결</small><h2><a href="docs/residual-connections.html#candidate-bde79b8000160d32">경로 합류 · Wan</a></h2>
+          <p>같은 시작·끝 구도와 중간 경로를 담은 가이드로 Wan 장면을 생성했습니다.</p><div class="vr-votes" role="group" aria-label="내 영상 평가" data-video-id="resnet-skip-flow/clean-info/01_S01_KF01_paths_wan.mp4">
+      <button type="button" data-vote="like" aria-pressed="false">좋아요</button>
+      <button type="button" data-vote="dislike" aria-pressed="false">싫어요</button>
+      <span role="status"></span></div></article>
+<article class="video-card"><a class="video-thumb" href="docs/residual-connections.html#candidate-6d0846fe50dfe346" tabindex="-1" aria-hidden="true"><img loading="lazy" decoding="async" src="media/vision/resnet-skip-flow/clean-info/02_S02_KF02_cell_guide.preview.jpg" alt=""></a>
+          <small>ResNet 잔차 연결</small><h2><a href="docs/residual-connections.html#candidate-6d0846fe50dfe346">셀 밝기 · 기준 도식</a></h2>
+          <p>음의 잔차를 더한 셀의 밝기 변화를 고정 격자 위에 그렸습니다.</p><div class="vr-votes" role="group" aria-label="내 영상 평가" data-video-id="resnet-skip-flow/clean-info/02_S02_KF02_cell_guide.mp4">
+      <button type="button" data-vote="like" aria-pressed="false">좋아요</button>
+      <button type="button" data-vote="dislike" aria-pressed="false">싫어요</button>
+      <span role="status"></span></div></article>
+<article class="video-card"><a class="video-thumb" href="docs/residual-connections.html#candidate-a01169d931f29734" tabindex="-1" aria-hidden="true"><img loading="lazy" decoding="async" src="media/vision/resnet-skip-flow/clean-info/02_S02_KF02_cell_wan.preview.jpg" alt=""></a>
+          <small>ResNet 잔차 연결</small><h2><a href="docs/residual-connections.html#candidate-a01169d931f29734">셀 밝기 · Wan</a></h2>
+          <p>밝은 셀의 시작 상태와 보정 후 상태를 담은 가이드로 Wan 장면을 생성했습니다.</p><div class="vr-votes" role="group" aria-label="내 영상 평가" data-video-id="resnet-skip-flow/clean-info/02_S02_KF02_cell_wan.mp4">
+      <button type="button" data-vote="like" aria-pressed="false">좋아요</button>
+      <button type="button" data-vote="dislike" aria-pressed="false">싫어요</button>
+      <span role="status"></span></div></article>
+<article class="video-card"><a class="video-thumb" href="docs/residual-connections.html#candidate-5250683064df9208" tabindex="-1" aria-hidden="true"><img loading="lazy" decoding="async" src="media/vision/resnet-skip-flow/compare-wan.preview.jpg" alt=""></a>
+          <small>ResNet 잔차 연결</small><h2><a href="docs/residual-connections.html#candidate-5250683064df9208">잔차 합류 · 세 방식 비교</a></h2>
+          <p>기존 Remotion과 Google Flow, 로컬 Wan 장면을 같은 길이로 배열했습니다.</p><div class="vr-votes" role="group" aria-label="내 영상 평가" data-video-id="resnet-skip-flow/compare-wan.mp4">
+      <button type="button" data-vote="like" aria-pressed="false">좋아요</button>
+      <button type="button" data-vote="dislike" aria-pressed="false">싫어요</button>
+      <span role="status"></span></div></article>
+<article class="video-card"><a class="video-thumb" href="docs/residual-connections.html#candidate-442e9526da6d55b0" tabindex="-1" aria-hidden="true"><img loading="lazy" decoding="async" src="media/vision/resnet-skip-flow/compare-procedural.preview.jpg" alt=""></a>
+          <small>ResNet 잔차 연결</small><h2><a href="docs/residual-connections.html#candidate-442e9526da6d55b0">잔차 합류 · GPU 도식 비교</a></h2>
+          <p>기존 Remotion과 Flow 장면에 ComfyUI에서 만든 GPU 도식을 나란히 배치했습니다.</p><div class="vr-votes" role="group" aria-label="내 영상 평가" data-video-id="resnet-skip-flow/compare-procedural.mp4">
+      <button type="button" data-vote="like" aria-pressed="false">좋아요</button>
+      <button type="button" data-vote="dislike" aria-pressed="false">싫어요</button>
+      <span role="status"></span></div></article>
+<article class="video-card"><a class="video-thumb" href="docs/residual-connections.html#candidate-f549d823bd67ebaf" tabindex="-1" aria-hidden="true"><img loading="lazy" decoding="async" src="media/vision/resnet-skip-flow/comfy-gpu.preview.jpg" alt=""></a>
+          <small>ResNet 잔차 연결</small><h2><a href="docs/residual-connections.html#candidate-f549d823bd67ebaf">잔차 합류 · GPU 도식</a></h2>
+          <p>ComfyUI의 절차적 GPU 연산으로 경로와 셀 변화를 그렸습니다.</p><div class="vr-votes" role="group" aria-label="내 영상 평가" data-video-id="resnet-skip-flow/comfy-gpu.mp4">
+      <button type="button" data-vote="like" aria-pressed="false">좋아요</button>
+      <button type="button" data-vote="dislike" aria-pressed="false">싫어요</button>
+      <span role="status"></span></div></article>
+<article class="video-card"><a class="video-thumb" href="docs/residual-connections.html#candidate-5a85f1522d765c30" tabindex="-1" aria-hidden="true"><img loading="lazy" decoding="async" src="media/vision/resnet-skip-flow/flow-ko.preview.jpg" alt=""></a>
+          <small>ResNet 잔차 연결</small><h2><a href="docs/residual-connections.html#candidate-5a85f1522d765c30">잔차 합류 · Flow 한국어 편집</a></h2>
+          <p>Google Flow로 생성한 장면에 한국어 설명을 붙였습니다.</p><div class="vr-votes" role="group" aria-label="내 영상 평가" data-video-id="resnet-skip-flow/flow-ko.mp4">
+      <button type="button" data-vote="like" aria-pressed="false">좋아요</button>
+      <button type="button" data-vote="dislike" aria-pressed="false">싫어요</button>
+      <span role="status"></span></div></article>
+<article class="video-card"><a class="video-thumb" href="docs/residual-connections.html#candidate-e85357cb1603937b" tabindex="-1" aria-hidden="true"><img loading="lazy" decoding="async" src="media/vision/resnet-skip-flow/flow-original.preview.jpg" alt=""></a>
+          <small>ResNet 잔차 연결</small><h2><a href="docs/residual-connections.html#candidate-e85357cb1603937b">잔차 합류 · Google Flow 원본</a></h2>
+          <p>Veo 3.1 Lite에 격자와 두 경로의 합류 동작을 문장으로 입력했습니다.</p><div class="vr-votes" role="group" aria-label="내 영상 평가" data-video-id="resnet-skip-flow/flow-original.mp4">
+      <button type="button" data-vote="like" aria-pressed="false">좋아요</button>
+      <button type="button" data-vote="dislike" aria-pressed="false">싫어요</button>
+      <span role="status"></span></div></article>
+<article class="video-card"><a class="video-thumb" href="docs/residual-connections.html#candidate-8d92a00e55e8ae3e" tabindex="-1" aria-hidden="true"><img loading="lazy" decoding="async" src="media/vision/resnet-skip-flow/remotion-8s.preview.jpg" alt=""></a>
+          <small>ResNet 잔차 연결</small><h2><a href="docs/residual-connections.html#candidate-8d92a00e55e8ae3e">잔차 합류 · Remotion 발췌</a></h2>
+          <p>기존 해설의 분기, 덧셈, 결과 장면을 8초로 편집했습니다.</p><div class="vr-votes" role="group" aria-label="내 영상 평가" data-video-id="resnet-skip-flow/remotion-8s.mp4">
+      <button type="button" data-vote="like" aria-pressed="false">좋아요</button>
+      <button type="button" data-vote="dislike" aria-pressed="false">싫어요</button>
+      <span role="status"></span></div></article>
+<article class="video-card"><a class="video-thumb" href="docs/residual-connections.html#candidate-2e9f5d319fa84f9c" tabindex="-1" aria-hidden="true"><img loading="lazy" decoding="async" src="media/vision/resnet-skip-flow/wan-original.preview.jpg" alt=""></a>
+          <small>ResNet 잔차 연결</small><h2><a href="docs/residual-connections.html#candidate-2e9f5d319fa84f9c">잔차 합류 · Wan 원본</a></h2>
+          <p>시각적 장면 설명을 로컬 Wan 2.1에 입력해 생성했습니다.</p><div class="vr-votes" role="group" aria-label="내 영상 평가" data-video-id="resnet-skip-flow/wan-original.mp4">
+      <button type="button" data-vote="like" aria-pressed="false">좋아요</button>
+      <button type="button" data-vote="dislike" aria-pressed="false">싫어요</button>
+      <span role="status"></span></div></article>
+<article class="video-card"><a class="video-thumb" href="docs/residual-connections.html#candidate-e1602902e7aeeaca" tabindex="-1" aria-hidden="true"><img loading="lazy" decoding="async" src="media/vision/resnet-skip-flow/refinement/compare-trials.preview.jpg" alt=""></a>
+          <small>ResNet 잔차 연결</small><h2><a href="docs/residual-connections.html#candidate-e1602902e7aeeaca">합류 동작 · 프롬프트와 가이드 비교</a></h2>
+          <p>Google Flow와 Wan에서 조건을 바꿔 얻은 결과를 동시에 재생합니다.</p><div class="vr-votes" role="group" aria-label="내 영상 평가" data-video-id="resnet-skip-flow/refinement/compare-trials.mp4">
+      <button type="button" data-vote="like" aria-pressed="false">좋아요</button>
+      <button type="button" data-vote="dislike" aria-pressed="false">싫어요</button>
+      <span role="status"></span></div></article>
+<article class="video-card"><a class="video-thumb" href="docs/residual-connections.html#candidate-2098d85868c60fe5" tabindex="-1" aria-hidden="true"><img loading="lazy" decoding="async" src="media/vision/resnet-skip-flow/refinement/flow-text.preview.jpg" alt=""></a>
+          <small>ResNet 잔차 연결</small><h2><a href="docs/residual-connections.html#candidate-2098d85868c60fe5">합류 동작 · Flow 텍스트</a></h2>
+          <p>격자와 주황 표식의 움직임을 중심으로 프롬프트를 작성했습니다.</p><div class="vr-votes" role="group" aria-label="내 영상 평가" data-video-id="resnet-skip-flow/refinement/flow-text.mp4">
+      <button type="button" data-vote="like" aria-pressed="false">좋아요</button>
+      <button type="button" data-vote="dislike" aria-pressed="false">싫어요</button>
+      <span role="status"></span></div></article>
+<article class="video-card"><a class="video-thumb" href="docs/residual-connections.html#candidate-99e298456dbb167f" tabindex="-1" aria-hidden="true"><img loading="lazy" decoding="async" src="media/vision/resnet-skip-flow/refinement/flow-stages.preview.jpg" alt=""></a>
+          <small>ResNet 잔차 연결</small><h2><a href="docs/residual-connections.html#candidate-99e298456dbb167f">합류 동작 · Flow 시간 지시</a></h2>
+          <p>격자의 모양과 두 경로의 공통 끝점을 지정하고 동작을 세 시간 구간으로 나눴습니다.</p><div class="vr-votes" role="group" aria-label="내 영상 평가" data-video-id="resnet-skip-flow/refinement/flow-stages.mp4">
+      <button type="button" data-vote="like" aria-pressed="false">좋아요</button>
+      <button type="button" data-vote="dislike" aria-pressed="false">싫어요</button>
+      <span role="status"></span></div></article>
+<article class="video-card"><a class="video-thumb" href="docs/residual-connections.html#candidate-3200fade3e70fee6" tabindex="-1" aria-hidden="true"><img loading="lazy" decoding="async" src="media/vision/resnet-skip-flow/refinement/wan-text.preview.jpg" alt=""></a>
+          <small>ResNet 잔차 연결</small><h2><a href="docs/residual-connections.html#candidate-3200fade3e70fee6">합류 동작 · Wan 텍스트</a></h2>
+          <p>Flow와 같은 동작 중심 프롬프트를 로컬 Wan에 입력했습니다.</p><div class="vr-votes" role="group" aria-label="내 영상 평가" data-video-id="resnet-skip-flow/refinement/wan-text.mp4">
+      <button type="button" data-vote="like" aria-pressed="false">좋아요</button>
+      <button type="button" data-vote="dislike" aria-pressed="false">싫어요</button>
+      <span role="status"></span></div></article>
+<article class="video-card"><a class="video-thumb" href="docs/residual-connections.html#candidate-7996dde6b135b6a9" tabindex="-1" aria-hidden="true"><img loading="lazy" decoding="async" src="media/vision/resnet-skip-flow/refinement/wan-guided.preview.jpg" alt=""></a>
+          <small>ResNet 잔차 연결</small><h2><a href="docs/residual-connections.html#candidate-7996dde6b135b6a9">합류 동작 · Wan 경로 가이드</a></h2>
+          <p>격자와 표식의 이동을 그린 65프레임 가이드를 Wan에 입력했습니다.</p><div class="vr-votes" role="group" aria-label="내 영상 평가" data-video-id="resnet-skip-flow/refinement/wan-guided.mp4">
+      <button type="button" data-vote="like" aria-pressed="false">좋아요</button>
+      <button type="button" data-vote="dislike" aria-pressed="false">싫어요</button>
+      <span role="status"></span></div></article>
+<article class="video-card"><a class="video-thumb" href="docs/residual-connections.html#candidate-db0db75803ad531b" tabindex="-1" aria-hidden="true"><img loading="lazy" decoding="async" src="media/vision/resnet-skip-flow/refinement/wan-contrast.preview.jpg" alt=""></a>
+          <small>ResNet 잔차 연결</small><h2><a href="docs/residual-connections.html#candidate-db0db75803ad531b">합류 동작 · Wan 대비 조정</a></h2>
+          <p>Wan 가이드의 마지막 셀 밝기 배율을 0.60으로 낮춰 생성했습니다.</p><div class="vr-votes" role="group" aria-label="내 영상 평가" data-video-id="resnet-skip-flow/refinement/wan-contrast.mp4">
+      <button type="button" data-vote="like" aria-pressed="false">좋아요</button>
+      <button type="button" data-vote="dislike" aria-pressed="false">싫어요</button>
+      <span role="status"></span></div></article>
+<article class="video-card"><a class="video-thumb" href="docs/residual-connections.html#candidate-bd14b7a2c4f833b0" tabindex="-1" aria-hidden="true"><img loading="lazy" decoding="async" src="media/vision/resnet-skip-flow/refinement/resnet-motion-guide.preview.jpg" alt=""></a>
+          <small>ResNet 잔차 연결</small><h2><a href="docs/residual-connections.html#candidate-bd14b7a2c4f833b0">합류 동작 · 경로 가이드 원본</a></h2>
+          <p>같은 끝점에서 만나도록 격자와 표식의 경로를 프레임마다 그렸습니다.</p><div class="vr-votes" role="group" aria-label="내 영상 평가" data-video-id="resnet-skip-flow/refinement/resnet-motion-guide.mp4">
+      <button type="button" data-vote="like" aria-pressed="false">좋아요</button>
+      <button type="button" data-vote="dislike" aria-pressed="false">싫어요</button>
+      <span role="status"></span></div></article>
+<article class="video-card"><a class="video-thumb" href="docs/residual-connections.html#candidate-02d50c5a4ae21c96" tabindex="-1" aria-hidden="true"><img loading="lazy" decoding="async" src="media/vision/resnet-skip-flow/refinement/contrast-guide/resnet-motion-guide-0.6.preview.jpg" alt=""></a>
+          <small>ResNet 잔차 연결</small><h2><a href="docs/residual-connections.html#candidate-02d50c5a4ae21c96">합류 동작 · 대비 가이드 원본</a></h2>
+          <p>마지막 셀의 밝기 배율을 0.60으로 지정해 경로 가이드를 다시 그렸습니다.</p><div class="vr-votes" role="group" aria-label="내 영상 평가" data-video-id="resnet-skip-flow/refinement/contrast-guide/resnet-motion-guide-0.6.mp4">
+      <button type="button" data-vote="like" aria-pressed="false">좋아요</button>
+      <button type="button" data-vote="dislike" aria-pressed="false">싫어요</button>
+      <span role="status"></span></div></article>
+<article class="video-card"><a class="video-thumb" href="docs/vision-transformer.html#candidate-4a240cafa3a3468e" tabindex="-1" aria-hidden="true"><img loading="lazy" decoding="async" src="media/vision/concept-trials/patch/lesson-ko.preview.jpg" alt=""></a>
+          <small>Vision Transformer</small><h2><a href="docs/vision-transformer.html#candidate-4a240cafa3a3468e">한국어 편집본</a></h2>
+          <p>Flow의 커피 사진을 고정하고 계산한 격자와 한국어 설명을 합성했습니다.</p><div class="vr-votes" role="group" aria-label="내 영상 평가" data-video-id="concept-trials/patch/lesson-ko.mp4">
+      <button type="button" data-vote="like" aria-pressed="false">좋아요</button>
+      <button type="button" data-vote="dislike" aria-pressed="false">싫어요</button>
+      <span role="status"></span></div></article>
+<article class="video-card"><a class="video-thumb" href="docs/vision-transformer.html#candidate-a55e66de05a08b78" tabindex="-1" aria-hidden="true"><img loading="lazy" decoding="async" src="media/vision/concept-trials/patch/existing.preview.jpg" alt=""></a>
+          <small>Vision Transformer</small><h2><a href="docs/vision-transformer.html#candidate-a55e66de05a08b78">기존 Remotion 발췌</a></h2>
+          <p>기존 해설에서 두 구간을 4초씩 잘라 비교용 기준 영상을 만들었습니다.</p><div class="vr-votes" role="group" aria-label="내 영상 평가" data-video-id="concept-trials/patch/existing.mp4">
+      <button type="button" data-vote="like" aria-pressed="false">좋아요</button>
+      <button type="button" data-vote="dislike" aria-pressed="false">싫어요</button>
+      <span role="status"></span></div></article>
+<article class="video-card"><a class="video-thumb" href="docs/vision-transformer.html#candidate-e8e1aef752664fea" tabindex="-1" aria-hidden="true"><img loading="lazy" decoding="async" src="media/vision/concept-trials/patch/flow.preview.jpg" alt=""></a>
+          <small>Vision Transformer</small><h2><a href="docs/vision-transformer.html#candidate-e8e1aef752664fea">Google Flow 생성본</a></h2>
+          <p>시작·중간·끝 상태를 문장으로 지정해 Veo 3.1 Lite에서 8초 영상을 생성했습니다.</p><div class="vr-votes" role="group" aria-label="내 영상 평가" data-video-id="concept-trials/patch/flow.mp4">
+      <button type="button" data-vote="like" aria-pressed="false">좋아요</button>
+      <button type="button" data-vote="dislike" aria-pressed="false">싫어요</button>
+      <span role="status"></span></div></article>
+<article class="video-card"><a class="video-thumb" href="docs/vision-transformer.html#candidate-2a09ad1395317224" tabindex="-1" aria-hidden="true"><img loading="lazy" decoding="async" src="media/vision/concept-trials/patch/wan.preview.jpg" alt=""></a>
+          <small>Vision Transformer</small><h2><a href="docs/vision-transformer.html#candidate-2a09ad1395317224">Wan 가이드 생성본</a></h2>
+          <p>같은 장면 설명에 직접 그린 65프레임 가이드를 추가해 로컬 Wan 2.1로 생성했습니다.</p><div class="vr-votes" role="group" aria-label="내 영상 평가" data-video-id="concept-trials/patch/wan.mp4">
+      <button type="button" data-vote="like" aria-pressed="false">좋아요</button>
+      <button type="button" data-vote="dislike" aria-pressed="false">싫어요</button>
+      <span role="status"></span></div></article>
+<article class="video-card"><a class="video-thumb" href="docs/vision-transformer.html#candidate-8bfa3ae3f0f127e5" tabindex="-1" aria-hidden="true"><img loading="lazy" decoding="async" src="media/vision/concept-trials/compare.preview.jpg" alt=""></a>
+          <small>세 주제 비교</small><h2><a href="docs/vision-transformer.html#candidate-8bfa3ae3f0f127e5">세 주제 모아보기 · 네 방식 비교</a></h2>
+          <p>ViT 패치, GIoU, 모션 블러의 Remotion·Flow·Wan·한국어 편집본을 나란히 재생합니다.</p><div class="vr-votes" role="group" aria-label="내 영상 평가" data-video-id="concept-trials/compare.mp4">
+      <button type="button" data-vote="like" aria-pressed="false">좋아요</button>
+      <button type="button" data-vote="dislike" aria-pressed="false">싫어요</button>
+      <span role="status"></span></div></article>
+<article class="video-card"><a class="video-thumb" href="docs/vision-transformer.html#candidate-da35e004e96d546e" tabindex="-1" aria-hidden="true"><img loading="lazy" decoding="async" src="media/vision/concept-trials/lessons-ko.preview.jpg" alt=""></a>
+          <small>세 주제 비교</small><h2><a href="docs/vision-transformer.html#candidate-da35e004e96d546e">세 주제 모아보기 · 한국어 해설</a></h2>
+          <p>ViT 패치, GIoU, 모션 블러의 한국어 편집본을 8초씩 이어 붙였습니다.</p><div class="vr-votes" role="group" aria-label="내 영상 평가" data-video-id="concept-trials/lessons-ko.mp4">
+      <button type="button" data-vote="like" aria-pressed="false">좋아요</button>
+      <button type="button" data-vote="dislike" aria-pressed="false">싫어요</button>
+      <span role="status"></span></div></article>
+<article class="video-card"><a class="video-thumb" href="docs/iou-losses.html#candidate-9fcbf993815c4f58" tabindex="-1" aria-hidden="true"><img loading="lazy" decoding="async" src="media/vision/concept-trials/boxes/lesson-ko.preview.jpg" alt=""></a>
+          <small>GIoU</small><h2><a href="docs/iou-losses.html#candidate-9fcbf993815c4f58">한국어 편집본</a></h2>
+          <p>Wan의 상자 움직임에 간격 표시선과 계산한 GIoU 점수, 한국어 해설을 붙였습니다.</p><div class="vr-votes" role="group" aria-label="내 영상 평가" data-video-id="concept-trials/boxes/lesson-ko.mp4">
+      <button type="button" data-vote="like" aria-pressed="false">좋아요</button>
+      <button type="button" data-vote="dislike" aria-pressed="false">싫어요</button>
+      <span role="status"></span></div></article>
+<article class="video-card"><a class="video-thumb" href="docs/iou-losses.html#candidate-2a85108d9d8ad640" tabindex="-1" aria-hidden="true"><img loading="lazy" decoding="async" src="media/vision/concept-trials/boxes/existing.preview.jpg" alt=""></a>
+          <small>GIoU</small><h2><a href="docs/iou-losses.html#candidate-2a85108d9d8ad640">기존 Remotion 발췌</a></h2>
+          <p>기존 해설에서 두 구간을 4초씩 잘라 비교용 기준 영상을 만들었습니다.</p><div class="vr-votes" role="group" aria-label="내 영상 평가" data-video-id="concept-trials/boxes/existing.mp4">
+      <button type="button" data-vote="like" aria-pressed="false">좋아요</button>
+      <button type="button" data-vote="dislike" aria-pressed="false">싫어요</button>
+      <span role="status"></span></div></article>
+<article class="video-card"><a class="video-thumb" href="docs/iou-losses.html#candidate-fde744a4fa4dbc20" tabindex="-1" aria-hidden="true"><img loading="lazy" decoding="async" src="media/vision/concept-trials/boxes/flow.preview.jpg" alt=""></a>
+          <small>GIoU</small><h2><a href="docs/iou-losses.html#candidate-fde744a4fa4dbc20">Google Flow 생성본</a></h2>
+          <p>시작·중간·끝 상태를 문장으로 지정해 Veo 3.1 Lite에서 8초 영상을 생성했습니다.</p><div class="vr-votes" role="group" aria-label="내 영상 평가" data-video-id="concept-trials/boxes/flow.mp4">
+      <button type="button" data-vote="like" aria-pressed="false">좋아요</button>
+      <button type="button" data-vote="dislike" aria-pressed="false">싫어요</button>
+      <span role="status"></span></div></article>
+<article class="video-card"><a class="video-thumb" href="docs/iou-losses.html#candidate-7468671e64417380" tabindex="-1" aria-hidden="true"><img loading="lazy" decoding="async" src="media/vision/concept-trials/boxes/wan.preview.jpg" alt=""></a>
+          <small>GIoU</small><h2><a href="docs/iou-losses.html#candidate-7468671e64417380">Wan 가이드 생성본</a></h2>
+          <p>같은 장면 설명에 직접 그린 65프레임 가이드를 추가해 로컬 Wan 2.1로 생성했습니다.</p><div class="vr-votes" role="group" aria-label="내 영상 평가" data-video-id="concept-trials/boxes/wan.mp4">
+      <button type="button" data-vote="like" aria-pressed="false">좋아요</button>
+      <button type="button" data-vote="dislike" aria-pressed="false">싫어요</button>
+      <span role="status"></span></div></article>
+<article class="video-card"><a class="video-thumb" href="docs/deblurring.html#candidate-356e1b04d8e1ab3d" tabindex="-1" aria-hidden="true"><img loading="lazy" decoding="async" src="media/vision/concept-trials/exposure/lesson-ko.preview.jpg" alt=""></a>
+          <small>GyroDVD</small><h2><a href="docs/deblurring.html#candidate-356e1b04d8e1ab3d">한국어 편집본</a></h2>
+          <p>Flow로 만든 광학 장면에 Wan의 위치 누적 도식과 한국어 음성을 이어 붙였습니다.</p><div class="vr-votes" role="group" aria-label="내 영상 평가" data-video-id="concept-trials/exposure/lesson-ko.mp4">
+      <button type="button" data-vote="like" aria-pressed="false">좋아요</button>
+      <button type="button" data-vote="dislike" aria-pressed="false">싫어요</button>
+      <span role="status"></span></div></article>
+<article class="video-card"><a class="video-thumb" href="docs/deblurring.html#candidate-1c5282572ab98462" tabindex="-1" aria-hidden="true"><img loading="lazy" decoding="async" src="media/vision/concept-trials/exposure/existing.preview.jpg" alt=""></a>
+          <small>GyroDVD</small><h2><a href="docs/deblurring.html#candidate-1c5282572ab98462">기존 Remotion 발췌</a></h2>
+          <p>기존 해설에서 두 구간을 4초씩 잘라 비교용 기준 영상을 만들었습니다.</p><div class="vr-votes" role="group" aria-label="내 영상 평가" data-video-id="concept-trials/exposure/existing.mp4">
+      <button type="button" data-vote="like" aria-pressed="false">좋아요</button>
+      <button type="button" data-vote="dislike" aria-pressed="false">싫어요</button>
+      <span role="status"></span></div></article>
+<article class="video-card"><a class="video-thumb" href="docs/deblurring.html#candidate-0df5369f267fd5ba" tabindex="-1" aria-hidden="true"><img loading="lazy" decoding="async" src="media/vision/concept-trials/exposure/flow.preview.jpg" alt=""></a>
+          <small>GyroDVD</small><h2><a href="docs/deblurring.html#candidate-0df5369f267fd5ba">Google Flow 생성본</a></h2>
+          <p>시작·중간·끝 상태를 문장으로 지정해 Veo 3.1 Lite에서 8초 영상을 생성했습니다.</p><div class="vr-votes" role="group" aria-label="내 영상 평가" data-video-id="concept-trials/exposure/flow.mp4">
+      <button type="button" data-vote="like" aria-pressed="false">좋아요</button>
+      <button type="button" data-vote="dislike" aria-pressed="false">싫어요</button>
+      <span role="status"></span></div></article>
+<article class="video-card"><a class="video-thumb" href="docs/deblurring.html#candidate-db608f86273a36a0" tabindex="-1" aria-hidden="true"><img loading="lazy" decoding="async" src="media/vision/concept-trials/exposure/wan.preview.jpg" alt=""></a>
+          <small>GyroDVD</small><h2><a href="docs/deblurring.html#candidate-db608f86273a36a0">Wan 가이드 생성본</a></h2>
+          <p>같은 장면 설명에 직접 그린 65프레임 가이드를 추가해 로컬 Wan 2.1로 생성했습니다.</p><div class="vr-votes" role="group" aria-label="내 영상 평가" data-video-id="concept-trials/exposure/wan.mp4">
+      <button type="button" data-vote="like" aria-pressed="false">좋아요</button>
+      <button type="button" data-vote="dislike" aria-pressed="false">싫어요</button>
+      <span role="status"></span></div></article>
+<article class="video-card"><a class="video-thumb" href="docs/interpretability.html#candidate-36a68a0bb79d35d2" tabindex="-1" aria-hidden="true"><img loading="lazy" decoding="async" src="media/vision/gradcam-lab/remotion-comfy.preview.jpg" alt=""></a>
+          <small>Grad-CAM</small><h2><a href="docs/interpretability.html#candidate-36a68a0bb79d35d2">Grad-CAM · 두 지도 비교</a></h2>
+          <p>기존 Remotion 영상 옆에서 ComfyUI로 고양이와 커피의 실측 활성화 지도를 보간했습니다.</p><div class="vr-votes" role="group" aria-label="내 영상 평가" data-video-id="gradcam-lab/remotion-comfy.mp4">
+      <button type="button" data-vote="like" aria-pressed="false">좋아요</button>
+      <button type="button" data-vote="dislike" aria-pressed="false">싫어요</button>
+      <span role="status"></span></div></article>
+<article class="video-card"><a class="video-thumb" href="docs/detr-lineage.html#video-explainer" tabindex="-1" aria-hidden="true"><img loading="lazy" decoding="async" src="media/vision/rt-detr-v4/poster.jpg" alt=""></a>
+          <small>RT-DETRv4</small><h2><a href="docs/detr-lineage.html#video-explainer">교사 없이 어떻게 더 잘 검출할까?</a></h2>
+          <p>Remotion으로 대본의 도식과 애니메이션을 그리고 한국어 해설과 자막을 붙였습니다.</p><div class="vr-votes" role="group" aria-label="내 영상 평가" data-video-id="rt-detr-v4/video.mp4">
+      <button type="button" data-vote="like" aria-pressed="false">좋아요</button>
+      <button type="button" data-vote="dislike" aria-pressed="false">싫어요</button>
+      <span role="status"></span></div></article>
+<article class="video-card"><a class="video-thumb" href="docs/depth-estimation.html#video-explainer" tabindex="-1" aria-hidden="true"><img loading="lazy" decoding="async" src="media/vision/endoda3/poster.jpg" alt=""></a>
+          <small>EndoDA3</small><h2><a href="docs/depth-estimation.html#video-explainer">움직인 점의 깊이를 믿어도 될까?</a></h2>
+          <p>Remotion으로 대본의 도식과 애니메이션을 그리고 한국어 해설과 자막을 붙였습니다.</p><div class="vr-votes" role="group" aria-label="내 영상 평가" data-video-id="endoda3/video.mp4">
+      <button type="button" data-vote="like" aria-pressed="false">좋아요</button>
+      <button type="button" data-vote="dislike" aria-pressed="false">싫어요</button>
+      <span role="status"></span></div></article>
+<article class="video-card"><a class="video-thumb" href="docs/depth-estimation.html#video-endostreamdepth" tabindex="-1" aria-hidden="true"><img loading="lazy" decoding="async" src="media/vision/endostreamdepth/poster.jpg" alt=""></a>
+          <small>EndoStreamDepth</small><h2><a href="docs/depth-estimation.html#video-endostreamdepth">깊이가 프레임마다 흔들린다면?</a></h2>
+          <p>Remotion으로 대본의 도식과 애니메이션을 그리고 한국어 해설과 자막을 붙였습니다.</p><div class="vr-votes" role="group" aria-label="내 영상 평가" data-video-id="endostreamdepth/video.mp4">
+      <button type="button" data-vote="like" aria-pressed="false">좋아요</button>
+      <button type="button" data-vote="dislike" aria-pressed="false">싫어요</button>
+      <span role="status"></span></div></article>
+<article class="video-card"><a class="video-thumb" href="docs/rf-detr.html#video-explainer" tabindex="-1" aria-hidden="true"><img loading="lazy" decoding="async" src="media/vision/rf-detr-atto/poster.jpg" alt=""></a>
+          <small>RF-DETR Atto</small><h2><a href="docs/rf-detr.html#video-explainer">디코더 없이 어떻게 검출할까?</a></h2>
+          <p>Remotion으로 대본의 도식과 애니메이션을 그리고 한국어 해설과 자막을 붙였습니다.</p><div class="vr-votes" role="group" aria-label="내 영상 평가" data-video-id="rf-detr-atto/video.mp4">
+      <button type="button" data-vote="like" aria-pressed="false">좋아요</button>
+      <button type="button" data-vote="dislike" aria-pressed="false">싫어요</button>
+      <span role="status"></span></div></article>
+<article class="video-card"><a class="video-thumb" href="docs/super-resolution.html#video-explainer" tabindex="-1" aria-hidden="true"><img loading="lazy" decoding="async" src="media/vision/mobile-int8-sr/poster.jpg" alt=""></a>
+          <small>모바일 INT8 초해상도</small><h2><a href="docs/super-resolution.html#video-explainer">왜 합친 뒤에 양자화할까?</a></h2>
+          <p>Remotion으로 대본의 도식과 애니메이션을 그리고 한국어 해설과 자막을 붙였습니다.</p><div class="vr-votes" role="group" aria-label="내 영상 평가" data-video-id="mobile-int8-sr/video.mp4">
+      <button type="button" data-vote="like" aria-pressed="false">좋아요</button>
+      <button type="button" data-vote="dislike" aria-pressed="false">싫어요</button>
+      <span role="status"></span></div></article>
+<article class="video-card"><a class="video-thumb" href="docs/local-features.html#video-explainer" tabindex="-1" aria-hidden="true"><img loading="lazy" decoding="async" src="media/vision/loma/poster.jpg" alt=""></a>
+          <small>LoMa</small><h2><a href="docs/local-features.html#video-explainer">같은 창문을 어떻게 찾을까?</a></h2>
+          <p>Remotion으로 대본의 도식과 애니메이션을 그리고 한국어 해설과 자막을 붙였습니다.</p><div class="vr-votes" role="group" aria-label="내 영상 평가" data-video-id="loma/video.mp4">
+      <button type="button" data-vote="like" aria-pressed="false">좋아요</button>
+      <button type="button" data-vote="dislike" aria-pressed="false">싫어요</button>
+      <span role="status"></span></div></article>
+<article class="video-card"><a class="video-thumb" href="docs/optical-flow.html#video-explainer" tabindex="-1" aria-hidden="true"><img loading="lazy" decoding="async" src="media/vision/flow-correlation/poster.jpg" alt=""></a>
+          <small>All-Pairs Correlation</small><h2><a href="docs/optical-flow.html#video-explainer">모든 점의 상관값을 저장해야 할까?</a></h2>
+          <p>Remotion으로 대본의 도식과 애니메이션을 그리고 한국어 해설과 자막을 붙였습니다.</p><div class="vr-votes" role="group" aria-label="내 영상 평가" data-video-id="flow-correlation/video.mp4">
+      <button type="button" data-vote="like" aria-pressed="false">좋아요</button>
+      <button type="button" data-vote="dislike" aria-pressed="false">싫어요</button>
+      <span role="status"></span></div></article>
+<article class="video-card"><a class="video-thumb" href="docs/deblurring.html#video-explainer" tabindex="-1" aria-hidden="true"><img loading="lazy" decoding="async" src="media/vision/gyrodvd/poster.jpg" alt=""></a>
+          <small>GyroDVD</small><h2><a href="docs/deblurring.html#video-explainer">자이로가 놓친 흔들림은 어디에?</a></h2>
+          <p>Remotion으로 대본의 도식과 애니메이션을 그리고 한국어 해설과 자막을 붙였습니다.</p><div class="vr-votes" role="group" aria-label="내 영상 평가" data-video-id="gyrodvd/video.mp4">
+      <button type="button" data-vote="like" aria-pressed="false">좋아요</button>
+      <button type="button" data-vote="dislike" aria-pressed="false">싫어요</button>
+      <span role="status"></span></div></article>
+<article class="video-card"><a class="video-thumb" href="docs/denoising.html#video-explainer" tabindex="-1" aria-hidden="true"><img loading="lazy" decoding="async" src="media/vision/mobile-raw-denoising/poster.jpg" alt=""></a>
+          <small>Mobile RAW Denoising</small><h2><a href="docs/denoising.html#video-explainer">어두운 4K 영상은 어디서 보정할까?</a></h2>
+          <p>Remotion으로 대본의 도식과 애니메이션을 그리고 한국어 해설과 자막을 붙였습니다.</p><div class="vr-votes" role="group" aria-label="내 영상 평가" data-video-id="mobile-raw-denoising/video.mp4">
+      <button type="button" data-vote="like" aria-pressed="false">좋아요</button>
+      <button type="button" data-vote="dislike" aria-pressed="false">싫어요</button>
+      <span role="status"></span></div></article>
+<article class="video-card"><a class="video-thumb" href="docs/segmentation.html#video-explainer" tabindex="-1" aria-hidden="true"><img loading="lazy" decoding="async" src="media/vision/car-sam/poster.jpg" alt=""></a>
+          <small>CAR-SAM</small><h2><a href="docs/segmentation.html#video-explainer">4비트에서 마스크 단서가 퍼진다면?</a></h2>
+          <p>Remotion으로 대본의 도식과 애니메이션을 그리고 한국어 해설과 자막을 붙였습니다.</p><div class="vr-votes" role="group" aria-label="내 영상 평가" data-video-id="car-sam/video.mp4">
+      <button type="button" data-vote="like" aria-pressed="false">좋아요</button>
+      <button type="button" data-vote="dislike" aria-pressed="false">싫어요</button>
+      <span role="status"></span></div></article>
+<article class="video-card"><a class="video-thumb" href="docs/hdr-tone-mapping.html#video-explainer" tabindex="-1" aria-hidden="true"><img loading="lazy" decoding="async" src="media/vision/fastgamer/poster.jpg" alt=""></a>
+          <small>FastGaMer</small><h2><a href="docs/hdr-tone-mapping.html#video-explainer">밝기만 키우면 HDR 색도 돌아올까?</a></h2>
+          <p>Remotion으로 대본의 도식과 애니메이션을 그리고 한국어 해설과 자막을 붙였습니다.</p><div class="vr-votes" role="group" aria-label="내 영상 평가" data-video-id="fastgamer/video.mp4">
+      <button type="button" data-vote="like" aria-pressed="false">좋아요</button>
+      <button type="button" data-vote="dislike" aria-pressed="false">싫어요</button>
+      <span role="status"></span></div></article>
+<article class="video-card"><a class="video-thumb" href="docs/isp-pipeline.html#video-explainer" tabindex="-1" aria-hidden="true"><img loading="lazy" decoding="async" src="media/vision/spectral-mobile-color/poster.jpg" alt=""></a>
+          <small>다중분광 색 보정</small><h2><a href="docs/isp-pipeline.html#video-explainer">RGB 값이 같은 두 표면의 색을 어떻게 보정할까?</a></h2>
+          <p>Remotion으로 대본의 도식과 애니메이션을 그리고 한국어 해설과 자막을 붙였습니다.</p><div class="vr-votes" role="group" aria-label="내 영상 평가" data-video-id="spectral-mobile-color/video.mp4">
+      <button type="button" data-vote="like" aria-pressed="false">좋아요</button>
+      <button type="button" data-vote="dislike" aria-pressed="false">싫어요</button>
+      <span role="status"></span></div></article>
+<article class="video-card"><a class="video-thumb" href="docs/object-tracking.html#video-explainer" tabindex="-1" aria-hidden="true"><img loading="lazy" decoding="async" src="media/vision/verifier-point-tracking/poster.jpg" alt=""></a>
+          <small>Verifier 점 추적</small><h2><a href="docs/object-tracking.html#video-explainer">가려졌던 점이 다시 보이면 어느 추적기를 믿을까?</a></h2>
+          <p>Remotion으로 대본의 도식과 애니메이션을 그리고 한국어 해설과 자막을 붙였습니다.</p><div class="vr-votes" role="group" aria-label="내 영상 평가" data-video-id="verifier-point-tracking/video.mp4">
+      <button type="button" data-vote="like" aria-pressed="false">좋아요</button>
+      <button type="button" data-vote="dislike" aria-pressed="false">싫어요</button>
+      <span role="status"></span></div></article>
+<article class="video-card"><a class="video-thumb" href="docs/pruning-sparsity.html#video-explainer" tabindex="-1" aria-hidden="true"><img loading="lazy" decoding="async" src="media/vision/nuwa-vit/poster.jpg" alt=""></a>
+          <small>NuWa</small><h2><a href="docs/pruning-sparsity.html#video-explainer">두 종류만 구별할 기기에 어떤 ViT를 남길까?</a></h2>
+          <p>Remotion으로 대본의 도식과 애니메이션을 그리고 한국어 해설과 자막을 붙였습니다.</p><div class="vr-votes" role="group" aria-label="내 영상 평가" data-video-id="nuwa-vit/video.mp4">
+      <button type="button" data-vote="like" aria-pressed="false">좋아요</button>
+      <button type="button" data-vote="dislike" aria-pressed="false">싫어요</button>
+      <span role="status"></span></div></article>
+<article class="video-card"><a class="video-thumb" href="docs/nerf-3d.html#video-explainer" tabindex="-1" aria-hidden="true"><img loading="lazy" decoding="async" src="media/vision/seele-3dgs/poster.jpg" alt=""></a>
+          <small>SEELE</small><h2><a href="docs/nerf-3d.html#video-explainer">3D 가우시안 중 어느 것부터 계산할까?</a></h2>
+          <p>Remotion으로 대본의 도식과 애니메이션을 그리고 한국어 해설과 자막을 붙였습니다.</p><div class="vr-votes" role="group" aria-label="내 영상 평가" data-video-id="seele-3dgs/video.mp4">
+      <button type="button" data-vote="like" aria-pressed="false">좋아요</button>
+      <button type="button" data-vote="dislike" aria-pressed="false">싫어요</button>
+      <span role="status"></span></div></article>
+<article class="video-card"><a class="video-thumb" href="docs/image-quality-metrics.html#video-explainer" tabindex="-1" aria-hidden="true"><img loading="lazy" decoding="async" src="media/vision/pr-iqa/poster.jpg" alt=""></a>
+          <small>PR-IQA</small><h2><a href="docs/image-quality-metrics.html#video-explainer">같은 시점의 정답 사진 없이 화질을 어떻게 잴까?</a></h2>
+          <p>Remotion으로 대본의 도식과 애니메이션을 그리고 한국어 해설과 자막을 붙였습니다.</p><div class="vr-votes" role="group" aria-label="내 영상 평가" data-video-id="pr-iqa/video.mp4">
+      <button type="button" data-vote="like" aria-pressed="false">좋아요</button>
+      <button type="button" data-vote="dislike" aria-pressed="false">싫어요</button>
+      <span role="status"></span></div></article>
+<article class="video-card"><a class="video-thumb" href="docs/yolox.html#video-explainer" tabindex="-1" aria-hidden="true"><img loading="lazy" decoding="async" src="media/vision/yolox-simota/poster.jpg" alt=""></a>
+          <small>YOLOX · SimOTA</small><h2><a href="docs/yolox.html#video-explainer">정답 상자 하나에 몇 개의 후보를 배정할까?</a></h2>
+          <p>Remotion으로 대본의 도식과 애니메이션을 그리고 한국어 해설과 자막을 붙였습니다.</p><div class="vr-votes" role="group" aria-label="내 영상 평가" data-video-id="yolox-simota/video.mp4">
+      <button type="button" data-vote="like" aria-pressed="false">좋아요</button>
+      <button type="button" data-vote="dislike" aria-pressed="false">싫어요</button>
+      <span role="status"></span></div></article>
+<article class="video-card"><a class="video-thumb" href="docs/nms.html#video-explainer" tabindex="-1" aria-hidden="true"><img loading="lazy" decoding="async" src="media/vision/soft-nms/poster.jpg" alt=""></a>
+          <small>Soft-NMS</small><h2><a href="docs/nms.html#video-explainer">겹친 검출 상자의 점수를 얼마나 낮출까?</a></h2>
+          <p>Remotion으로 대본의 도식과 애니메이션을 그리고 한국어 해설과 자막을 붙였습니다.</p><div class="vr-votes" role="group" aria-label="내 영상 평가" data-video-id="soft-nms/video.mp4">
+      <button type="button" data-vote="like" aria-pressed="false">좋아요</button>
+      <button type="button" data-vote="dislike" aria-pressed="false">싫어요</button>
+      <span role="status"></span></div></article>
+<article class="video-card"><a class="video-thumb" href="docs/vision-transformer.html#video-explainer" tabindex="-1" aria-hidden="true"><img loading="lazy" decoding="async" src="media/vision/vit-patch-tokens/poster.jpg" alt=""></a>
+          <small>Vision Transformer</small><h2><a href="docs/vision-transformer.html#video-explainer">사진을 자르는 크기가 어텐션을 얼마나 바꿀까?</a></h2>
+          <p>Remotion으로 대본의 도식과 애니메이션을 그리고 한국어 해설과 자막을 붙였습니다.</p><div class="vr-votes" role="group" aria-label="내 영상 평가" data-video-id="vit-patch-tokens/video.mp4">
+      <button type="button" data-vote="like" aria-pressed="false">좋아요</button>
+      <button type="button" data-vote="dislike" aria-pressed="false">싫어요</button>
+      <span role="status"></span></div></article>
+<article class="video-card"><a class="video-thumb" href="docs/clip.html#video-explainer" tabindex="-1" aria-hidden="true"><img loading="lazy" decoding="async" src="media/vision/clip-zero-shot/poster.jpg" alt=""></a>
+          <small>CLIP</small><h2><a href="docs/clip.html#video-explainer">사진과 설명문은 어떻게 같은 좌표에서 만날까?</a></h2>
+          <p>Remotion으로 대본의 도식과 애니메이션을 그리고 한국어 해설과 자막을 붙였습니다.</p><div class="vr-votes" role="group" aria-label="내 영상 평가" data-video-id="clip-zero-shot/video.mp4">
+      <button type="button" data-vote="like" aria-pressed="false">좋아요</button>
+      <button type="button" data-vote="dislike" aria-pressed="false">싫어요</button>
+      <span role="status"></span></div></article>
+<article class="video-card"><a class="video-thumb" href="docs/controlnet.html#video-explainer" tabindex="-1" aria-hidden="true"><img loading="lazy" decoding="async" src="media/vision/controlnet-zero-conv/poster.jpg" alt=""></a>
+          <small>ControlNet</small><h2><a href="docs/controlnet.html#video-explainer">윤곽선 조건을 더해도 첫 출력이 그대로인 이유는?</a></h2>
+          <p>Remotion으로 대본의 도식과 애니메이션을 그리고 한국어 해설과 자막을 붙였습니다.</p><div class="vr-votes" role="group" aria-label="내 영상 평가" data-video-id="controlnet-zero-conv/video.mp4">
+      <button type="button" data-vote="like" aria-pressed="false">좋아요</button>
+      <button type="button" data-vote="dislike" aria-pressed="false">싫어요</button>
+      <span role="status"></span></div></article>
+<article class="video-card"><a class="video-thumb" href="docs/lora.html#video-explainer" tabindex="-1" aria-hidden="true"><img loading="lazy" decoding="async" src="media/vision/bilalora-dehazing/poster.jpg" alt=""></a>
+          <small>BiLaLoRA</small><h2><a href="docs/lora.html#video-explainer">안개 제거 모델의 어느 층을 바꿀까?</a></h2>
+          <p>Remotion으로 대본의 도식과 애니메이션을 그리고 한국어 해설과 자막을 붙였습니다.</p><div class="vr-votes" role="group" aria-label="내 영상 평가" data-video-id="bilalora-dehazing/video.mp4">
+      <button type="button" data-vote="like" aria-pressed="false">좋아요</button>
+      <button type="button" data-vote="dislike" aria-pressed="false">싫어요</button>
+      <span role="status"></span></div></article>
+<article class="video-card"><a class="video-thumb" href="docs/nas.html#video-explainer" tabindex="-1" aria-hidden="true"><img loading="lazy" decoding="async" src="media/vision/budget-vision-nas/poster.jpg" alt=""></a>
+          <small>예산 적응형 NAS</small><h2><a href="docs/nas.html#video-explainer">후보 모델을 전부 학습하지 않고 어떻게 줄을 세울까?</a></h2>
+          <p>Remotion으로 대본의 도식과 애니메이션을 그리고 한국어 해설과 자막을 붙였습니다.</p><div class="vr-votes" role="group" aria-label="내 영상 평가" data-video-id="budget-vision-nas/video.mp4">
+      <button type="button" data-vote="like" aria-pressed="false">좋아요</button>
+      <button type="button" data-vote="dislike" aria-pressed="false">싫어요</button>
+      <span role="status"></span></div></article>
+<article class="video-card"><a class="video-thumb" href="docs/ondevice-quantization.html#video-explainer" tabindex="-1" aria-hidden="true"><img loading="lazy" decoding="async" src="media/vision/gradient-bit-allocation/poster.jpg" alt=""></a>
+          <small>기울기 기반 비트 배정</small><h2><a href="docs/ondevice-quantization.html#video-explainer">같은 비트 예산을 어느 층에 더 써야 할까?</a></h2>
+          <p>Remotion으로 대본의 도식과 애니메이션을 그리고 한국어 해설과 자막을 붙였습니다.</p><div class="vr-votes" role="group" aria-label="내 영상 평가" data-video-id="gradient-bit-allocation/video.mp4">
+      <button type="button" data-vote="like" aria-pressed="false">좋아요</button>
+      <button type="button" data-vote="dislike" aria-pressed="false">싫어요</button>
+      <span role="status"></span></div></article>
+<article class="video-card"><a class="video-thumb" href="docs/mixture-of-experts.html#video-explainer" tabindex="-1" aria-hidden="true"><img loading="lazy" decoding="async" src="media/vision/moeclip-patches/poster.jpg" alt=""></a>
+          <small>MoECLIP</small><h2><a href="docs/mixture-of-experts.html#video-explainer">한 장의 검사 이미지에서 패치마다 다른 전문가를 고를까?</a></h2>
+          <p>Remotion으로 대본의 도식과 애니메이션을 그리고 한국어 해설과 자막을 붙였습니다.</p><div class="vr-votes" role="group" aria-label="내 영상 평가" data-video-id="moeclip-patches/video.mp4">
+      <button type="button" data-vote="like" aria-pressed="false">좋아요</button>
+      <button type="button" data-vote="dislike" aria-pressed="false">싫어요</button>
+      <span role="status"></span></div></article>
+<article class="video-card"><a class="video-thumb" href="docs/curriculum-data-quality.html#video-explainer" tabindex="-1" aria-hidden="true"><img loading="lazy" decoding="async" src="media/vision/stereo-training-data/poster.jpg" alt=""></a>
+          <small>스테레오 합성 데이터</small><h2><a href="docs/curriculum-data-quality.html#video-explainer">실내에서 잘 맞힌 스테레오가 도로에서 틀리는 이유는?</a></h2>
+          <p>Remotion으로 대본의 도식과 애니메이션을 그리고 한국어 해설과 자막을 붙였습니다.</p><div class="vr-votes" role="group" aria-label="내 영상 평가" data-video-id="stereo-training-data/video.mp4">
+      <button type="button" data-vote="like" aria-pressed="false">좋아요</button>
+      <button type="button" data-vote="dislike" aria-pressed="false">싫어요</button>
+      <span role="status"></span></div></article>
+<article class="video-card"><a class="video-thumb" href="docs/iou-losses.html#video-explainer" tabindex="-1" aria-hidden="true"><img loading="lazy" decoding="async" src="media/vision/giou-enclosure/poster.jpg" alt=""></a>
+          <small>GIoU</small><h2><a href="docs/iou-losses.html#video-explainer">두 상자가 겹치기 전에도 거리를 줄일 수 있을까?</a></h2>
+          <p>Remotion으로 대본의 도식과 애니메이션을 그리고 한국어 해설과 자막을 붙였습니다.</p><div class="vr-votes" role="group" aria-label="내 영상 평가" data-video-id="giou-enclosure/video.mp4">
+      <button type="button" data-vote="like" aria-pressed="false">좋아요</button>
+      <button type="button" data-vote="dislike" aria-pressed="false">싫어요</button>
+      <span role="status"></span></div></article>
+<article class="video-card"><a class="video-thumb" href="docs/efficient-backbone.html#video-explainer" tabindex="-1" aria-hidden="true"><img loading="lazy" decoding="async" src="media/vision/mobilenetv4-uib/poster.jpg" alt=""></a>
+          <small>MobileNetV4 · UIB</small><h2><a href="docs/efficient-backbone.html#video-explainer">모바일 합성곱은 채널을 늘리기 전과 후, 어디에 둘까?</a></h2>
+          <p>Remotion으로 대본의 도식과 애니메이션을 그리고 한국어 해설과 자막을 붙였습니다.</p><div class="vr-votes" role="group" aria-label="내 영상 평가" data-video-id="mobilenetv4-uib/video.mp4">
+      <button type="button" data-vote="like" aria-pressed="false">좋아요</button>
+      <button type="button" data-vote="dislike" aria-pressed="false">싫어요</button>
+      <span role="status"></span></div></article>
+<article class="video-card"><a class="video-thumb" href="docs/dino-self-distillation.html#video-explainer" tabindex="-1" aria-hidden="true"><img loading="lazy" decoding="async" src="media/vision/dinov3-gram/poster.jpg" alt=""></a>
+          <small>DINOv3 · Gram anchoring</small><h2><a href="docs/dino-self-distillation.html#video-explainer">패치 벡터가 움직여도 장면의 관계는 보존될까?</a></h2>
+          <p>Remotion으로 대본의 도식과 애니메이션을 그리고 한국어 해설과 자막을 붙였습니다.</p><div class="vr-votes" role="group" aria-label="내 영상 평가" data-video-id="dinov3-gram/video.mp4">
+      <button type="button" data-vote="like" aria-pressed="false">좋아요</button>
+      <button type="button" data-vote="dislike" aria-pressed="false">싫어요</button>
+      <span role="status"></span></div></article>
+<article class="video-card"><a class="video-thumb" href="docs/flash-attention.html#video-explainer" tabindex="-1" aria-hidden="true"><img loading="lazy" decoding="async" src="media/vision/flashattention-online/poster.jpg" alt=""></a>
+          <small>FlashAttention</small><h2><a href="docs/flash-attention.html#video-explainer">어텐션 점수표를 다 저장하지 않고 같은 답을 낼까?</a></h2>
+          <p>Remotion으로 대본의 도식과 애니메이션을 그리고 한국어 해설과 자막을 붙였습니다.</p><div class="vr-votes" role="group" aria-label="내 영상 평가" data-video-id="flashattention-online/video.mp4">
+      <button type="button" data-vote="like" aria-pressed="false">좋아요</button>
+      <button type="button" data-vote="dislike" aria-pressed="false">싫어요</button>
+      <span role="status"></span></div></article>
+<article class="video-card"><a class="video-thumb" href="docs/vision-language-models.html#video-explainer" tabindex="-1" aria-hidden="true"><img loading="lazy" decoding="async" src="media/vision/hawk-visual-tokens/poster.jpg" alt=""></a>
+          <small>HAWK</small><h2><a href="docs/vision-language-models.html#video-explainer">그림을 읽는 헤드마다 한 표씩 주면 무엇을 놓칠까?</a></h2>
+          <p>Remotion으로 대본의 도식과 애니메이션을 그리고 한국어 해설과 자막을 붙였습니다.</p><div class="vr-votes" role="group" aria-label="내 영상 평가" data-video-id="hawk-visual-tokens/video.mp4">
+      <button type="button" data-vote="like" aria-pressed="false">좋아요</button>
+      <button type="button" data-vote="dislike" aria-pressed="false">싫어요</button>
+      <span role="status"></span></div></article>
+<article class="video-card"><a class="video-thumb" href="docs/interpretability.html#video-explainer" tabindex="-1" aria-hidden="true"><img loading="lazy" decoding="async" src="media/vision/gradcam-class-map/poster.jpg" alt=""></a>
+          <small>Grad-CAM</small><h2><a href="docs/interpretability.html#video-explainer">같은 사진에서 Grad-CAM은 어디를 강조할까?</a></h2>
+          <p>Remotion으로 대본의 도식과 애니메이션을 그리고 한국어 해설과 자막을 붙였습니다.</p><div class="vr-votes" role="group" aria-label="내 영상 평가" data-video-id="gradcam-class-map/video.mp4">
+      <button type="button" data-vote="like" aria-pressed="false">좋아요</button>
+      <button type="button" data-vote="dislike" aria-pressed="false">싫어요</button>
+      <span role="status"></span></div></article>
+<article class="video-card"><a class="video-thumb" href="docs/residual-connections.html#video-explainer" tabindex="-1" aria-hidden="true"><img loading="lazy" decoding="async" src="media/vision/resnet-skip/poster.jpg" alt=""></a>
+          <small>ResNet · 잔차 연결</small><h2><a href="docs/residual-connections.html#video-explainer">ResNet에서 지름길을 끄면 무엇이 사라질까?</a></h2>
+          <p>Remotion으로 대본의 도식과 애니메이션을 그리고 한국어 해설과 자막을 붙였습니다.</p><div class="vr-votes" role="group" aria-label="내 영상 평가" data-video-id="resnet-skip/video.mp4">
+      <button type="button" data-vote="like" aria-pressed="false">좋아요</button>
+      <button type="button" data-vote="dislike" aria-pressed="false">싫어요</button>
+      <span role="status"></span></div></article></div>
+</main></body></html>

@@ -209,12 +209,13 @@
     <p class="dek">4배 확대에서 저해상 픽셀 하나는 고해상 픽셀 16개에 대응한다. 같은 입력을 만드는 답이 무수히 많다는 뜻이다. 픽셀 오차를 줄이면 <strong>그 답들의 평균</strong>이 최적해가 되어 흐려진다 — PSNR 은 높은데 눈에는 나쁜 결과가 여기서 나온다. 그래서 목표를 "픽셀이 같게"에서 "보기에 같게"로 바꿔야 했다.</p>
   </header>
 <!-- vision-reel:start -->
-<link rel="stylesheet" href="../vision-reels.css">
-<script src="../vision-reels.js?v=2" defer></script>
+<link rel="stylesheet" href="../vision-reels.css?v=3">
+<script src="../vision-reels.js?v=3" defer></script>
 <details class="vision-reel" id="video-explainer">
   <summary><span>영상 기반 설명 보기</span><small>모바일 INT8 초해상도 · 2분 35초</small></summary>
   <div class="vr-content">
     <p class="vr-title">왜 합친 뒤에 양자화할까?</p>
+    <p><strong>제작 방식</strong> · Remotion으로 대본의 도식과 애니메이션을 그리고 한국어 해설과 자막을 붙였습니다.</p>
     <div class="vr-layout">
       <video controls playsinline preload="none" data-poster="../media/vision/mobile-int8-sr/poster.jpg" width="720" height="1280"
              aria-label="모바일 INT8 초해상도 한국어 해설 영상" src="../media/vision/mobile-int8-sr/video.mp4">
@@ -226,11 +227,46 @@
         <div class="vr-view vr-view-a"><img width="660" height="430" loading="lazy" src="../media/vision/mobile-int8-sr/view-a.jpg" alt="각각 반올림 설명용 도식"><p>0.49를 각각 반올림하면 0 + 0 = 0입니다. 예시 무늬의 대비가 사라집니다.</p></div><div class="vr-view vr-view-b"><img width="660" height="430" loading="lazy" src="../media/vision/mobile-int8-sr/view-b.jpg" alt="합산 후 반올림 설명용 도식"><p>0.49 + 0.49 = 0.98을 한 번 반올림하면 1입니다. 같은 무늬의 대비가 살아납니다.</p></div>
       </fieldset>
     </div>
-    <div class="vr-links"><a href="../media/vision/mobile-int8-sr/script.txt">시간표와 전체 대본</a>
+    <div class="vr-votes" role="group" aria-label="내 영상 평가" data-video-id="mobile-int8-sr/video.mp4">
+      <button type="button" data-vote="like" aria-pressed="false">좋아요</button>
+      <button type="button" data-vote="dislike" aria-pressed="false">싫어요</button>
+      <span role="status"></span></div>
+    <div class="vr-links"><a href="../videos.html">영상 보관함에서 내 평가 보기</a>
+      <a href="../media/vision/mobile-int8-sr/script.txt">시간표와 전체 대본</a>
       <a href="https://openaccess.thecvf.com/content/CVPR2026W/MAI/html/Nguyen_Efficient_INT8_Single-Image_Super-Resolution_via_Deployment-Aware_Quantization_and_Teacher-Guided_Training_CVPRW_2026_paper.html">Nguyen et al. · CVPRW MAI 2026 · 표 4</a>
       <a href="../media/vision/mobile-int8-sr/video.mp4" download>MP4 다운로드</a></div>
   </div>
 </details>
+<details class="vr-collection" id="video-candidates"><summary>영상 후보 4개 비교하기</summary>
+  <p><a href="../videos.html">영상 보관함에서 내 평가 보기</a></p><details class="vision-reel vr-candidate" id="candidate-f1852197a37d96a5">
+  <summary>모바일 INT8 초해상도 · 가는 무늬 · 세 방식 동시 비교</summary><div class="vr-content">
+  <p><strong>제작 방식</strong> · Remotion 발췌, Google Flow, Wan을 같은 8초에 맞춰 배치하고 공통 해설을 붙였습니다.</p>
+  <video controls playsinline preload="none" data-poster="../media/vision/sr-weave-test/compare.preview.jpg" src="../media/vision/sr-weave-test/compare.mp4" aria-label="모바일 INT8 초해상도 · 가는 무늬 · 세 방식 동시 비교"></video>
+  <div class="vr-votes" role="group" aria-label="내 영상 평가" data-video-id="sr-weave-test/compare.mp4">
+      <button type="button" data-vote="like" aria-pressed="false">좋아요</button>
+      <button type="button" data-vote="dislike" aria-pressed="false">싫어요</button>
+      <span role="status"></span></div></div></details><details class="vision-reel vr-candidate" id="candidate-e44aca0521f4f6ab">
+  <summary>모바일 INT8 초해상도 · 가는 무늬 · 기존 Remotion</summary><div class="vr-content">
+  <p><strong>제작 방식</strong> · 기존 해설에서 두 반올림 조건을 4초씩 발췌했습니다.</p>
+  <video controls playsinline preload="none" data-poster="../media/vision/sr-weave-test/existing.preview.jpg" src="../media/vision/sr-weave-test/existing.mp4" aria-label="모바일 INT8 초해상도 · 가는 무늬 · 기존 Remotion"></video>
+  <div class="vr-votes" role="group" aria-label="내 영상 평가" data-video-id="sr-weave-test/existing.mp4">
+      <button type="button" data-vote="like" aria-pressed="false">좋아요</button>
+      <button type="button" data-vote="dislike" aria-pressed="false">싫어요</button>
+      <span role="status"></span></div></div></details><details class="vision-reel vr-candidate" id="candidate-7eacbc2408851d40">
+  <summary>모바일 INT8 초해상도 · 가는 무늬 · Google Flow</summary><div class="vr-content">
+  <p><strong>제작 방식</strong> · 시작과 끝의 무늬 견본을 이미지로 만들고 Google Flow의 Veo 3.1 Lite로 연결했습니다.</p>
+  <video controls playsinline preload="none" data-poster="../media/vision/sr-weave-test/flow.preview.jpg" src="../media/vision/sr-weave-test/flow.mp4" aria-label="모바일 INT8 초해상도 · 가는 무늬 · Google Flow"></video>
+  <div class="vr-votes" role="group" aria-label="내 영상 평가" data-video-id="sr-weave-test/flow.mp4">
+      <button type="button" data-vote="like" aria-pressed="false">좋아요</button>
+      <button type="button" data-vote="dislike" aria-pressed="false">싫어요</button>
+      <span role="status"></span></div></div></details><details class="vision-reel vr-candidate" id="candidate-211c567a1e309480">
+  <summary>모바일 INT8 초해상도 · 가는 무늬 · Wan</summary><div class="vr-content">
+  <p><strong>제작 방식</strong> · 두 무늬와 수치 표식의 움직임을 직접 그려 로컬 Wan 2.1에 입력했습니다.</p>
+  <video controls playsinline preload="none" data-poster="../media/vision/sr-weave-test/wan.preview.jpg" src="../media/vision/sr-weave-test/wan.mp4" aria-label="모바일 INT8 초해상도 · 가는 무늬 · Wan"></video>
+  <div class="vr-votes" role="group" aria-label="내 영상 평가" data-video-id="sr-weave-test/wan.mp4">
+      <button type="button" data-vote="like" aria-pressed="false">좋아요</button>
+      <button type="button" data-vote="dislike" aria-pressed="false">싫어요</button>
+      <span role="status"></span></div></div></details></details>
 <!-- vision-reel:end -->
   <dl class="spec">
     <div><dt>문제 성격</dt><dd>불량조건 역문제</dd></div>

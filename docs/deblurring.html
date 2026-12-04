@@ -209,12 +209,13 @@
     <p class="dek">흔들린 사진에서 가로등이 여러 개로 번지는 것은 밝기가 <em>흐려진</em> 게 아니라 한 점의 빛이 궤적을 따라 <strong>겹친</strong> 것이다. 그래서 복원은 겹침을 되돌리는 디컨볼루션이 된다 — 그런데 그냥 나누면 노이즈가 폭발하고, 지워진 주파수는 되살아나지 않는다. 무엇을 잃었는지 <em>추론</em>해야 하는 문제다.</p>
   </header>
 <!-- vision-reel:start -->
-<link rel="stylesheet" href="../vision-reels.css">
-<script src="../vision-reels.js?v=2" defer></script>
+<link rel="stylesheet" href="../vision-reels.css?v=3">
+<script src="../vision-reels.js?v=3" defer></script>
 <details class="vision-reel" id="video-explainer">
   <summary><span>영상 기반 설명 보기</span><small>GyroDVD · 1분 47초</small></summary>
   <div class="vr-content">
     <p class="vr-title">자이로가 놓친 흔들림은 어디에?</p>
+    <p><strong>제작 방식</strong> · Remotion으로 대본의 도식과 애니메이션을 그리고 한국어 해설과 자막을 붙였습니다.</p>
     <div class="vr-layout">
       <video controls playsinline preload="none" data-poster="../media/vision/gyrodvd/poster.jpg" width="720" height="1280"
              aria-label="GyroDVD 한국어 해설 영상" src="../media/vision/gyrodvd/video.mp4">
@@ -226,11 +227,46 @@
         <div class="vr-view vr-view-a"><img width="660" height="430" loading="lazy" src="../media/vision/gyrodvd/view-a.jpg" alt="회전만 설명용 도식"><p>자이로로 추정한 회전 성분의 설명용 픽셀 궤적입니다.</p></div><div class="vr-view vr-view-b"><img width="660" height="430" loading="lazy" src="../media/vision/gyrodvd/view-b.jpg" alt="회전 + 병진 설명용 도식"><p>같은 회전 궤적에 시간에 따라 증가하는 병진 성분을 더했습니다.</p></div>
       </fieldset>
     </div>
-    <div class="vr-links"><a href="../media/vision/gyrodvd/script.txt">시간표와 전체 대본</a>
+    <div class="vr-votes" role="group" aria-label="내 영상 평가" data-video-id="gyrodvd/video.mp4">
+      <button type="button" data-vote="like" aria-pressed="false">좋아요</button>
+      <button type="button" data-vote="dislike" aria-pressed="false">싫어요</button>
+      <span role="status"></span></div>
+    <div class="vr-links"><a href="../videos.html">영상 보관함에서 내 평가 보기</a>
+      <a href="../media/vision/gyrodvd/script.txt">시간표와 전체 대본</a>
       <a href="https://openaccess.thecvf.com/content/CVPR2026/html/Rim_Gyro-based_Deep_Video_Deblurring_CVPR_2026_paper.html">GyroDVD · CVPR 2026 · 그림 1, 표 3</a>
       <a href="../media/vision/gyrodvd/video.mp4" download>MP4 다운로드</a></div>
   </div>
 </details>
+<details class="vr-collection" id="video-candidates"><summary>영상 후보 4개 비교하기</summary>
+  <p><a href="../videos.html">영상 보관함에서 내 평가 보기</a></p><details class="vision-reel vr-candidate" id="candidate-356e1b04d8e1ab3d">
+  <summary>GyroDVD · 한국어 편집본</summary><div class="vr-content">
+  <p><strong>제작 방식</strong> · Flow로 만든 광학 장면에 Wan의 위치 누적 도식과 한국어 음성을 이어 붙였습니다.</p>
+  <video controls playsinline preload="none" data-poster="../media/vision/concept-trials/exposure/lesson-ko.preview.jpg" src="../media/vision/concept-trials/exposure/lesson-ko.mp4" aria-label="GyroDVD · 한국어 편집본"></video>
+  <div class="vr-votes" role="group" aria-label="내 영상 평가" data-video-id="concept-trials/exposure/lesson-ko.mp4">
+      <button type="button" data-vote="like" aria-pressed="false">좋아요</button>
+      <button type="button" data-vote="dislike" aria-pressed="false">싫어요</button>
+      <span role="status"></span></div></div></details><details class="vision-reel vr-candidate" id="candidate-1c5282572ab98462">
+  <summary>GyroDVD · 기존 Remotion 발췌</summary><div class="vr-content">
+  <p><strong>제작 방식</strong> · 기존 해설에서 두 구간을 4초씩 잘라 비교용 기준 영상을 만들었습니다.</p>
+  <video controls playsinline preload="none" data-poster="../media/vision/concept-trials/exposure/existing.preview.jpg" src="../media/vision/concept-trials/exposure/existing.mp4" aria-label="GyroDVD · 기존 Remotion 발췌"></video>
+  <div class="vr-votes" role="group" aria-label="내 영상 평가" data-video-id="concept-trials/exposure/existing.mp4">
+      <button type="button" data-vote="like" aria-pressed="false">좋아요</button>
+      <button type="button" data-vote="dislike" aria-pressed="false">싫어요</button>
+      <span role="status"></span></div></div></details><details class="vision-reel vr-candidate" id="candidate-0df5369f267fd5ba">
+  <summary>GyroDVD · Google Flow 생성본</summary><div class="vr-content">
+  <p><strong>제작 방식</strong> · 시작·중간·끝 상태를 문장으로 지정해 Veo 3.1 Lite에서 8초 영상을 생성했습니다.</p>
+  <video controls playsinline preload="none" data-poster="../media/vision/concept-trials/exposure/flow.preview.jpg" src="../media/vision/concept-trials/exposure/flow.mp4" aria-label="GyroDVD · Google Flow 생성본"></video>
+  <div class="vr-votes" role="group" aria-label="내 영상 평가" data-video-id="concept-trials/exposure/flow.mp4">
+      <button type="button" data-vote="like" aria-pressed="false">좋아요</button>
+      <button type="button" data-vote="dislike" aria-pressed="false">싫어요</button>
+      <span role="status"></span></div></div></details><details class="vision-reel vr-candidate" id="candidate-db608f86273a36a0">
+  <summary>GyroDVD · Wan 가이드 생성본</summary><div class="vr-content">
+  <p><strong>제작 방식</strong> · 같은 장면 설명에 직접 그린 65프레임 가이드를 추가해 로컬 Wan 2.1로 생성했습니다.</p>
+  <video controls playsinline preload="none" data-poster="../media/vision/concept-trials/exposure/wan.preview.jpg" src="../media/vision/concept-trials/exposure/wan.mp4" aria-label="GyroDVD · Wan 가이드 생성본"></video>
+  <div class="vr-votes" role="group" aria-label="내 영상 평가" data-video-id="concept-trials/exposure/wan.mp4">
+      <button type="button" data-vote="like" aria-pressed="false">좋아요</button>
+      <button type="button" data-vote="dislike" aria-pressed="false">싫어요</button>
+      <span role="status"></span></div></div></details></details>
 <!-- vision-reel:end -->
   <dl class="spec">
     <div><dt>모델</dt><dd>b = k ∗ x + n</dd></div>

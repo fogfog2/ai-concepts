@@ -209,12 +209,13 @@
     <p class="dek">사진은 3차원을 2차원으로 눌러 <strong>깊이를 버린다</strong>. 같은 픽셀을 만드는 3D 배치가 무수히 많아 한 장으로는 원리적으로 풀 수 없다. 그래서 정보를 더 넣거나(스테레오·센서) 가정을 넣는다(학습). 전자는 정확하지만 조건이 붙고, 후자는 어디서나 되지만 <em>절대 스케일을 모른다</em>.</p>
   </header>
 <!-- vision-reel:start -->
-<link rel="stylesheet" href="../vision-reels.css">
-<script src="../vision-reels.js?v=2" defer></script>
+<link rel="stylesheet" href="../vision-reels.css?v=3">
+<script src="../vision-reels.js?v=3" defer></script>
 <details class="vision-reel" id="video-explainer">
   <summary><span>영상 기반 설명 보기</span><small>EndoDA3 · 2분 50초</small></summary>
   <div class="vr-content">
     <p class="vr-title">움직인 점의 깊이를 믿어도 될까?</p>
+    <p><strong>제작 방식</strong> · Remotion으로 대본의 도식과 애니메이션을 그리고 한국어 해설과 자막을 붙였습니다.</p>
     <div class="vr-layout">
       <video controls playsinline preload="none" data-poster="../media/vision/endoda3/poster.jpg" width="720" height="1280"
              aria-label="EndoDA3 한국어 해설 영상" src="../media/vision/endoda3/video.mp4">
@@ -226,7 +227,12 @@
         <div class="vr-view vr-view-a"><img width="660" height="430" loading="lazy" src="../media/vision/endoda3/view-a.jpg" alt="깊이 잔차 설명용 도식"><p>예상 위치와 도구 끝이 어긋난 영역에 큰 깊이 잔차가 나타납니다.</p></div><div class="vr-view vr-view-b"><img width="660" height="430" loading="lazy" src="../media/vision/endoda3/view-b.jpg" alt="예측 신뢰도 설명용 도식"><p>같은 위치에서 어둡게 표시한 낮은 신뢰도는 이 잔차의 학습 기여를 줄입니다.</p></div>
       </fieldset>
     </div>
-    <div class="vr-links"><a href="../media/vision/endoda3/script.txt">시간표와 전체 대본</a>
+    <div class="vr-votes" role="group" aria-label="내 영상 평가" data-video-id="endoda3/video.mp4">
+      <button type="button" data-vote="like" aria-pressed="false">좋아요</button>
+      <button type="button" data-vote="dislike" aria-pressed="false">싫어요</button>
+      <span role="status"></span></div>
+    <div class="vr-links"><a href="../videos.html">영상 보관함에서 내 평가 보기</a>
+      <a href="../media/vision/endoda3/script.txt">시간표와 전체 대본</a>
       <a href="https://papers.miccai.org/miccai-2026/0346-Paper1638.html">Tan et al. · MICCAI 2026 · 식 4–5, 표 3</a>
       <a href="../media/vision/endoda3/video.mp4" download>MP4 다운로드</a></div>
   </div>
@@ -235,6 +241,7 @@
   <summary><span>영상 기반 설명 보기</span><small>EndoStreamDepth · 2분 05초</small></summary>
   <div class="vr-content">
     <p class="vr-title">깊이가 프레임마다 흔들린다면?</p>
+    <p><strong>제작 방식</strong> · Remotion으로 대본의 도식과 애니메이션을 그리고 한국어 해설과 자막을 붙였습니다.</p>
     <div class="vr-layout">
       <video controls playsinline preload="none" data-poster="../media/vision/endostreamdepth/poster.jpg" width="720" height="1280"
              aria-label="EndoStreamDepth 한국어 해설 영상" src="../media/vision/endostreamdepth/video.mp4">
@@ -246,11 +253,32 @@
         <div class="vr-view vr-view-a"><img width="660" height="430" loading="lazy" src="../media/vision/endostreamdepth/view-a.jpg" alt="단일 프레임 설명용 도식"><p>같은 주름을 따라가며 얻은 프레임별 깊이의 흔들림을 보여주는 합성 예시입니다.</p></div><div class="vr-view vr-view-b"><img width="660" height="430" loading="lazy" src="../media/vision/endostreamdepth/view-b.jpg" alt="시간 상태 추가 설명용 도식"><p>같은 관측 위에 시간 상태를 활용한 예시 궤적을 겹쳤습니다. 두 곡선 모두 작동 원리를 설명하기 위해 만든 값입니다.</p></div>
       </fieldset>
     </div>
-    <div class="vr-links"><a href="../media/vision/endostreamdepth/script.txt">시간표와 전체 대본</a>
+    <div class="vr-votes" role="group" aria-label="내 영상 평가" data-video-id="endostreamdepth/video.mp4">
+      <button type="button" data-vote="like" aria-pressed="false">좋아요</button>
+      <button type="button" data-vote="dislike" aria-pressed="false">싫어요</button>
+      <span role="status"></span></div>
+    <div class="vr-links"><a href="../videos.html">영상 보관함에서 내 평가 보기</a>
+      <a href="../media/vision/endostreamdepth/script.txt">시간표와 전체 대본</a>
       <a href="https://proceedings.mlr.press/v315/li26f.html">Li et al. · MIDL 2026 · 그림 4, 표 9</a>
       <a href="../media/vision/endostreamdepth/video.mp4" download>MP4 다운로드</a></div>
   </div>
 </details>
+<details class="vr-collection" id="video-candidates"><summary>영상 후보 2개 비교하기</summary>
+  <p><a href="../videos.html">영상 보관함에서 내 평가 보기</a></p><details class="vision-reel vr-candidate" id="candidate-0bbc6f9355a7bfd5">
+  <summary>단안 깊이의 스케일 · 49편 미리보기 · 동시 비교</summary><div class="vr-content">
+  <p><strong>제작 방식</strong> · 대본의 두 조건을 같은 척도로 그려 한 화면에 놓고 한국어 음성으로 차이를 설명합니다.</p>
+  <video controls playsinline preload="none" data-poster="../media/vision/planned-candidates/monocular-scale/compare.preview.jpg" src="../media/vision/planned-candidates/monocular-scale/compare.mp4" aria-label="단안 깊이의 스케일 · 49편 미리보기 · 동시 비교"></video>
+  <div class="vr-votes" role="group" aria-label="내 영상 평가" data-video-id="planned-candidates/monocular-scale/compare.mp4">
+      <button type="button" data-vote="like" aria-pressed="false">좋아요</button>
+      <button type="button" data-vote="dislike" aria-pressed="false">싫어요</button>
+      <span role="status"></span></div></div></details><details class="vision-reel vr-candidate" id="candidate-b6b2a81558ba782b">
+  <summary>단안 깊이의 스케일 · 49편 미리보기 · 순차 해설</summary><div class="vr-content">
+  <p><strong>제작 방식</strong> · 같은 대본과 한국어 음성을 쓰고 설명 순서에 따라 조건별 도식과 자막을 전환합니다.</p>
+  <video controls playsinline preload="none" data-poster="../media/vision/planned-candidates/monocular-scale/step.preview.jpg" src="../media/vision/planned-candidates/monocular-scale/step.mp4" aria-label="단안 깊이의 스케일 · 49편 미리보기 · 순차 해설"></video>
+  <div class="vr-votes" role="group" aria-label="내 영상 평가" data-video-id="planned-candidates/monocular-scale/step.mp4">
+      <button type="button" data-vote="like" aria-pressed="false">좋아요</button>
+      <button type="button" data-vote="dislike" aria-pressed="false">싫어요</button>
+      <span role="status"></span></div></div></details></details>
 <!-- vision-reel:end -->
   <dl class="spec">
     <div><dt>문제 성격</dt><dd>불량조건 역문제</dd></div>

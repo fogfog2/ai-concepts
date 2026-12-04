@@ -209,12 +209,13 @@
     <p class="dek">검출기는 IoU 로 채점되는데 오래도록 L1 으로 학습됐다. 가르치는 자와 채점하는 자가 다르다는 뜻이다. IoU 를 그대로 손실로 쓰면 되지 않을까 — 그러면 <strong>겹치지 않는 구간에서 기울기가 통째로 사라진다.</strong> 그 평지를 기하로 메워 온 십 년의 기록이다.</p>
   </header>
 <!-- vision-reel:start -->
-<link rel="stylesheet" href="../vision-reels.css">
-<script src="../vision-reels.js?v=2" defer></script>
+<link rel="stylesheet" href="../vision-reels.css?v=3">
+<script src="../vision-reels.js?v=3" defer></script>
 <details class="vision-reel" id="video-explainer">
   <summary><span>영상 기반 설명 보기</span><small>GIoU · 1분 37초</small></summary>
   <div class="vr-content">
     <p class="vr-title">두 상자가 겹치기 전에도 거리를 줄일 수 있을까?</p>
+    <p><strong>제작 방식</strong> · Remotion으로 대본의 도식과 애니메이션을 그리고 한국어 해설과 자막을 붙였습니다.</p>
     <div class="vr-layout">
       <video controls playsinline preload="none" data-poster="../media/vision/giou-enclosure/poster.jpg" width="720" height="1280"
              aria-label="GIoU 한국어 해설 영상" src="../media/vision/giou-enclosure/video.mp4">
@@ -226,11 +227,60 @@
         <div class="vr-view vr-view-a"><img width="660" height="430" loading="lazy" src="../media/vision/giou-enclosure/view-a.jpg" alt="간격 4칸 설명용 도식"><p>합집합 넓이는 8, 둘을 감싸는 직사각형 넓이는 16입니다. IoU는 0이고 GIoU는 −0.50입니다.</p></div><div class="vr-view vr-view-b"><img width="660" height="430" loading="lazy" src="../media/vision/giou-enclosure/view-b.jpg" alt="간격 1칸 설명용 도식"><p>합집합 넓이는 여전히 8이지만 둘을 감싸는 넓이는 10입니다. IoU는 0이고 GIoU는 −0.20입니다.</p></div>
       </fieldset>
     </div>
-    <div class="vr-links"><a href="../media/vision/giou-enclosure/script.txt">시간표와 전체 대본</a>
+    <div class="vr-votes" role="group" aria-label="내 영상 평가" data-video-id="giou-enclosure/video.mp4">
+      <button type="button" data-vote="like" aria-pressed="false">좋아요</button>
+      <button type="button" data-vote="dislike" aria-pressed="false">싫어요</button>
+      <span role="status"></span></div>
+    <div class="vr-links"><a href="../videos.html">영상 보관함에서 내 평가 보기</a>
+      <a href="../media/vision/giou-enclosure/script.txt">시간표와 전체 대본</a>
       <a href="https://openaccess.thecvf.com/content_CVPR_2019/html/Rezatofighi_Generalized_Intersection_Over_Union_A_Metric_and_a_Loss_for_CVPR_2019_paper.html">GIoU · CVPR 2019 · 알고리즘 1</a>
       <a href="../media/vision/giou-enclosure/video.mp4" download>MP4 다운로드</a></div>
   </div>
 </details>
+<details class="vr-collection" id="video-candidates"><summary>영상 후보 6개 비교하기</summary>
+  <p><a href="../videos.html">영상 보관함에서 내 평가 보기</a></p><details class="vision-reel vr-candidate" id="candidate-9fcbf993815c4f58">
+  <summary>GIoU · 한국어 편집본</summary><div class="vr-content">
+  <p><strong>제작 방식</strong> · Wan의 상자 움직임에 간격 표시선과 계산한 GIoU 점수, 한국어 해설을 붙였습니다.</p>
+  <video controls playsinline preload="none" data-poster="../media/vision/concept-trials/boxes/lesson-ko.preview.jpg" src="../media/vision/concept-trials/boxes/lesson-ko.mp4" aria-label="GIoU · 한국어 편집본"></video>
+  <div class="vr-votes" role="group" aria-label="내 영상 평가" data-video-id="concept-trials/boxes/lesson-ko.mp4">
+      <button type="button" data-vote="like" aria-pressed="false">좋아요</button>
+      <button type="button" data-vote="dislike" aria-pressed="false">싫어요</button>
+      <span role="status"></span></div></div></details><details class="vision-reel vr-candidate" id="candidate-2a85108d9d8ad640">
+  <summary>GIoU · 기존 Remotion 발췌</summary><div class="vr-content">
+  <p><strong>제작 방식</strong> · 기존 해설에서 두 구간을 4초씩 잘라 비교용 기준 영상을 만들었습니다.</p>
+  <video controls playsinline preload="none" data-poster="../media/vision/concept-trials/boxes/existing.preview.jpg" src="../media/vision/concept-trials/boxes/existing.mp4" aria-label="GIoU · 기존 Remotion 발췌"></video>
+  <div class="vr-votes" role="group" aria-label="내 영상 평가" data-video-id="concept-trials/boxes/existing.mp4">
+      <button type="button" data-vote="like" aria-pressed="false">좋아요</button>
+      <button type="button" data-vote="dislike" aria-pressed="false">싫어요</button>
+      <span role="status"></span></div></div></details><details class="vision-reel vr-candidate" id="candidate-fde744a4fa4dbc20">
+  <summary>GIoU · Google Flow 생성본</summary><div class="vr-content">
+  <p><strong>제작 방식</strong> · 시작·중간·끝 상태를 문장으로 지정해 Veo 3.1 Lite에서 8초 영상을 생성했습니다.</p>
+  <video controls playsinline preload="none" data-poster="../media/vision/concept-trials/boxes/flow.preview.jpg" src="../media/vision/concept-trials/boxes/flow.mp4" aria-label="GIoU · Google Flow 생성본"></video>
+  <div class="vr-votes" role="group" aria-label="내 영상 평가" data-video-id="concept-trials/boxes/flow.mp4">
+      <button type="button" data-vote="like" aria-pressed="false">좋아요</button>
+      <button type="button" data-vote="dislike" aria-pressed="false">싫어요</button>
+      <span role="status"></span></div></div></details><details class="vision-reel vr-candidate" id="candidate-7468671e64417380">
+  <summary>GIoU · Wan 가이드 생성본</summary><div class="vr-content">
+  <p><strong>제작 방식</strong> · 같은 장면 설명에 직접 그린 65프레임 가이드를 추가해 로컬 Wan 2.1로 생성했습니다.</p>
+  <video controls playsinline preload="none" data-poster="../media/vision/concept-trials/boxes/wan.preview.jpg" src="../media/vision/concept-trials/boxes/wan.mp4" aria-label="GIoU · Wan 가이드 생성본"></video>
+  <div class="vr-votes" role="group" aria-label="내 영상 평가" data-video-id="concept-trials/boxes/wan.mp4">
+      <button type="button" data-vote="like" aria-pressed="false">좋아요</button>
+      <button type="button" data-vote="dislike" aria-pressed="false">싫어요</button>
+      <span role="status"></span></div></div></details><details class="vision-reel vr-candidate" id="candidate-baf945e3423e0800">
+  <summary>DIoU와 CIoU · 48편 미리보기 · 동시 비교</summary><div class="vr-content">
+  <p><strong>제작 방식</strong> · 대본의 두 조건을 같은 척도로 그려 한 화면에 놓고 한국어 음성으로 차이를 설명합니다.</p>
+  <video controls playsinline preload="none" data-poster="../media/vision/planned-candidates/diou-ciou-shape/compare.preview.jpg" src="../media/vision/planned-candidates/diou-ciou-shape/compare.mp4" aria-label="DIoU와 CIoU · 48편 미리보기 · 동시 비교"></video>
+  <div class="vr-votes" role="group" aria-label="내 영상 평가" data-video-id="planned-candidates/diou-ciou-shape/compare.mp4">
+      <button type="button" data-vote="like" aria-pressed="false">좋아요</button>
+      <button type="button" data-vote="dislike" aria-pressed="false">싫어요</button>
+      <span role="status"></span></div></div></details><details class="vision-reel vr-candidate" id="candidate-21eb23604126091f">
+  <summary>DIoU와 CIoU · 48편 미리보기 · 순차 해설</summary><div class="vr-content">
+  <p><strong>제작 방식</strong> · 같은 대본과 한국어 음성을 쓰고 설명 순서에 따라 조건별 도식과 자막을 전환합니다.</p>
+  <video controls playsinline preload="none" data-poster="../media/vision/planned-candidates/diou-ciou-shape/step.preview.jpg" src="../media/vision/planned-candidates/diou-ciou-shape/step.mp4" aria-label="DIoU와 CIoU · 48편 미리보기 · 순차 해설"></video>
+  <div class="vr-votes" role="group" aria-label="내 영상 평가" data-video-id="planned-candidates/diou-ciou-shape/step.mp4">
+      <button type="button" data-vote="like" aria-pressed="false">좋아요</button>
+      <button type="button" data-vote="dislike" aria-pressed="false">싫어요</button>
+      <span role="status"></span></div></div></details></details>
 <!-- vision-reel:end -->
   <dl class="spec">
     <div><dt>고치려는 것</dt><dd>손실 ≠ 평가 지표</dd></div>

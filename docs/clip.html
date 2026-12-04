@@ -209,12 +209,13 @@
     <p class="dek">전통적 분류기는 학습 전에 정답 목록을 정해야 하고, 목록에 없는 것은 <em>구조적으로</em> 답할 수 없다. 더 근본적인 문제는 라벨이 의미를 담지 못한다는 것이다 — 클래스 37번은 그냥 37번이다. CLIP은 라벨 대신 <strong>인터넷에 이미 널려 있는 캡션</strong>을 감독 신호로 썼다. 그러자 고정 목록도, 별도 라벨링도 필요 없어졌다.</p>
   </header>
 <!-- vision-reel:start -->
-<link rel="stylesheet" href="../vision-reels.css">
-<script src="../vision-reels.js?v=2" defer></script>
+<link rel="stylesheet" href="../vision-reels.css?v=3">
+<script src="../vision-reels.js?v=3" defer></script>
 <details class="vision-reel" id="video-explainer">
   <summary><span>영상 기반 설명 보기</span><small>CLIP · 1분 34초</small></summary>
   <div class="vr-content">
     <p class="vr-title">사진과 설명문은 어떻게 같은 좌표에서 만날까?</p>
+    <p><strong>제작 방식</strong> · Remotion으로 대본의 도식과 애니메이션을 그리고 한국어 해설과 자막을 붙였습니다.</p>
     <div class="vr-layout">
       <video controls playsinline preload="none" data-poster="../media/vision/clip-zero-shot/poster.jpg" width="720" height="1280"
              aria-label="CLIP 한국어 해설 영상" src="../media/vision/clip-zero-shot/video.mp4">
@@ -226,11 +227,17 @@
         <div class="vr-view vr-view-a"><img width="660" height="430" loading="lazy" src="../media/vision/clip-zero-shot/view-a.jpg" alt="스케일 2 설명용 도식"><p>코사인 0.8과 0.6에 2를 곱해 소프트맥스를 취하면 첫 설명의 상대 확률은 약 60%입니다.</p></div><div class="vr-view vr-view-b"><img width="660" height="430" loading="lazy" src="../media/vision/clip-zero-shot/view-b.jpg" alt="스케일 10 설명용 도식"><p>같은 점수에 10을 곱하면 첫 설명의 상대 확률은 약 88%입니다. 두 설명의 순서는 같습니다.</p></div>
       </fieldset>
     </div>
-    <div class="vr-links"><a href="../media/vision/clip-zero-shot/script.txt">시간표와 전체 대본</a>
+    <div class="vr-votes" role="group" aria-label="내 영상 평가" data-video-id="clip-zero-shot/video.mp4">
+      <button type="button" data-vote="like" aria-pressed="false">좋아요</button>
+      <button type="button" data-vote="dislike" aria-pressed="false">싫어요</button>
+      <span role="status"></span></div>
+    <div class="vr-links"><a href="../videos.html">영상 보관함에서 내 평가 보기</a>
+      <a href="../media/vision/clip-zero-shot/script.txt">시간표와 전체 대본</a>
       <a href="https://proceedings.mlr.press/v139/radford21a.html">CLIP · ICML 2021 · 그림 1, 알고리즘</a>
       <a href="../media/vision/clip-zero-shot/video.mp4" download>MP4 다운로드</a></div>
   </div>
 </details>
+
 <!-- vision-reel:end -->
   <dl class="spec">
     <div><dt>학습 데이터</dt><dd>웹 4억 (이미지,텍스트) 쌍</dd></div>
