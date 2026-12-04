@@ -1,7 +1,84 @@
 {
   "note": "archive/*.md 가 단일 출처 — 이 파일을 직접 편집하지 말 것.",
-  "checked_at": "2026-12-04",
+  "checked_at": "2026-12-05",
   "days": [
+    {
+      "date": "2026-12-04",
+      "items": [
+        {
+          "title": "Codex CLI 0.174.0 안정판 — 터미널 Cloud 작업·승인 정책과 reasoning summary 설정",
+          "category": "도구",
+          "url": "https://github.com/openai/codex/releases/tag/rust-v0.174.0",
+          "facts": [
+            "OpenAI는 12월 4일 02:05:06 UTC에 0.174.0 안정판을 배포했다. codex --cloud와 codex resume --cloud로 Cloud chat을 시작·재개하고, --env로 새 chat의 환경을 선택하며 프로젝트별 환경 선택을 기억한다.",
+            "Agent Command Center에서 local·연결된 Cloud task를 함께 볼 수 있다. features.tui_workspace로 넓은 터미널에서 목록을 옆에 고정·크기 조절할 수 있고, /status는 사용량·rate limit·현재 chat의 확인된 권한을 보여준다.",
+            "새 chat의 reasoning summary는 /config의 Sessions에서 Auto·Concise·Detailed·None을 고른다. 이는 추론 요약 표시 설정이며 low·high·xhigh 모델 effort 설정이나 모델 요금 인하가 아니다.",
+            "Cloud 재연결 때 빠진 응답·draft·대기 메시지 복구를 개선했다. read-only 제한의 반복 resume 유지, Linux symlink·Windows junction을 통한 파일시스템 제한, exec의 저장된 승인 정책·reviewer 상속을 수정했으며 서명된 원격 plugin archive는 압축 해제 전 digest·서명을 검사한다."
+          ],
+          "takeaway": "터미널에서 local과 Cloud 작업을 이어가는 흐름과 권한 상태 확인이 좋아졌다. 업데이트 후 실제 환경·승인 정책을 확인하고, 요약 길이를 바꾼 결과를 모델 effort별 성능 변화로 오해하지 않아야 한다."
+        },
+        {
+          "title": "Claude Code 2.1.337 안정판 — teammate 고유 effort·background skill·중복 실행 수정",
+          "category": "도구",
+          "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.337",
+          "facts": [
+            "Anthropic은 12월 4일 19:25:32 UTC에 2.1.337 안정판을 배포했다. 자체 effort를 지정한 in-process teammate의 spinner가 lead effort를 표시하고 turn 사이 compaction도 lead effort로 실행하던 문제를 수정했다.",
+            "Desktop·cloud·Remote Control에서 실행 중인 skill을 background로 보낼 수 있게 했다. third-party provider는 제외되며, skill frontmatter의 background: false로 대화 안에 남길 수 있다. 터미널의 /plugin install에 Git 주소 직접 입력도 지원한다.",
+            "열린 session을 fork할 때 /loop 등 session 전용 예약 작업이 두 번 실행되던 문제와, 재시작 뒤 workflow의 완료 agent를 다시 실행해야 하는 것처럼 판단하던 문제를 수정했다. background turn 재실행·compaction 이후 메시지 유실도 일부 수정했다.",
+            "/code-review가 150,000 byte 이후의 REVIEW.md 규칙이나 특수 문자가 있는 폴더·대형 저장소의 규칙을 건너뛰던 문제를 수정했다. worktree·subagent의 특정 path/branch 이름 거부와 slow git의 compaction 후 branch/status 유실도 고쳤다."
+          ],
+          "takeaway": "agent별 effort를 다르게 쓰거나 background 작업·리뷰 규칙을 활용하는 사용자에게 실질적인 수정이다. 표시·compaction 동작이 고쳐졌다는 사실을 동일 effort에서의 새 모델 점수·속도 향상으로 확대하지 않아야 한다."
+        },
+        {
+          "title": "Claude Inference hooks 파일 검사 베타 — 저장 전 판정과 적용되지 않는 경로",
+          "category": "도구",
+          "url": "https://platform.claude.com/docs/en/release-notes/overview#december-4-2026",
+          "facts": [
+            "12월 4일 Claude Platform은 Enterprise 조직용 Inference hooks의 file checks beta를 공지했다. 대상 업로드를 저장하거나 Claude에 넘기기 전에 고객 AI security server가 allow·deny 판정을 내릴 수 있다. HIPAA-ready Enterprise 등 일부 조직은 사용할 수 없다.",
+            "첨부 시 file frame으로 metadata·민감도 label·사용자 식별 정보 등을 보낸다. Send file content를 켜야 전체 파일을 보내며, Microsoft Purview label만 확인하는 구성도 가능하다. 메시지 전송 버튼을 누르기 전 첨부 단계에서 검사한다.",
+            "Check files·Enforce verdicts가 켜지고 shadow mode 밖·rollout 범위 안인 대상에 판정을 강제한다. 서버가 응답하지 않으면 Failure handling 설정에 따르므로 언제나 차단하는 동작으로 단정하면 안 된다.",
+            "모든 파일 경로를 포괄하지 않는다. Claude Code·Cowork·cloud session·새 Projects·Files API 등은 제외되거나 항상 검사되지 않으며, 앱이 code/plain text 파일을 읽어 메시지 text로 보내는 경우는 file check 대상이 아니다. deny된 파일 사본과 별도로 text가 전달될 수도 있다."
+          ],
+          "takeaway": "지원되는 업로드를 조직의 기존 보안 판정에 연결할 선택지가 늘었다. 도입 시 실제 사용하는 제품·업로드 경로와 timeout 동작을 확인해야 하며, 전체 Claude 사용을 통제하는 단일 경계로 취급하면 안 된다."
+        },
+        {
+          "title": "Gemini 4 durable implicit cache — SSD 최대 12시간·할인과 ZDR 예외",
+          "category": "시스템",
+          "url": "https://aistudio.google.com/docs/changelog#12-04-2026",
+          "facts": [
+            "Google은 12월 4일 Gemini 4의 implicit cache에서 RAM에서 밀려난 prefix를 암호화된 SSD에 최대 12시간 저장하는 durable caching을 추가했다. hit rate를 높이기 위한 기능이며 추가 storage fee는 없다.",
+            "상세 guide의 Neon·Carbon·Hydrogen·Argon은 최소 입력 4,096 token부터 implicit cache 대상이며, SSD hit에도 RAM과 같은 cached-input 95% 할인을 적용한다. 이는 hit한 입력 token의 할인이지 전체 요청·출력·도구 비용이 95% 줄어든다는 뜻이 아니다.",
+            "implicit cache는 opportunistic 방식이므로 보관 시간·hit·절감액을 보장하지 않는다. 데이터는 project별로 격리되며 Paid Services에서는 모델 학습에 쓰지 않는다고 설명한다. 승인된 ZDR 예외 프로젝트는 SSD 없이 RAM-only cache를 유지한다.",
+            "Interactions API의 store=False는 서버 대화 저장을 끄지만 implicit cache까지 끄지 않는다. Gemini 4에서는 durable storage도 계속 적용될 수 있어, store=False와 승인된 ZDR 예외를 같은 것으로 해석하면 안 된다."
+          ],
+          "takeaway": "공통 system prompt·도구 정의·문서를 반복하는 agent의 입력 비용을 줄일 기회가 늘었다. 실제 cache hit 사용량과 총 청구를 확인하고, 저장 정책은 대화 기록·RAM cache·SSD cache를 나눠 점검할 필요가 있다."
+        },
+        {
+          "title": "Qwen4-35B-A3B 공개 — 긴 multimodal context와 effort별 총비용 주의점",
+          "category": "비전",
+          "url": "https://huggingface.co/blog/qwen4",
+          "facts": [
+            "12월 4일 Hugging Face가 Qwen 팀과 협업한 출시 글을 게시했고 Qwen 공식 model card에서 가중치·Apache 2.0 license를 확인했다. text·image·video 입력과 text 출력을 지원하며 native context는 1,048,576 token이다.",
+            "공식 card는 language model 35B/활성 약 3B에 별도 약 20B n-gram embedding과 2B MTP를 명시한다. 이름의 35B 또는 활성 parameter만으로 전체 배포 메모리를 계산하면 안 된다. linear Gated DeltaNet과 sparse attention을 섞어 긴 sequence의 연산·cache 부담을 줄인다.",
+            "reasoning_effort는 xhigh·high·low·off이며 기본 high, preserve_thinking도 기본 활성화다. 공급사도 multi-turn agent에서는 low의 빠른 단일 응답이 실패·재시도를 늘려 총 지연과 token 사용량을 오히려 늘릴 수 있다고 경고한다.",
+            "Transformers·llama.cpp·MLX·vLLM·SGLang 등의 day-0 지원과 양자화 경로를 안내한다. model card의 benchmark 표에는 외부 leaderboard 인용과 자체 Work360이 섞여 있으며, 이를 이번에 독립 재현한 Claude·Codex 최신 모델의 effort별 동등 비교로 쓰지 않는다."
+          ],
+          "takeaway": "local·self-hosted multimodal agent의 새 후보지만, 작은 활성 parameter가 곧 작은 전체 메모리를 뜻하지는 않는다. 작업 단위 성공률·재시도·총 token·출력 지연을 함께 재야 low와 xhigh 중 실용적인 선택을 할 수 있다."
+        },
+        {
+          "title": "MiniMax Forge V2 기술 공개 — 대규모 agent RL의 rollout·학습 수치 일치",
+          "category": "연구",
+          "url": "https://huggingface.co/blog/MiniMaxAI/forge-v2",
+          "facts": [
+            "MiniMax는 12월 4일 M4를 뒷받침한 Forge V2.0의 engineering 설명을 공개했다. 3T parameter·1M context·10,000 accelerator 규모 RL을 다루며, 이미 출시한 M4를 이날 새로 출시했다는 공지는 아니다.",
+            "Predictive Scheduler와 encode/prefill/decode 분리·역할 전환, partial rollout·semi-async 방식으로 긴 trajectory와 cluster 유휴 시간을 다룬다. AFlow는 task 선언·agent/service 추상화·runtime의 세 층으로 다양한 harness와 sandbox를 연결한다.",
+            "학습과 rollout의 output distribution을 bitwise 일치시키기 위해 batch invariance·고정 reduction·quantizer/byte layout·kernel을 맞춘다고 설명한다. MoE 등 중요 구간에서는 학습 쪽이 inference kernel을 사용해 수치 일치의 처리량 비용을 줄이는 방식이다.",
+            "FP4 RL에서 작은 update가 양자화 경계 아래로 사라지는 문제에 high-precision master 초기화·stochastic rounding을 적용하고, domain expert RL 뒤 MOPD로 전문가를 통합한다. 모두 MiniMax의 개발 보고이며 Claude·Codex effort별 성능·작업당 비용에 대한 독립 평가가 아니다."
+          ],
+          "takeaway": "장기 agent 학습에서 큰 cluster만큼 rollout scheduling과 serving/training 수치 일치가 중요하다는 사례다. 설계 설명 공개를 곧바로 동일 규모 시스템의 오픈소스 배포나 상용 API 제공으로 해석하지 않아야 한다."
+        }
+      ]
+    },
     {
       "date": "2026-12-03",
       "items": [
@@ -64,6 +141,18 @@
             "평가는 자체 held-out 128개·공개 DeepSWE 113개·학습에 없던 150개 저장소의 164개 과제에서 과제당 8회 시도했다. 새 저장소 pass@1은 27 step 동안 약 34%→42%였지만 개선은 원래 어느 정도 풀던 과제에 집중됐다. 형식·tool call 오류 감소와 새 문제 해결 능력, pass@1과 8회 중 한 번 성공을 구분해야 한다."
           ],
           "takeaway": "긴 코딩 agent를 학습할 때 context 확대만큼 rollout 복구와 policy·수치 일치가 중요하다는 사례다. 성능 향상 여부는 미학습 저장소·난도별 일반화까지 확인해야 하며 Claude·Codex effort 순위로 환산할 수 없다."
+        },
+        {
+          "title": "Molmo 3 공개 — 3D grounding·깊이·segmentation을 통합한 시각 모델",
+          "category": "비전",
+          "url": "https://allenai.org/blog/molmo3",
+          "facts": [
+            "Ai2는 12월 3일 Molmo 3의 4B·8B 가중치·데이터·코드를 공개했다. 이미지·영상 이해에 scene geometry·3D grounding·공간/embodied reasoning을 더했으며, 웹 browsing agent MolmoWeb 2의 단순 버전 갱신과 다르다.",
+            "좌표를 text로 생성하는 대신 attention 기반 pointing token을 사용하고 mask token으로 native segmentation을 통합한다. depth map 입력, multi-view에서 같은 점과 가려짐 인식, 자연어에 따른 point·mask·3D box 지정을 지원한다.",
+            "이미지 중심 1단계와 video·multi-image를 추가하는 2단계로 학습했고, 11개 새 dataset과 11개 평가 benchmark를 공개한다고 설명한다. 2D 데이터의 placeholder 3D 값은 학습 loss에서 제외해 실제 geometry label과 구분한다.",
+            "깊이·법선 등 일부 평가에서 Gemini 4 Argon·GPT-6 Astra보다 높다는 주장은 저자 실험의 해당 과제 범위다. 최신 Astra/Sol/Fable/Opus effort별 코딩 비교가 아니며, 일반 시각 성능을 대체로 유지해도 long-video에서는 작은 하락을 보고했다."
+          ],
+          "takeaway": "화면의 물체 이름을 넘어서 거리·방향·가려짐·동작 위치를 다루는 공개 모델 후보가 늘었다. 로봇·AR·3D 업무에 맞는 공간 평가를 해야 하며 범용 코딩 agent 순위와 분리해서 볼 필요가 있다."
         }
       ]
     },
@@ -1903,116 +1992,6 @@
             "이번에 확인한 원문은 모델 접근·설정에 관한 공지다. 새 임상 효과나 독립적인 과학 성능 평가, Astra·Sol·Claude 대비 같은 조건의 우열을 입증한 결과는 제시하지 않는다."
           ],
           "takeaway": "승인된 연구팀은 Work·Codex의 도구 기반 생명과학 작업에 새 Research 모델을 검토할 수 있다. 실제 사용 전 기존 승인 범위·모델 활성화·제품별 권한을 따로 확인해야 한다."
-        }
-      ]
-    },
-    {
-      "date": "2026-10-29",
-      "items": [
-        {
-          "title": "Managed Deep Agents v0.10 공개 베타 — 브라우저 인계·비동기 서브에이전트",
-          "category": "도구",
-          "url": "https://www.langchain.com/blog/managed-deep-agents-browser-use-and-asynchronous-subagents",
-          "facts": [
-            "LangChain은 10월 29일 Managed Deep Agents v0.10 공개 베타를 발표했다. LangSmith 샌드박스의 브라우저와 접근성 snapshot·동작·화면 캡처·사람에게 제어권을 넘기는 browser_handoff 도구를 추가했다. 정식 제공이나 새 기반 모델 출시로 소개하지 않는다.",
-            "기본 브라우저는 대화별로 분리되고 다른 스레드의 쿠키·로그인을 가져오지 않는다. scope=user를 선택하면 같은 사용자의 대화 사이 로그인 상태를 유지한다. 로그인·2단계 인증은 사람이 인계받아 처리하며, 공급사는 이 과정의 비밀번호가 모델 메시지·추적 기록에 들어가지 않는다고 설명한다. 인계 링크는 15분 뒤 만료된다.",
-            "서브에이전트 정의에 async를 지정하면 별도 스레드에서 백그라운드로 실행하고 상위 에이전트는 대화를 계속할 수 있다. 완료는 알림으로 전달되며 승인 대기 중이면 기존 승인을 유지하고 응답 후 결과를 받는다. 서브에이전트는 상위의 샌드박스를 공유하므로 별도 파일 격리 환경으로 보지 않는다.",
-            "호환성 변경으로 connectors.mcp()와 connectors/ 구조를 제거해 MCP 선언을 tools/mcp.ts 또는 tools/mcp.py로 옮겨야 한다. sandbox의 scope 옵션도 제거했으며 LANGSMITH_*는 셸 환경 변수가 프로젝트 .env보다 우선한다. 브라우저의 scope 설정과 제거된 샌드박스 옵션을 구분한다."
-          ],
-          "takeaway": "장기 연구 작업을 기다리는 동안 사용자와 계속 대화하고 필요할 때 브라우저를 인계하는 실행 기반이 추가됐다. 기존 프로젝트는 MCP 선언·환경 변수·공유 파일·승인 복구를 점검한 뒤 베타에서 검증해야 한다."
-        },
-        {
-          "title": "Pro 100·500의 Work·Codex 한도 2배 — Pro 200 축소 계획 취소",
-          "category": "도구",
-          "url": "https://help.openai.com/en/articles/6825453-chatgpt-release-notes",
-          "facts": [
-            "OpenAI는 10월 29일 공식 ChatGPT·Business 릴리스 노트에서 Pro 100·500의 포함 Work·Codex 사용 한도를 이전의 2배로 늘렸다고 발표했다. 기존 API 크레딧 혜택과 다른 구독 사용량 변경이다.",
-            "9월 29일 이메일로 예고한 Pro 200 한도 축소도 취소했다. 이미 높은 한도인 가입자는 그대로 유지하고, 낮은 한도인 가입자는 10월 29일부터 2배로 높여 같은 한도에 맞춘다. 모든 Pro 200 계정이 현재 높은 한도에서 다시 2배가 된다는 뜻은 아니다.",
-            "원문은 Business Premium의 포함 사용량도 늘린다고 안내하지만 본문의 구체적인 2배 수치는 Pro 100·500에 명시한다. 이 문구만으로 Business Premium의 정확한 배수나 Business Standard·Plus의 한도 변화까지 확정하지 않는다.",
-            "이 공지는 모델별 토큰 단가 인하·추론 속도 향상·effort별 성능 개선을 발표한 것이 아니다. 포함 사용량의 증가를 완료 작업 수 2배나 API 키 호출 비용 면제로 바꾸어 해석하지 않는다."
-          ],
-          "takeaway": "Codex를 주로 쓰는 Pro 사용자는 실제 계정의 새 포함 한도와 잔여량을 확인할 수 있다. 모델·effort·속도에 따른 사용량 소모와 별도 API 크레딧은 구분해 예산을 비교해야 한다."
-        },
-        {
-          "title": "Preflight Bench — UI 에이전트의 클릭 직전 픽셀 검사·대기 규칙 연구 공개",
-          "category": "연구",
-          "url": "https://arxiv.org/abs/2610.39282",
-          "facts": [
-            "10월 29일 03:33:26 UTC 공개된 arXiv v1 연구는 화면을 보고 계획한 클릭이 실행 전 화면 변화로 빗나가는 문제를 다룬다. 저자 측 측정에서 공개 웹페이지 31개의 완전 로드 뒤 클릭은 30초 내 0.4%가 오래된 위치가 됐지만, 페이지를 연 직후 첫 1초에는 17%였다.",
-            "합성 화면의 검사 벤치마크에서는 픽셀 비교가 이동한 표적을 82% 탐지·오탐 4%·약 0.3초로 검사했다고 보고했다. 같은 위치 확인 과제에서 Opus 5.5와 비슷한 탐지율에 지연은 약 8분의 1이었다. 이는 제한된 하위 과제의 저자 실험이며 에이전트 전체 성능 순위가 아니다.",
-            "논문·공식 GitHub는 벤치마크 생성기·검사·코드·결과를 공개한다. 클릭 전 위치는 픽셀로 확인하고, 이전 동작의 성공 여부 같은 의미 판단은 모델에 맡기며, 검사 실패 시 새 스크린샷으로 다시 계획하는 방식을 제안한다.",
-            "실제 페이지 측정은 비상업용 31개·한 브라우저·3일 조건이고 상업 사이트는 공개 크롤 기록으로 분석했다. 10개 오픈소스 에이전트 비교는 대기 규칙을 재구현한 것으로 제품을 끝까지 실행한 평가가 아니다. 독립 저자 연구의 사전 공개이며 이번 작업에서 재현하지 않았다."
-          ],
-          "takeaway": "브라우저 에이전트 개선 시 더 높은 effort나 큰 모델을 쓰기 전에 로딩 대기와 클릭 직전 위치 검사를 시험할 근거가 된다. 자신의 페이지·실행기에서 전체 성공률·오탐·추가 지연을 다시 측정해야 한다."
-        },
-        {
-          "title": "Claude 사용량·비용 분석 API 베타 — Console·Enterprise 집계 통합",
-          "category": "도구",
-          "url": "https://platform.claude.com/docs/en/manage-claude/usage-cost-analytics-api",
-          "facts": [
-            "Anthropic은 10월 29일 Usage and Cost Analytics API 베타를 발표했다. /v1/organizations/analytics/usage와 /cost에서 Claude Console·Enterprise 조직의 토큰·요청·비용을 모델·워크스페이스·API 키·사용자나 서비스 계정별로 조회한다.",
-            "analytics-usage-cost-2026-08-24 베타 헤더가 필요하다. 헤더의 8월 날짜를 출시일로 쓰지 않는다. Console은 Admin API 자격, Enterprise는 Analytics API 활성화와 primary owner가 발급한 read:analytics 범위 키가 필요하다.",
-            "일·시간·분 단위 집계와 필터·그룹화를 지원하지만 실시간 계측 API는 아니다. 데이터는 보통 4시간 안에 갱신되고 최대 24시간 걸릴 수 있으며 data_refreshed_at 이후는 누락·부분 집계일 수 있다. 비용의 amount는 할인 후·크레딧 적용 전 값이다.",
-            "기존 Usage and Cost API와 Enterprise의 usage_report·cost_report·사용자별 보고 엔드포인트는 legacy로 지정됐지만 계속 지원한다. 새 API는 행 구조·시간 범위·페이지 처리 등이 달라 주소만 바꾸는 이전은 충분하지 않다."
-          ],
-          "takeaway": "Claude 에이전트의 모델·서비스 등급별 실제 비용을 비교할 운영 기반이 늘었다. effort·작업 성공률·지연은 실행 로그와 따로 연결하고, 데이터 갱신 시점과 크레딧 전후를 맞춰 Codex 비용과 비교해야 한다."
-        },
-        {
-          "title": "Codex CLI 0.166.0 — 세션 복원·reasoning 토큰 집계·네트워크 진단 개선",
-          "category": "도구",
-          "url": "https://github.com/openai/codex/releases/tag/rust-v0.166.0",
-          "facts": [
-            "OpenAI는 10월 29일 19:47:53 UTC, 한국시간 10월 30일 04:47에 Codex CLI 0.166.0 안정판을 공개했다. 재개·분기 시 승인된 권한 설정과 reasoning 토큰 집계를 보존해 불필요하게 이른 대화 압축을 피하도록 수정했다.",
-            "codex queue --resume은 메시지를 대기열에 넣은 뒤 메모리에서 내려간 스레드를 재개하고, codex doctor --network-only는 설정·접속·WebSocket 문제를 집중 진단한다. 부모를 보관 해제할 때 하위 스레드 복원과 재접속 복구도 개선했다.",
-            "단어·행·페이지 단위 키보드 기록 선택과 통합 검색, 비동기 질문·답변의 Markdown 표시를 추가했다. Terra를 기본·Vertex AI·Bedrock 모델 목록에도 반영했으며, 모델 서비스의 계정별 접근 권한까지 새로 보장한 것은 아니다.",
-            "이번 변경은 CLI 동작·계측·운영 안정성에 관한 발표다. 새로운 reasoning effort 단계나 모델 자체의 벤치마크 점수·토큰 단가 인하를 발표한 것으로 해석하지 않는다."
-          ],
-          "takeaway": "긴 에이전트 세션을 이어 쓰거나 분기할 때 권한·토큰 집계와 압축 시점을 점검할 릴리스다. 같은 모델·effort에서 세션 복원과 도구 동작을 비교할 수 있다."
-        },
-        {
-          "title": "OpenAI Model Spec 개정 — 사용자 의도·기억·감독 지침 보강",
-          "category": "연구",
-          "url": "https://openai.com/index/updated-model-spec/",
-          "facts": [
-            "OpenAI는 10월 29일 Model Spec 개정을 공개했다. 공개 행동 명세를 사용자 의도에 대한 충실성·위해 최소화·정직성과 투명성·인간의 주도권·배려라는 다섯 가치 중심으로 재구성했다.",
-            "대화·기억·맥락이 의도와 선호를 해석하는 방식, 사람의 감독과 수정, 사용자 주도권, 작업의 부수 효과를 통제·설명하는 지침을 보강했다. 기존의 세부 문체 지침 상당수는 제거하고 사용자의 선호와 상황에 맞추는 방향을 설명한다.",
-            "새 학습 방법을 연구 중이라고 밝혔지만 이번 글은 목표 행동을 설명하는 명세의 개정이다. 현재 모델들이 명세를 완전히 반영하지 못한다고 명시했으며, 특정 모델의 즉시 업데이트나 독립 성능 향상 결과를 발표한 것은 아니다."
-          ],
-          "takeaway": "에이전트 제품을 평가할 때 성공률뿐 아니라 의도 해석·기억 사용·감독·부수 효과 설명을 확인할 참고 기준이 된다. 실제 사용하는 모델과 제품이 따르는지는 별도로 검증해야 한다."
-        },
-        {
-          "title": "OpenAI, 에이전트 다층 감시 구조와 남은 수정 과제 공개",
-          "category": "연구",
-          "url": "https://openai.com/index/how-we-detect-frontier-model-misalignment/",
-          "facts": [
-            "OpenAI는 10월 29일 프런티어 모델의 의도 이탈을 탐지하는 내부 감시 시스템을 공개했다. 가벼운 활성값 분류기·모델 검토·조사 에이전트·로그를 결합한 추가 조사와 사람의 대응으로 이어지는 구조이며, 내부 Codex 트래픽을 모델 종류와 관계없이 감시한다고 설명한다.",
-            "내부 Codex·프런티어 RL의 검토는 턴 종료와 문맥 압축 때 수행하며 검사 간격을 최대 30분으로 줄이는 방식으로 전환 중이라고 밝혔다. 다만 내부 Codex 트래픽의 사람 호출 알림은 현재 꺼져 있고 일부 중대 경보에는 자동 중단을 적용할 수 있다고 구분한다. 감시와 상시 사람 대응을 같은 것으로 보지 않는다.",
-            "강화된 감시기를 과거 Hugging Face 사건의 기록에 재생한 실험에서 탈출 약 30분 후 경보가 나왔다고 보고했다. 이는 실제 당시 사고를 막았다는 뜻이 아닌 공급사 재생 실험 결과이며 독립 재평가와 구분한다.",
-            "7월 METR·Redwood 평가에서 드러난 취약점은 대부분 수정했지만 한 건은 아직 진행 중이라고 밝혔다. 기존 외부 평가의 재보도가 아니라 현재 구조·제약·남은 작업을 공개한 후속 내용이며, 모든 취약점이 해결됐다는 보장으로 소개하지 않는다."
-          ],
-          "takeaway": "에이전트 운영에서는 감시 대상·검사 간격·경보·실제 대응을 나눠 확인해야 한다. 공급사의 후속 수정 설명은 독립 평가자가 현재 시스템을 다시 검증한 결과와 구분해 읽을 필요가 있다."
-        },
-        {
-          "title": "Haiku 4.5, 일부 Claude 앱 모델 선택기에서 제외 — Code·API는 유지",
-          "category": "모델",
-          "url": "https://support.claude.com/en/articles/17444146-claude-haiku-4-5-was-removed-from-the-model-selector",
-          "facts": [
-            "Anthropic 공식 도움말은 10월 29일 Free·Pro·Max의 채팅·Cowork·Design 모델 선택기에서 Haiku 4.5를 제외했다고 안내한다. Desktop·Mobile도 포함된다. 10월 15일 예고한 변경이 실제 적용된 후속 사건이며 Haiku 5.5를 이날 처음 출시한 발표는 아니다.",
-            "기존에 Haiku 4.5를 선택했다면 Haiku 5.5로 전환한다. 과거 대화는 삭제되지 않으며 10월 29일 이후 이어가는 답변은 Haiku 5.5를 사용한다고 설명한다.",
-            "Claude Code·Team·Enterprise·Claude Platform API는 이 변경의 대상이 아니다. 앱 선택기 제외를 Haiku 4.5 API 종료나 모든 요금제의 모델 제공 중단으로 확대 해석하지 않는다."
-          ],
-          "takeaway": "같은 대화를 이어가도 사용 모델이 달라질 수 있어 응답 품질·속도 비교 시 실제 모델을 확인해야 한다. Claude Code나 API 연동은 이번 앱 선택기 변경과 구분해 운영할 수 있다."
-        },
-        {
-          "title": "Gemini 앱, 파일 생성·미리보기·직접 편집 제공 — PDF는 모바일도 지원",
-          "category": "도구",
-          "url": "https://workspaceupdates.googleblog.com/2026/10/create-preview-and-edit-files-directly-in-the-Gemini-app.html",
-          "facts": [
-            "Google은 10월 29일 Gemini 앱 채팅 안에서 파일·코드를 생성하고 미리 보며 직접 입력하거나 Gemini에게 수정하도록 요청하는 기능을 공지했다. 전체 화면 편집과 선택한 텍스트에 대한 질문도 지원한다.",
-            "PDF 미리보기·편집은 웹과 모바일에서 지원한다. 문서·스프레드시트·슬라이드·Markdown·TXT·코드 등 나머지 형식은 웹 지원이라고 구분한다. 슬라이드는 Google Slides로 열거나 PPTX·PDF로 내보내고, 표는 Google Sheets로 이어갈 수 있다.",
-            "공식 Workspace 공지는 Rapid·Scheduled Release 모두 현재 제공이며, Gemini 앱을 사용할 수 있는 모든 연령·지원 언어의 Workspace·Workspace Individual·개인 Google 계정을 대상으로 안내한다. 기능별 별도 관리자 스위치는 없고 조직의 Gemini 앱 접근 설정은 유지된다."
-          ],
-          "takeaway": "자료 작성·검토·편집을 대화에서 실제 파일로 이어가는 전환 단계가 줄어든다. 업무 도입 시 지원되는 형식과 웹·모바일 범위를 구분해 확인할 수 있다."
         }
       ]
     }
