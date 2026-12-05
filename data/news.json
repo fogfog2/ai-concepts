@@ -1,7 +1,36 @@
 {
   "note": "archive/*.md 가 단일 출처 — 이 파일을 직접 편집하지 말 것.",
-  "checked_at": "2026-12-05",
+  "checked_at": "2026-12-06",
   "days": [
+    {
+      "date": "2026-12-05",
+      "items": [
+        {
+          "title": "OpenAI·Anthropic 암호 연구 공동 성명 — 미출시 모델의 발견 주장과 PQC 이행 계획",
+          "category": "연구",
+          "url": "https://openai.com/index/joint-statement-recent-advances-cryptography/",
+          "facts": [
+            "두 회사는 12월 5일 공동 성명에서 미출시 모델을 시험하던 연구진이 일부 인터넷 암호의 수학적 약점을 각각 발견해 미국 정부에 보고했다고 밝혔다. 공급사 발표이며 방법·정확한 발견 시점은 공개하지 않았다.",
+            "성명은 NIST의 post-quantum 표준에는 영향을 주지 않고 대중에 즉각적인 위협도 아니라고 설명한다. Anthropic의 최근 lattice cryptography 논문과도 별개라고 명시해, 모든 암호나 PQC가 깨졌다는 주장과 구분해야 한다.",
+            "자체 시스템의 post-quantum cryptography 이행 일정을 수년 뒤에서 2027년 상반기로 앞당기고 핵심 시스템은 더 일찍 마칠 계획이라고 밝혔다. 이는 완료 보고가 아닌 향후 이행 계획이다.",
+            "연구 결과 접근 제한과 최상위 모델 보안을 강화했고 상용·내부 모델의 암호 공격 관련 safeguards도 늘린다고 설명한다. 공개 실험·독립 재현·새 Claude/Codex 모델의 effort별 성능표는 제공하지 않았다."
+          ],
+          "takeaway": "새 모델 출시나 즉시 공개된 공격 도구와 구분해서 볼 소식이다. 조직은 공급사 주장만으로 위험을 단정하기보다 자산별 암호 사용 현황과 공식 PQC 이행 계획을 확인할 근거로 삼을 수 있다."
+        },
+        {
+          "title": "ColdWeight 저자 실험 공개 — 가중치 변경 없는 검색 보강과 작은 평가의 한계",
+          "category": "연구",
+          "url": "https://huggingface.co/blog/SeaWolf-AI/stop-baking-facts-into-weights-coldweight-takes-a",
+          "facts": [
+            "VIDraft/SeaWolf-AI는 12월 5일 Darwin-35B의 가중치를 바꾸지 않고 외부 store의 증거를 질문 시점에 공급하는 ColdWeight 실험을 공개했다. 저자도 retrieval-augmented 설계라고 명시하며 새 학습 방식으로 주장하지 않는다.",
+            "MultiLoKo 개발 데이터의 한국어 250문항에서 greedy decoding·정규화 Exact-Match가 closed-book 20.0%→검색 보강 56.0%, 정답 supporting fact를 직접 주는 ceiling 조건은 94.8%라는 저자 결과다. 작은 단일 실행 평가이며 독립 재현은 아니다.",
+            "HotpotQA distractor 150문항의 33.3%→74.7%는 gold supporting sentence를 직접 공급한 조건이다. 실제 검색 pipeline 성능이나 무제한 일반 지식·코딩 성능 개선으로 해석하면 안 된다.",
+            "56.0%는 모델·store·비공개 검색 pipeline의 시스템 점수다. 모델 가중치는 공개했다고 설명하지만 pipeline은 proprietary·patent pending으로 배포하지 않아 공개 모델만으로 그 수치를 재현할 수 없다. 안전·편향 평가도 하지 않았다."
+          ],
+          "takeaway": "사내 지식을 갱신할 때 fine-tuning에 앞서 증거 검색 품질을 시험할 사례다. 정답 증거를 제공한 상한과 실제 검색 성능을 나눠 보고, 이를 Claude·Codex 최신 모델의 effort별 우위로 환산하지 않아야 한다."
+        }
+      ]
+    },
     {
       "date": "2026-12-04",
       "items": [
@@ -153,6 +182,18 @@
             "깊이·법선 등 일부 평가에서 Gemini 4 Argon·GPT-6 Astra보다 높다는 주장은 저자 실험의 해당 과제 범위다. 최신 Astra/Sol/Fable/Opus effort별 코딩 비교가 아니며, 일반 시각 성능을 대체로 유지해도 long-video에서는 작은 하락을 보고했다."
           ],
           "takeaway": "화면의 물체 이름을 넘어서 거리·방향·가려짐·동작 위치를 다루는 공개 모델 후보가 늘었다. 로봇·AR·3D 업무에 맞는 공간 평가를 해야 하며 범용 코딩 agent 순위와 분리해서 볼 필요가 있다."
+        },
+        {
+          "title": "PaddleOCR-VL-1.8 제공 — 문서 구조·다국어 개선과 A100 처리량의 조건",
+          "category": "비전",
+          "url": "https://github.com/PaddlePaddle/PaddleOCR/blob/main/README.md",
+          "facts": [
+            "공식 GitHub는 12월 3일 PaddleOCR-VL-1.8 제공을 기록했고 12월 4일 저자 글이 상세 평가를 공개했다. 0.9B recognizer의 구조는 이전 1.5/1.6과 같고 가중치를 갱신하며, PP-DocLayoutV4의 quadrilateral·읽기 순서·페이지 보정으로 문서 parsing을 개선했다.",
+            "저자 평가의 OmniDocBench v1.6 97.44·Real5 94.67·Wild 91.18·17개 언어 MDPBench 91.02는 각 parsing 지표다. 반면 CHAOS-Bench의 미세 문자 변경 faithful accuracy는 31.41로 Opus 5.5의 42.24보다 낮아 모든 문서 과제에서 우세한 것은 아니다.",
+            "처리량 4.34 pages/s는 A100 80GB 한 장·동시성 160·사전 렌더된 OmniDocBench 1,651페이지·prefix 및 multimodal preprocessing cache 비활성 조건이다. 같은 표의 동시성 16은 3.22 pages/s로, 단일 요청 지연이나 전체 PDF 렌더링 속도와 구분해야 한다.",
+            "페이지 보정은 기본 비활성이나 제시한 page-level benchmark에서는 켰다. 표·수식 출력은 OTSL·LaTeX이며 chart·seal recognition도 기본 비활성이다. 새 8개 소수 언어 CMLOCRBench는 공개 예정이라 이미 배포된 benchmark로 쓰지 않는다."
+          ],
+          "takeaway": "문서 기반 RAG·agent의 입력을 만들 때 시험할 새 parser다. 원 발표일과 상세 소개일을 구분하고, 보정 옵션·동시성·GPU와 미세 문자 보존을 실제 문서 조건에 맞춰 비교할 필요가 있다."
         }
       ]
     },
@@ -1928,70 +1969,6 @@
             "Claude apps gateway에는 개인 한도에 더해 공유하는 월별 그룹 예산과 일치하는 정책을 모두 병합하는 layered 모드를 추가했다. 중첩 서브에이전트가 백그라운드 작업·메시지로 깨어날 때 모델이 바뀌던 문제도 수정했다. 이는 실행 설정·운영 동작의 변경이며 독립 성능 평가와 구분한다."
           ],
           "takeaway": "상위 에이전트와 반복·보조 작업의 effort를 나눠 비용을 시험할 수 있다. Claude·Codex 비교에서는 하위 작업의 실제 모델·effort·총비용과 예약 작업의 실패 표시까지 함께 기록해야 한다."
-        }
-      ]
-    },
-    {
-      "date": "2026-10-30",
-      "items": [
-        {
-          "title": "agent-desktop 1.0.2 — 접근성 트리로 앱 제어, 권한 복구·실행 지연 안내 개선",
-          "category": "도구",
-          "url": "https://github.com/vercel-labs/agent-desktop/releases/tag/v1.0.2",
-          "facts": [
-            "Vercel Labs의 agent-desktop 1.0.2 안정판은 10월 30일 21:17:30 UTC, 한국시간 10월 31일 06:17에 공개됐다. macOS 권한 안내가 실행한 터미널 등 실제 앱을 가리키도록 고치고, 권한 부족을 보고한 명령 호스트를 재시작해 권한 부여 뒤에도 옛 상태가 남는 문제를 수정했다.",
-            "npm 설치 스크립트가 차단돼 Node 실행기를 거치는 경우 각 호출에 지연이 붙는다는 안내와 네이티브 바이너리 연결 방법을 한 번 표시한다. 모든 작업의 속도가 일정 비율 빨라졌다는 측정 결과는 아니다.",
-            "이 도구는 macOS·Windows·Linux 앱의 OS 접근성 트리를 읽는 CLI·C 라이브러리다. snapshot의 JSON 요소 ref로 동작하고 다시 관찰하며, UI가 바뀌면 STALE_REF·AMBIGUOUS_TARGET 등으로 새 관찰을 요구한다. 자체 모델·에이전트 루프를 제공하는 제품과 구분한다.",
-            "세 플랫폼 통합 1.0.0과 Linux 지원은 이미 10월 27일 공개된 내용이다. 1.0.2의 태그 README로 기능 범위를 확인했으며, 10월 31일 소개 글의 노출을 최초 출시일로 쓰지 않았다. 픽셀 추측 없이 동작한다는 설계 설명을 모든 앱에서의 무오류 실행·독립 성능 검증으로 해석하지 않는다."
-          ],
-          "takeaway": "Claude·Codex가 호출할 데스크톱 도구 후보로 접근성 ref 기반 관찰·실행·재검증을 시험할 수 있다. 스크린샷 기반 도구와 비교할 때 앱의 접근성 정보·OS 권한·호출 지연·재시도 결과를 함께 확인해야 한다."
-        },
-        {
-          "title": "Claude Code 2.1.314 — 관리자 effort 제한 복구·작업 폴더 밖 쓰기 차단",
-          "category": "도구",
-          "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.314",
-          "facts": [
-            "Anthropic은 10월 30일 01:06:26 UTC, 한국시간 10월 30일 10:06에 Claude Code 2.1.314 안정판을 공개했다. 관리자가 모델의 effort 상한을 낮춘 경우 Invalid effort level 오류가 반복되던 문제를 수정해 허용 수준으로 낮춰 재시도하고 실제 사용하는 수준을 알린다.",
-            "permissions.blockWritesOutsideWorkingDirectories 설정을 추가했다. 켜면 모든 권한 모드에서 Write·Edit·NotebookEdit가 작업 디렉터리 밖의 경로를 거부한다. 모든 셸 명령까지 차단하는 설정으로 확대 해석하지 않는다. 재개한 worktree에 샌드박스가 적용되지 않던 문제도 수정했다.",
-            "VS Code·Claude Desktop Code 탭에서는 20만 토큰 이상 대화를 유휴 상태에서 요약하고, 다음 메시지 때 프롬프트 캐시가 만료돼 있으면 그 요약을 사용한다. 압축·캐시·비용을 확인할 변화이며 모델의 문맥 창 확대 발표는 아니다.",
-            "claude -p 시작 실패를 무출력·종료 코드 0 대신 오류·코드 1로 보고하도록 고쳤다. 대규모 하위 에이전트 작업의 부모 메모리 사용과 손상된 기록 재개도 개선했다. 새 모델의 독립 성능 평가나 effort별 속도 향상을 측정한 결과는 아니다."
-          ],
-          "takeaway": "Claude·Codex를 비교할 때 선택한 effort와 실제 적용 수준을 함께 남겨야 한다. 자동화에서는 종료 코드·작업 폴더·유휴 압축을 확인하면 실패를 성공으로 처리하거나 예상 밖 파일을 수정하는 일을 줄일 수 있다."
-        },
-        {
-          "title": "Opus 4.8 Fast mode, 11월 30일 종료 예고 — Opus 5.5로 이전 권고",
-          "category": "모델",
-          "url": "https://platform.claude.com/docs/en/build-with-claude/fast-mode",
-          "facts": [
-            "Anthropic은 10월 30일 릴리스 노트에서 Claude Opus 4.8의 Fast mode를 deprecated로 지정하고 2026년 11월 30일 제거한다고 공지했다. 예고일과 실제 종료일을 구분하며, 10월 30일에 이미 중단됐다고 소개하지 않는다.",
-            "제거 후 claude-opus-4-8에 speed: \"fast\"를 지정한 요청은 오류가 된다. 계속 Fast mode를 쓰려면 Opus 5.5로 이전하라고 안내한다. 이 공지는 Opus 4.8 일반 속도의 전체 모델 종료를 뜻하지 않는다.",
-            "Opus 5.5 Fast mode는 이미 정식 제공 중이고 Opus 5·4.8의 기존 Fast mode는 연구 미리보기다. Fast mode는 추론 서비스 속도 설정으로, 응답에 쓰는 토큰과 깊이를 조절하는 effort와 구분한다. 이번 공지에 새 단가 인하나 독립 벤치마크 결과는 없다."
-          ],
-          "takeaway": "Opus 4.8 Fast mode를 고정한 에이전트는 종료 전에 모델·speed 설정과 오류 처리를 옮겨야 한다. Claude·Codex 비용·속도 비교에서는 모델 버전·effort·서비스 속도를 각각 기록할 수 있다."
-        },
-        {
-          "title": "Gemini Computer Use 정식 제공 — 두 API에서 UI 에이전트 구축 지원",
-          "category": "도구",
-          "url": "https://ai.google.dev/gemini-api/docs/computer-use",
-          "facts": [
-            "Google은 10월 30일 Gemini API 변경 기록에서 Computer Use 도구를 Interactions·GenerateContent API 모두에 정식 제공한다고 발표했다. 기존 기능의 제공 단계 변경이며 새 기반 모델 출시나 모든 에이전트의 독립 성능 향상 발표와 구분한다.",
-            "스크린샷에서 클릭·키 입력 등 UI 동작을 생성해 브라우저·모바일·데스크톱 에이전트를 만들 수 있다. 개발자가 클라이언트 실행 환경과 동작 처리·다음 화면 반환 루프를 구현해야 하며 API가 사용자의 기기를 자동으로 운영해 주는 관리형 실행 환경은 아니다.",
-            "현재 공식 가이드는 Gemini 4 Argon·3.8 Flash·3.5 Flash-Lite·3 Flash Preview를 지원 목록으로 안내한다. 3.8 Flash를 권장하며 도구 정식 제공과 목록에 포함된 개별 모델의 Preview 상태를 구분한다.",
-            "클라이언트는 safety_decision의 승인 요구·차단을 처리해야 한다. 스크린샷 프롬프트 인젝션 탐지는 기본값 false인 선택 기능이며 별도로 켜야 한다. 정식 제공을 무오류·무감독 실행 보장으로 해석하지 않는다."
-          ],
-          "takeaway": "Claude·Codex 외 UI 자동화 후보로 같은 작업을 시험할 수 있다. 비교 시 모델·thinking 설정뿐 아니라 클라이언트 실행기·승인 처리·화면 검사·전체 작업 지연과 비용을 함께 맞춰야 한다."
-        },
-        {
-          "title": "GPT-6 Rosalind Research, 승인된 Business에 제한 제공 — Work·Codex에서 사용",
-          "category": "과학",
-          "url": "https://help.openai.com/en/articles/20001193-gpt-rosalind-for-life-sciences-research",
-          "facts": [
-            "OpenAI는 10월 30일 Business 릴리스 노트에서 생명과학용 GPT-6 Rosalind Research를 일부 승인된 Business 고객에게 Work·Codex에서 순차 제공한다고 밝혔다. Chat 탭에는 제공되지 않으며 조직과 사용자 모두 Research 승인이 필요하다.",
-            "기존 GPT-5.5 Rosalind Research는 계속 선택할 수 있다. Discovery 승인은 GPT-6 Research 접근을 부여하지 않으며 구독 구매·워크스페이스 가입·Life Sciences Research 플러그인 설치만으로도 접근 권한이 생기지 않는다.",
-            "공식 도움말은 별도로 승인된 조직에만 API 접근을 안내하고, Enterprise에서는 기본 꺼짐인 2주 Admin Preview를 거친다고 설명한다. Business 공지를 모든 요금제·API·일반 고객의 즉시 정식 제공으로 확대하지 않는다.",
-            "이번에 확인한 원문은 모델 접근·설정에 관한 공지다. 새 임상 효과나 독립적인 과학 성능 평가, Astra·Sol·Claude 대비 같은 조건의 우열을 입증한 결과는 제시하지 않는다."
-          ],
-          "takeaway": "승인된 연구팀은 Work·Codex의 도구 기반 생명과학 작업에 새 Research 모델을 검토할 수 있다. 실제 사용 전 기존 승인 범위·모델 활성화·제품별 권한을 따로 확인해야 한다."
         }
       ]
     }
