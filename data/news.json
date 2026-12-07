@@ -1,7 +1,48 @@
 {
   "note": "archive/*.md 가 단일 출처 — 이 파일을 직접 편집하지 말 것.",
-  "checked_at": "2026-12-07",
+  "checked_at": "2026-12-08",
   "days": [
+    {
+      "date": "2026-12-07",
+      "items": [
+        {
+          "title": "Claude Code 2.1.339 안정판 — cache·subagent 비용 동작과 실행 환경 변경",
+          "category": "도구",
+          "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.339",
+          "facts": [
+            "공식 GitHub는 12월 7일 21:23:46 UTC에 2.1.339 안정판을 배포했다. Bedrock·Vertex·Foundry의 /model에 Haiku 5.5를 추가했다. 기존 모델의 선택 경로 추가이며 Haiku 신모델 발표와 다르다.",
+            "subagent가 요청 없이 session보다 비싼 모델을 선택하는 경우를 줄였다고 설명한다. /btw 뒤 다음 메시지가 전체 대화 비용을 다시 지불하던 cache TTL 문제와, resume·pause 뒤 첫 메시지가 두 번 전송돼 사용량에 두 번 집계되던 문제도 수정했다. 고정된 절감률은 제시하지 않았다.",
+            "저장 직후·실행 중인 workflow·session의 worktree를 지우던 문제를 고치고 Vertex/Foundry 응답 중단 시 claude -p·subagent 재시도에 대기와 한도를 적용했다. Code Mode에는 Remote Control·/background·/fork를 추가했다.",
+            "모든 플랫폼 binary를 ahead-of-time compile 방식으로 바꾸며 BUN_INSPECT·대부분 BUN_OPTIONS를 무시하고 Linux/macOS stack 최소 540KB를 요구한다. 일부 Linux 메모리 제한·self-hosted config와 hook 설정도 호환성 변경이 있어 기존 실행 환경을 점검해야 한다."
+          ],
+          "takeaway": "모델 자체 점수보다 실제 agent의 모델 선택·cache·재시도·worktree 안정성에 영향을 주는 업데이트다. 기존 성능표의 effort별 순위를 바꾸기보다 사용량과 실행 환경이 의도대로 유지되는지 확인할 만하다."
+        },
+        {
+          "title": "Gemini CLI 0.72.1 안정판 — 웹 검색 60초 한도와 취소 후 재시도 중단",
+          "category": "도구",
+          "url": "https://github.com/google-gemini/gemini-cli/releases/tag/v0.72.1",
+          "facts": [
+            "12월 7일 09:17:40 UTC 배포한 0.72.1은 0.72.0에 웹 검색 정체·취소 수정을 backport한 안정판이다. 릴리스가 가리킨 원 commit과 실제 v0.72.1 소스를 확인했으며 원 commit 작성일과 patch 배포일을 구분한다.",
+            "한 번의 웹 검색에 underlying request의 모든 retry를 포함한 60,000ms deadline을 둔다. 시간이 지나면 request AbortController를 abort하고 WEB_SEARCH_FAILED 형태의 timeout 결과를 반환한다.",
+            "사용자가 이미 취소한 경우 검색을 시작하지 않고, API 재시도 대기 중 취소가 발생하면 추가 retry를 멈추도록 client에 signal을 전달한다. 성공·실패 뒤 timer와 event listener도 정리한다.",
+            "abortable helper는 하위 작업이 signal을 무시해도 호출자가 기다리기를 끝내도록 만든다. 이는 원격 provider의 계산·과금이 반드시 중단되거나 환불됨을 보장하는 기능은 아니며 모델 추론 속도·검색 품질 개선률과도 다르다."
+          ],
+          "takeaway": "웹 검색이 답하지 않을 때 agent가 무기한 멈추는 문제를 줄일 실용적인 patch다. timeout·취소를 정상적인 도구 실패 경로로 처리하고 모델 능력 변경과 구분해 볼 수 있다."
+        },
+        {
+          "title": "Transformers 5.27.0 안정판 — ASR v2 지원·Qwen4/Molmo3 offload와 호환성 수정",
+          "category": "도구",
+          "url": "https://github.com/huggingface/transformers/releases/tag/v5.27.0",
+          "facts": [
+            "Hugging Face는 12월 7일 17:05:26 UTC에 Transformers 5.27.0을 배포했다. Cohere ASR v2의 2.15B·0.45B nano 모델 지원을 추가하며 14개 언어·긴 음성 chunking·단어 timestamp 등 사용 경로를 설명한다. 라이브러리 지원일과 모델 자체 출시일은 구분한다.",
+            "Qwen4·Qwen4-Exp의 CPU/disk offload 및 Qwen4 MTP, Molmo3 offload에서 rotary embedding에 잘못된 대상을 넘기던 문제를 수정했다. 이는 이전 공개 모델을 실행하는 코드 변경이지 새 가중치나 agent benchmark 성능 발표가 아니다.",
+            "MXFP4 GPT-OSS의 CPU/XPU 경로에 MegaBlocks MoE kernel을 복원해 Triton 전용 경로의 CPU crash·XPU 지연을 수정했다. device_map의 정수 GPU index를 쓰는 kernel 초기화도 고쳤으며 보편적인 속도 배수는 제시하지 않았다.",
+            "Breaking changes로 Granite Docling v2 naming, Flash Attention에서 mask overlay를 조용히 버리던 경우 오류 발생, 기본 Experts auto의 forward별 batched_mm/grouped_mm 선택 등을 명시한다. 업그레이드 시 모델 설정·mask 동작·backend 선택을 확인할 필요가 있다."
+          ],
+          "takeaway": "local·offload·음성 처리 환경의 새 모델 지원과 실행 오류 수정에 유용하다. 같은 모델 이름을 유지해도 라이브러리·kernel·mask 동작이 바뀌므로 재현성 비교에는 버전을 함께 기록할 만하다."
+        }
+      ]
+    },
     {
       "date": "2026-12-05",
       "items": [
@@ -206,6 +247,18 @@
             "페이지 보정은 기본 비활성이나 제시한 page-level benchmark에서는 켰다. 표·수식 출력은 OTSL·LaTeX이며 chart·seal recognition도 기본 비활성이다. 새 8개 소수 언어 CMLOCRBench는 공개 예정이라 이미 배포된 benchmark로 쓰지 않는다."
           ],
           "takeaway": "문서 기반 RAG·agent의 입력을 만들 때 시험할 새 parser다. 원 발표일과 상세 소개일을 구분하고, 보정 옵션·동시성·GPU와 미세 문자 보존을 실제 문서 조건에 맞춰 비교할 필요가 있다."
+        },
+        {
+          "title": "Google ADK 2.16.0 — grounding·다목적 agent 탐색과 retry 호환성 변경",
+          "category": "도구",
+          "url": "https://github.com/google/adk-python/releases/tag/v2.16.0",
+          "facts": [
+            "Google은 12월 3일 19:30:36 UTC에 ADK Python 2.16.0을 배포했다. GroundingPlugin·GridSearchAgentOptimizer·GeminiDecisionsClassifier·Markdown skill loading과 google-genai 3.x 호환을 추가한다. 안정판 framework 안에서도 grounding·optimizer 등 실험 기능의 상태를 따로 확인해야 한다.",
+            "GroundingPlugin은 등록한 session/turn 사실로 최종 text 응답을 검사해 citation metadata를 붙인다. partial stream·tool call 응답은 건너뛰고, 검사 실패 시 응답을 바꾸지 않고 경고를 남긴다. 따라서 전체 응답을 차단하는 검증 경계나 환각 제거 보장은 아니다.",
+            "GridSearchAgentOptimizer는 model·instruction·thinking_budget 등 agent tree parameter 조합을 복제해 품질·latency·token 사용량을 평가하고 Pareto 후보를 반환한다. 일부 예제가 token usage를 보고하지 않으면 평균 token 값은 비어 있게 두며, 이 값을 임의의 비용·모델 성능 점수로 채우지 않는다.",
+            "Workflow.retry_config는 생성 후 변경할 수 없고 child의 자체 retry 정책은 parent fallback을 대체한다. 실패한 static Workflow child를 제자리에서 재시도해 실행 중 sibling을 취소하지 않도록 했으며, 기존 retry_config 대입 코드는 생성 인수 방식으로 이행해야 한다."
+          ],
+          "takeaway": "agent의 품질·시간·token을 같은 평가 사례에서 함께 비교할 수 있는 도구가 늘었다. 실제 평가와 가격 계산을 수행하기 전에는 이를 Claude·Codex low/high/xhigh의 공통 성능표로 해석할 수 없다."
         }
       ]
     },
@@ -1976,23 +2029,6 @@
             "이번 원문은 제품 제공·활용법 공지이며 같은 모델·effort에서 에이전트 성능이나 생산성이 향상됐다는 독립 실험 결과가 아니다. 모델 벤치마크 점수와 팀의 실제 전달 지표를 구분한다."
           ],
           "takeaway": "Claude Code 등 도입 후 비용만 늘었는지, 리뷰·재작업·배포 흐름도 개선됐는지 함께 확인하는 운영 도구 후보가 된다. 도입 전 수집 가능한 도구·지표·권한 범위를 확인해 자신의 팀 데이터로 비교해야 한다."
-        }
-      ]
-    },
-    {
-      "date": "2026-10-31",
-      "items": [
-        {
-          "title": "Claude Code 2.1.316 — 서브에이전트 effort 분리·Ultrathink 제어 추가",
-          "category": "도구",
-          "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.316",
-          "facts": [
-            "Anthropic은 10월 31일 01:01:35 UTC, 한국시간 10월 31일 10:01에 Claude Code 2.1.316 안정판을 공개했다. CLAUDE_CODE_SUBAGENT_EFFORT를 추가해 다른 지정이 없을 때 서브에이전트가 세션의 effort를 상속하는 대신 별도 수준으로 실행되게 할 수 있다.",
-            "CLAUDE_CODE_DISABLE_ULTRATHINK로 ultrathink 키워드를 끌 수 있다. VS Code에서는 ultrathink를 지정한 턴을 터미널과 마찬가지로 xhigh effort로 실행하고 입력창에 표시하도록 바꿨다. 모델 자체의 새 추론 단계나 벤치마크 점수 향상 발표는 아니다.",
-            "macOS·Linux에서 인증 거절·클라우드 세션 보관 등으로 Claude Code가 스스로 종료될 때 셸 명령이 남아 실행되던 문제와, 제한 세션이 Read 허용 규칙을 통해 작업 폴더 밖 파일을 업로드하던 문제를 수정했다. 안전 판정이 없어 auto mode가 멈춘 클라우드·예약 작업을 실패로 표시하지 않던 문제도 고쳤다.",
-            "Claude apps gateway에는 개인 한도에 더해 공유하는 월별 그룹 예산과 일치하는 정책을 모두 병합하는 layered 모드를 추가했다. 중첩 서브에이전트가 백그라운드 작업·메시지로 깨어날 때 모델이 바뀌던 문제도 수정했다. 이는 실행 설정·운영 동작의 변경이며 독립 성능 평가와 구분한다."
-          ],
-          "takeaway": "상위 에이전트와 반복·보조 작업의 effort를 나눠 비용을 시험할 수 있다. Claude·Codex 비교에서는 하위 작업의 실제 모델·effort·총비용과 예약 작업의 실패 표시까지 함께 기록해야 한다."
         }
       ]
     }
