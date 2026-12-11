@@ -95,9 +95,26 @@
     }).join('');
     $('head-body').querySelectorAll('button').forEach(function (button) { button.addEventListener('click', function () { active = this.dataset.benchmark; $('benchmark-select').value = active; renderMetric(); $('benchmark-title').scrollIntoView({block: 'start'}); }); });
   }
+  function renderReleaseComparisons(entries) {
+    var slot = $('release-comparison-content');
+    if (!slot || !entries.length) return;
+    slot.innerHTML = entries.slice().sort(function (a, b) { return b.date.localeCompare(a.date); }).map(function (entry) {
+      var source = /^https:\/\//.test(entry.source) ? '<a href="' + esc(entry.source) + '" target="_blank" rel="noopener noreferrer">원문 보기 ↗</a>' : '';
+      return '<article><h3>' + esc(entry.title) + '</h3><p>' + esc(entry.date) + ' · ' + esc(entry.publisher) + ' · ' + (entry.kind === 'official' ? '공급사 공식 발표' : '독립 공개 평가') + ' · 확인 ' + esc(entry.observed) + '</p><p>' + esc(entry.conditions) + ' ' + source + '</p>' +
+        '<div class="table-wrap" tabindex="0" role="region" aria-label="' + esc(entry.title) + ' 점수와 작업당 비용"><table class="head-table"><caption>' + esc(entry.title) + ' · 점수 / API 작업당 비용</caption><thead><tr><th scope="col">평가 / 버전</th>' +
+        entry.models.map(function (name) { return '<th scope="col">' + esc(name) + '</th>'; }).join('') + '</tr></thead><tbody>' +
+        entry.metrics.map(function (metric) {
+          return '<tr><th scope="row">' + esc(metric.name) + '</th>' + metric.values.map(function (value) {
+            return '<td><strong>' + esc(format(value.score, metric)) + '</strong><small>' + esc(money(value.cost)) + '</small></td>';
+          }).join('') + '</tr>';
+        }).join('') + '</tbody></table></div></article>';
+    }).join('');
+    $('release-comparisons').hidden = false;
+  }
   fetch('data/benchmarks.json', {cache: 'no-store'}).then(function (r) { if (!r.ok) throw Error(r.status); return r.json(); }).then(function (snapshot) {
     if (snapshot.schema_version !== 2) throw Error('unsupported snapshot');
     data = snapshot;
+    renderReleaseComparisons(data.release_comparisons || []);
     data.models.filter(function (m) { return !m.legacy; }).forEach(function (m) { selected.add(m.id); });
     $('as-of').textContent = '원문 확인 · ' + data.as_of + ' UTC';
     $('coverage').textContent = data.models.length + '개 모델 · ' + data.efforts.length + '개 effort · ' + data.benchmarks.length + '개 평가';
