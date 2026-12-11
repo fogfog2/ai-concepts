@@ -41,28 +41,54 @@
     $('recommendations').innerHTML = cards.map(function (c) { var m = model(c.row.model), s = c.row.scores[b.id]; return '<article><span class="guide-label">' + c.label + '</span><h3>' + esc(m.name) + ' <span>' + esc(c.row.effort) + '</span></h3><div class="guide-score">' + esc(format(s.score, b)) + ' <small>' + esc(money(s.cost)) + '</small></div><p>' + esc(c.text) + '</p><a href="' + esc(c.row.source) + '" target="_blank" rel="noopener noreferrer">조건·원문 ↗</a></article>'; }).join('');
   }
   function renderChart(b) {
-    var models = visible(), values = [];
-    models.forEach(function (m) { data.efforts.forEach(function (e) { var s = result(m.id, e).scores[b.id].score; if (s != null) values.push(s); }); });
-    if (!values.length) { $('effort-chart').innerHTML = '<p class="empty">표시할 공개 결과가 없습니다.</p>'; $('chart-legend').innerHTML = ''; return; }
-    var top = b.unit === '%' ? 100 : b.unit === 'Elo' ? Math.ceil(Math.max.apply(null, values) / 250) * 250 : Math.ceil(Math.max.apply(null, values) / 10) * 10;
-    top = top || 100;
-    var x = function (i) { return 75 + i * 145; }, y = function (v) { return 265 - (v / top) * 225; };
-    var svg = '<svg viewBox="0 0 720 315" role="img" aria-labelledby="curve-title curve-desc"><title id="curve-title">' + esc(b.name) + ' effort별 점수</title><desc id="curve-desc">0부터 ' + top + '까지의 점수. 같은 모델의 공개 관측값만 연결합니다. 정확한 점수와 비용은 다음 표에 있습니다.</desc>';
-    for (var i = 0; i <= 4; i++) { var v = top * i / 4, py = y(v); svg += '<line x1="65" x2="665" y1="' + py + '" y2="' + py + '" class="chart-grid"/><text x="55" y="' + (py + 4) + '" text-anchor="end">' + (b.unit === 'Elo' ? v.toFixed(0) : v.toFixed(1)) + '</text>'; }
-    data.efforts.forEach(function (e, i) { svg += '<text x="' + x(i) + '" y="295" text-anchor="middle">' + esc(e) + '</text>'; });
-    models.forEach(function (m) {
-      var previous = null;
-      data.efforts.forEach(function (e, i) {
-        var value = result(m.id, e).scores[b.id].score;
-        if (value == null) { previous = null; return; }
-        var point = {x: x(i), y: y(value)};
-        if (previous) svg += '<line x1="' + previous.x + '" y1="' + previous.y + '" x2="' + point.x + '" y2="' + point.y + '" stroke="' + color(m.id) + '" stroke-width="2.4"' + (m.product === 'Codex' ? ' stroke-dasharray="6 4"' : '') + '/>';
-        svg += '<circle cx="' + point.x + '" cy="' + point.y + '" r="4" fill="' + color(m.id) + '"><title>' + esc(m.name + ' / ' + e + ': ' + format(value, b)) + '</title></circle>';
-        previous = point;
+    var models = visible();
+    function lineChart(field, target, label, display) {
+      var values = [];
+      models.forEach(function (m) { data.efforts.forEach(function (e) {
+        var value = result(m.id, e).scores[b.id][field]; if (value != null) values.push(value);
+      }); });
+      if (!values.length) { $(target).innerHTML = '<p class="empty">선택한 모델에 공개된 ' + esc(label) + ' 없음</p>'; return; }
+      var ceiling = Math.max.apply(null, values);
+      var step = field === 'score' && b.unit === 'Elo' ? 250 : field === 'score' ? 10 : Math.pow(10, Math.floor(Math.log10(ceiling || 1))) / 2;
+      var top = field === 'score' && b.unit === '%' ? 100 : Math.ceil(ceiling / step) * step || 1;
+      var x = function (i) { return 57 + i * 94; }, y = function (v) { return 195 - (v / top) * 158; };
+      var axes = field === 'cost' ? '작업당 USD' : b.unit;
+      var svg = '<svg viewBox="0 0 470 235" role="img" aria-label="' + esc(b.name + ' effort별 ' + label + ' (' + axes + ')') + '"><text x="45" y="19">' + esc(axes) + '</text>';
+      for (var i = 0; i <= 4; i++) {
+        var v = top * i / 4, py = y(v);
+        var tick = field === 'cost' ? (v >= 10 ? v.toFixed(1) : v >= 1 ? v.toFixed(2) : parseFloat(v.toPrecision(3)).toString()) : v.toFixed(b.unit === 'Elo' ? 0 : 1);
+        svg += '<line x1="47" x2="445" y1="' + py + '" y2="' + py + '" class="chart-grid"/><text x="42" y="' + (py + 4) + '" text-anchor="end">' + tick + '</text>';
+      }
+      data.efforts.forEach(function (e, i) { svg += '<text x="' + x(i) + '" y="218" text-anchor="middle">' + esc(e) + '</text>'; });
+      models.forEach(function (m) {
+        var previous = null;
+        data.efforts.forEach(function (e, i) {
+          var value = result(m.id, e).scores[b.id][field];
+          if (value == null) { previous = null; return; }
+          var point = {x: x(i), y: y(value)};
+          if (previous) svg += '<line x1="' + previous.x + '" y1="' + previous.y + '" x2="' + point.x + '" y2="' + point.y + '" stroke="' + color(m.id) + '" stroke-width="2" opacity=".85"' + (m.product === 'Codex' ? ' stroke-dasharray="6 4"' : '') + '/>';
+          var label = m.name + ' / ' + e + ': ' + display(value);
+          svg += '<circle cx="' + point.x + '" cy="' + point.y + '" r="4.5" fill="' + color(m.id) + '" tabindex="0" aria-label="' + esc(label) + '"><title>' + esc(label) + '</title></circle>';
+          previous = point;
+        });
       });
-    });
-    $('effort-chart').innerHTML = svg + '</svg>';
-    $('chart-legend').innerHTML = models.map(function (m) { return '<span><i style="background:' + color(m.id) + '"></i>' + esc(m.name) + '</span>'; }).join('') + '<span class="legend-note">Codex 계열: 점선 · Claude 계열: 실선</span>';
+      $(target).innerHTML = svg + '</svg>';
+    }
+    lineChart('score', 'effort-chart', '점수', function (v) { return format(v,b); });
+    lineChart('cost', 'effort-cost-chart', '작업당 비용', money);
+    $('chart-legend').innerHTML = models.map(function (m) { return '<span><i style="background:' + color(m.id) + '"></i>' + esc(m.name) + '</span>'; }).join('') + '<span class="legend-note">Codex: 점선 · Claude: 실선 · 미공개 구간은 연결하지 않음</span>';
+  }
+  function bars(name, rows, metric, field) {
+    var isCost = field === 'cost';
+    var values = rows.map(function (r) { return r[field]; }).filter(function (v) { return v != null; });
+    var high = Math.max.apply(null, values);
+    var top = isCost ? (high > 10 ? Math.ceil(high / 5) * 5 : Math.ceil(high * 10) / 10) : metric.unit === '%' || metric.unit === '점' ? 100 : Math.ceil(high / 250) * 250;
+    top = top || 1;
+    return '<figure class="bench-bars"><figcaption>' + esc(name) + '</figcaption>' + (!values.length ? '<p class="empty">이 자료에서 공개된 ' + (isCost ? '작업당 비용' : '점수') + '이 없습니다.</p>' : '<ul>' + rows.map(function (r, i) {
+      var v = r[field];
+      var label = isCost ? (v == null ? '미공개' : money(v).replace(' / 작업','')) : format(v, metric);
+      return '<li><div class="bench-bar-label"><span>' + esc(r.label) + '</span><strong>' + esc(label) + '</strong></div>' + (v == null ? '' : '<span class="bench-bar-track" aria-hidden="true"><i style="width:' + (v / top * 100) + '%;background:' + (r.color || colors[i % colors.length]) + '"></i></span>') + '</li>';
+    }).join('') + '</ul><div class="bench-bar-scale" aria-hidden="true"><span>0</span><span>' + esc(isCost ? '$' + top : top + (metric.unit === '%' ? '%' : ' ' + metric.unit)) + '</span></div>') + '</figure>';
   }
   function renderMatrix(b) {
     var models = visible();
@@ -88,6 +114,9 @@
     $('codex-heading').textContent = model(a.model).name + ' / ' + a.effort;
     $('claude-heading').textContent = model(c.model).name + ' / ' + c.effort;
     $('head-summary').innerHTML = '<span><strong>Codex 계열</strong> ' + esc(a.source_label) + ' · ' + esc(a.observed) + ' <a href="' + esc(a.source) + '" target="_blank" rel="noopener noreferrer">원문 ↗</a></span><span><strong>Claude 계열</strong> ' + esc(c.source_label) + ' · ' + esc(c.observed) + ' <a href="' + esc(c.source) + '" target="_blank" rel="noopener noreferrer">원문 ↗</a></span>';
+    var current = metric();
+    var rows = [a, c].map(function (r) { return {label: model(r.model).name + ' / ' + r.effort, score: r.scores[current.id].score, cost:r.scores[current.id].cost, color:color(r.model)}; });
+    $('head-charts').innerHTML = bars(current.name + ' 점수', rows, current, 'score') + bars(current.name + ' 작업당 비용 (USD)', rows, current, 'cost');
     $('head-body').innerHTML = data.benchmarks.map(function (b) {
       var sa = a.scores[b.id].score, sc = c.scores[b.id].score;
       var delta = sa == null || sc == null ? '비교 자료 없음' : (sa - sc > 0 ? '+' : '') + (sa - sc).toFixed(b.unit === 'Elo' ? 0 : 1) + (b.unit === '%' ? '%p' : ' ' + b.unit);
@@ -98,17 +127,34 @@
   function renderReleaseComparisons(entries) {
     var slot = $('release-comparison-content');
     if (!slot || !entries.length) return;
-    slot.innerHTML = entries.slice().sort(function (a, b) { return b.date.localeCompare(a.date); }).map(function (entry) {
-      var source = /^https:\/\//.test(entry.source) ? '<a href="' + esc(entry.source) + '" target="_blank" rel="noopener noreferrer">원문 보기 ↗</a>' : '';
-      return '<article><h3>' + esc(entry.title) + '</h3><p>' + esc(entry.date) + ' · ' + esc(entry.publisher) + ' · ' + (entry.kind === 'official' ? '공급사 공식 발표' : '독립 공개 평가') + ' · 확인 ' + esc(entry.observed) + '</p><p>' + esc(entry.conditions) + ' ' + source + '</p>' +
-        '<div class="table-wrap" tabindex="0" role="region" aria-label="' + esc(entry.title) + ' 점수와 작업당 비용"><table class="head-table"><caption>' + esc(entry.title) + ' · 점수 / API 작업당 비용</caption><thead><tr><th scope="col">평가 / 버전</th>' +
-        entry.models.map(function (name) { return '<th scope="col">' + esc(name) + '</th>'; }).join('') + '</tr></thead><tbody>' +
-        entry.metrics.map(function (metric) {
-          return '<tr><th scope="row">' + esc(metric.name) + '</th>' + metric.values.map(function (value) {
-            return '<td><strong>' + esc(format(value.score, metric)) + '</strong><small>' + esc(money(value.cost)) + '</small></td>';
-          }).join('') + '</tr>';
-        }).join('') + '</tbody></table></div></article>';
-    }).join('');
+    var releases = entries.slice().sort(function (a, b) { return b.date.localeCompare(a.date); });
+    slot.innerHTML = '<div class="bench-release-controls"><label>발표 기록<select id="release-pick">' +
+      options(releases.map(function (r) { return {id:r.id,name:r.date + ' · ' + r.title}; }), releases[0].id) +
+      '</select></label><label>평가 선택<select id="release-metric"></select></label></div><div id="release-meta" class="bench-release-meta"></div>' +
+      '<div id="release-graphs" aria-live="polite"></div><details class="bench-exact"><summary>이 평가의 정확한 수치 보기</summary><div id="release-exact" class="table-wrap" tabindex="0"></div></details>';
+    var pick = $('release-pick'), metricPick = $('release-metric');
+    var entry;
+    function link(url,label) {
+      return /^https:\/\//.test(url || '') ? '<a href="' + esc(url) + '" target="_blank" rel="noopener noreferrer">' + esc(label) + ' ↗</a>' : '';
+    }
+    function metricChanged() {
+      var metric = entry.metrics[Number(metricPick.value)] || entry.metrics[0];
+      var rows = metric.values.map(function (v, i) { return {label:entry.models[i],score:v.score,cost:v.cost}; });
+      $('release-graphs').innerHTML = '<h3>' + esc(metric.name) + '</h3>' + (metric.conditions ? '<p class="bench-metric-note">' + esc(metric.conditions) + '</p>' : '') +
+        '<div class="benchmark-chart-pair">' + bars('점수',rows,metric,'score') + bars('작업당 비용 (USD)',rows,metric,'cost') + '</div>';
+      $('release-exact').innerHTML = '<table><caption>' + esc(metric.name) + '</caption><thead><tr><th scope="col">모델</th><th scope="col">점수</th><th scope="col">작업당 비용 (USD)</th></tr></thead><tbody>' +
+        rows.map(function (r) { return '<tr><th scope="row">' + esc(r.label) + '</th><td>' + esc(format(r.score,metric)) + '</td><td>' + esc(money(r.cost)) + '</td></tr>'; }).join('') + '</tbody></table>';
+    }
+    function releaseChanged() {
+      entry = releases.find(function(r) { return r.id === pick.value; }) || releases[0];
+      metricPick.innerHTML = options(entry.metrics.map(function(m,i) { return {id:String(i),name:m.name}; }), '0');
+      $('release-meta').innerHTML = '<p>' + esc(entry.publisher) + ' · ' + (entry.kind === 'official' ? '공급사 공식 발표' : '독립 공개 평가') + ' · 확인 ' + esc(entry.observed) + '</p><p>' + esc(entry.conditions) + '</p>' +
+        '<p>' + link(entry.source, '발표 원문') + link(entry.comparison_source, '공식 비교표') + link(entry.methodology, '평가 방법') + '</p>';
+      metricChanged();
+    }
+    pick.addEventListener('change',releaseChanged);
+    metricPick.addEventListener('change',metricChanged);
+    releaseChanged();
     $('release-comparisons').hidden = false;
   }
   fetch('data/benchmarks.json', {cache: 'no-store'}).then(function (r) { if (!r.ok) throw Error(r.status); return r.json(); }).then(function (snapshot) {
