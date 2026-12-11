@@ -35,6 +35,9 @@
   const filter = document.getElementById('video-filter');
   const kind = document.getElementById('video-kind');
   const search = document.getElementById('video-search');
+  if (kind && new URLSearchParams(location.search).get('series') === '34-55') {
+    kind.value = '34-55';
+  }
   function read(id) {
     try { return localStorage.getItem(prefix + id) || ''; }
     catch { return ''; }
@@ -52,7 +55,8 @@
     for (const card of cards) {
       const vote = read(card.querySelector('[data-video-id]').dataset.videoId);
       const text = ['small', 'h2', 'p'].map(selector => card.querySelector(selector).textContent).join(' ');
-      card.hidden = Boolean(kind?.value && card.dataset.kind !== kind.value) ||
+      const inGroup = !kind?.value || card.dataset.kind === kind.value || card.dataset.series === kind.value;
+      card.hidden = !inGroup ||
         !text.toLocaleLowerCase().includes(term) ||
         Boolean(filter.value && filter.value !== (vote || 'unrated'));
       if (!card.hidden) visible++;
@@ -77,7 +81,13 @@
     });
   }
   filter?.addEventListener('change', update);
-  kind?.addEventListener('change', update);
+  kind?.addEventListener('change', () => {
+    const url = new URL(location.href);
+    if (kind.value === '34-55') url.searchParams.set('series', kind.value);
+    else url.searchParams.delete('series');
+    history.replaceState(null, '', url);
+    update();
+  });
   search?.addEventListener('input', update);
   window.addEventListener('storage', event => {
     if (event.key === null || event.key.startsWith(prefix)) update();
