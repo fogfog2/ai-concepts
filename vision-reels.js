@@ -15,7 +15,8 @@
     });
   });
   function followLink() {
-    const target = document.getElementById(location.hash.slice(1));
+    let target = document.getElementById(location.hash.slice(1));
+    if (target?.matches('div#video-explainer, div#video-candidates')) target = target.querySelector('details');
     if (!target?.matches('details')) return;
     for (let node = target; node; node = node.parentElement?.closest('details')) node.open = true;
     requestAnimationFrame(() => target.scrollIntoView({block: 'start'}));
@@ -32,6 +33,7 @@
   const groups = [...document.querySelectorAll('[data-video-id]')];
   const cards = [...document.querySelectorAll('.video-card')];
   const filter = document.getElementById('video-filter');
+  const kind = document.getElementById('video-kind');
   const search = document.getElementById('video-search');
   function read(id) {
     try { return localStorage.getItem(prefix + id) || ''; }
@@ -50,7 +52,8 @@
     for (const card of cards) {
       const vote = read(card.querySelector('[data-video-id]').dataset.videoId);
       const text = ['small', 'h2', 'p'].map(selector => card.querySelector(selector).textContent).join(' ');
-      card.hidden = !text.toLocaleLowerCase().includes(term) ||
+      card.hidden = Boolean(kind?.value && card.dataset.kind !== kind.value) ||
+        !text.toLocaleLowerCase().includes(term) ||
         Boolean(filter.value && filter.value !== (vote || 'unrated'));
       if (!card.hidden) visible++;
     }
@@ -74,6 +77,7 @@
     });
   }
   filter?.addEventListener('change', update);
+  kind?.addEventListener('change', update);
   search?.addEventListener('input', update);
   window.addEventListener('storage', event => {
     if (event.key === null || event.key.startsWith(prefix)) update();

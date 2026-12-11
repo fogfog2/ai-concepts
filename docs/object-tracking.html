@@ -210,7 +210,7 @@
   </header>
 <!-- vision-reel:start -->
 <link rel="stylesheet" href="../vision-reels.css?v=3">
-<script src="../vision-reels.js?v=3" defer></script>
+<script src="../vision-reels.js?v=4" defer></script>
 <details class="vision-reel" id="video-explainer">
   <summary><span>영상 기반 설명 보기</span><small>Verifier 점 추적 · 1분 55초</small></summary>
   <div class="vr-content">
@@ -237,106 +237,84 @@
       <a href="../media/vision/verifier-point-tracking/video.mp4" download>MP4 다운로드</a></div>
   </div>
 </details>
-<details class="vr-collection" id="video-candidates"><summary>영상 후보 14개 비교하기</summary>
-  <p><a href="../videos.html">영상 보관함에서 내 평가 보기</a></p><details class="vision-reel vr-candidate" id="candidate-fcc44cdce3f81113">
-  <summary>ByteTrack · 공 가림 · 세 생성 조건 비교</summary><div class="vr-content">
+<div id="video-candidates"><details class="vision-reel vr-candidate" id="candidate-505c2d457e95a827">
+  <summary><span>ByteTrack 2단계 연결 · 흐릿한 검출도 이전 물체를 이어 줄까?</span><small>짧은 예시</small></summary><div class="vr-content">
+  <p><strong>제작 방식</strong> · 두 조건의 도식을 한 화면에 놓았습니다. Supertonic 3 F2로 낮은 점수의 검출을 다시 살펴볼 때 이어지는 트랙을 설명합니다.</p>
+  <video controls playsinline preload="none" data-poster="../media/vision/planned-candidates/bytetrack-low-score/compare.preview.jpg" src="../media/vision/planned-candidates/bytetrack-low-score/compare.mp4?v=f2-1" aria-label="ByteTrack 2단계 연결 · 흐릿한 검출도 이전 물체를 이어 줄까?"></video>
+  <div class="vr-votes" role="group" aria-label="내 영상 평가" data-video-id="planned-candidates/bytetrack-low-score/compare.mp4">
+      <button type="button" data-vote="like" aria-pressed="false">좋아요</button>
+      <button type="button" data-vote="dislike" aria-pressed="false">싫어요</button>
+      <span role="status"></span></div><div class="vr-links"><a href="../videos.html">영상 보관함</a></div></div></details><details class="vr-collection"><summary>제작 실험 10개 보기</summary><details class="vision-reel vr-candidate" id="candidate-fcc44cdce3f81113">
+  <summary><span>ByteTrack · 공 가림 · 세 생성 조건 비교</span><small>제작 실험</small></summary><div class="vr-content">
   <p><strong>제작 방식</strong> · Flow와 Wan 텍스트 생성본, Wan 가이드 적용본의 공 위치를 동시에 보여줍니다.</p>
   <video controls playsinline preload="none" data-poster="../media/vision/bytetrack-occlusion-test/compare.preview.jpg" src="../media/vision/bytetrack-occlusion-test/compare.mp4" aria-label="ByteTrack · 공 가림 · 세 생성 조건 비교"></video>
   <div class="vr-votes" role="group" aria-label="내 영상 평가" data-video-id="bytetrack-occlusion-test/compare.mp4">
       <button type="button" data-vote="like" aria-pressed="false">좋아요</button>
       <button type="button" data-vote="dislike" aria-pressed="false">싫어요</button>
-      <span role="status"></span></div></div></details><details class="vision-reel vr-candidate" id="candidate-ec1e870402a026ff">
-  <summary>ByteTrack · 공 가림 · 움직임 가이드</summary><div class="vr-content">
+      <span role="status"></span></div><div class="vr-links"><a href="../videos.html">영상 보관함</a></div></div></details><details class="vision-reel vr-candidate" id="candidate-ec1e870402a026ff">
+  <summary><span>ByteTrack · 공 가림 · 움직임 가이드</span><small>제작 실험</small></summary><div class="vr-content">
   <p><strong>제작 방식</strong> · 탁자 위에서 공을 수평으로 이동시키고 기둥 뒤를 지날 때 가려지도록 합성했습니다.</p>
   <video controls playsinline preload="none" data-poster="../media/vision/bytetrack-occlusion-test/ball-occlusion-guide.preview.jpg" src="../media/vision/bytetrack-occlusion-test/ball-occlusion-guide.mp4" aria-label="ByteTrack · 공 가림 · 움직임 가이드"></video>
   <div class="vr-votes" role="group" aria-label="내 영상 평가" data-video-id="bytetrack-occlusion-test/ball-occlusion-guide.mp4">
       <button type="button" data-vote="like" aria-pressed="false">좋아요</button>
       <button type="button" data-vote="dislike" aria-pressed="false">싫어요</button>
-      <span role="status"></span></div></div></details><details class="vision-reel vr-candidate" id="candidate-4873c217ec2ae0b6">
-  <summary>ByteTrack · 공 가림 · Google Flow</summary><div class="vr-content">
+      <span role="status"></span></div><div class="vr-links"><a href="../videos.html">영상 보관함</a></div></div></details><details class="vision-reel vr-candidate" id="candidate-4873c217ec2ae0b6">
+  <summary><span>ByteTrack · 공 가림 · Google Flow</span><small>제작 실험</small></summary><div class="vr-content">
   <p><strong>제작 방식</strong> · 고정 카메라 앞에서 공이 기둥 뒤를 지나도록 문장으로 지시해 Veo 3.1 Lite로 생성했습니다.</p>
   <video controls playsinline preload="none" data-poster="../media/vision/bytetrack-occlusion-test/flow.preview.jpg" src="../media/vision/bytetrack-occlusion-test/flow.mp4" aria-label="ByteTrack · 공 가림 · Google Flow"></video>
   <div class="vr-votes" role="group" aria-label="내 영상 평가" data-video-id="bytetrack-occlusion-test/flow.mp4">
       <button type="button" data-vote="like" aria-pressed="false">좋아요</button>
       <button type="button" data-vote="dislike" aria-pressed="false">싫어요</button>
-      <span role="status"></span></div></div></details><details class="vision-reel vr-candidate" id="candidate-62fe73a9d0eda654">
-  <summary>ByteTrack · 공 가림 · Wan 텍스트</summary><div class="vr-content">
+      <span role="status"></span></div><div class="vr-links"><a href="../videos.html">영상 보관함</a></div></div></details><details class="vision-reel vr-candidate" id="candidate-62fe73a9d0eda654">
+  <summary><span>ByteTrack · 공 가림 · Wan 텍스트</span><small>제작 실험</small></summary><div class="vr-content">
   <p><strong>제작 방식</strong> · Flow와 같은 장면 설명을 로컬 Wan 2.1에 입력했습니다.</p>
   <video controls playsinline preload="none" data-poster="../media/vision/bytetrack-occlusion-test/wan.preview.jpg" src="../media/vision/bytetrack-occlusion-test/wan.mp4" aria-label="ByteTrack · 공 가림 · Wan 텍스트"></video>
   <div class="vr-votes" role="group" aria-label="내 영상 평가" data-video-id="bytetrack-occlusion-test/wan.mp4">
       <button type="button" data-vote="like" aria-pressed="false">좋아요</button>
       <button type="button" data-vote="dislike" aria-pressed="false">싫어요</button>
-      <span role="status"></span></div></div></details><details class="vision-reel vr-candidate" id="candidate-eeba179855e187f7">
-  <summary>ByteTrack · 공 가림 · Wan 가이드 적용</summary><div class="vr-content">
+      <span role="status"></span></div><div class="vr-links"><a href="../videos.html">영상 보관함</a></div></div></details><details class="vision-reel vr-candidate" id="candidate-eeba179855e187f7">
+  <summary><span>ByteTrack · 공 가림 · Wan 가이드 적용</span><small>제작 실험</small></summary><div class="vr-content">
   <p><strong>제작 방식</strong> · 공과 그림자의 경로를 그린 영상에 Wan 2.1을 적용했습니다.</p>
   <video controls playsinline preload="none" data-poster="../media/vision/bytetrack-occlusion-test/wan-guided.preview.jpg" src="../media/vision/bytetrack-occlusion-test/wan-guided.mp4" aria-label="ByteTrack · 공 가림 · Wan 가이드 적용"></video>
   <div class="vr-votes" role="group" aria-label="내 영상 평가" data-video-id="bytetrack-occlusion-test/wan-guided.mp4">
       <button type="button" data-vote="like" aria-pressed="false">좋아요</button>
       <button type="button" data-vote="dislike" aria-pressed="false">싫어요</button>
-      <span role="status"></span></div></div></details><details class="vision-reel vr-candidate" id="candidate-0da159a2e651dc34">
-  <summary>ByteTrack · 공 가림 · 프롬프트 비교 편집</summary><div class="vr-content">
+      <span role="status"></span></div><div class="vr-links"><a href="../videos.html">영상 보관함</a></div></div></details><details class="vision-reel vr-candidate" id="candidate-0da159a2e651dc34">
+  <summary><span>ByteTrack · 공 가림 · 프롬프트 비교 편집</span><small>제작 실험</small></summary><div class="vr-content">
   <p><strong>제작 방식</strong> · 프롬프트와 시드, 시작·끝 이미지 조건에 따른 가림 장면을 함께 편집했습니다.</p>
   <video controls playsinline preload="none" data-poster="../media/vision/bytetrack-occlusion-test/prompt-study/compare-prompts.preview.jpg" src="../media/vision/bytetrack-occlusion-test/prompt-study/compare-prompts.mp4" aria-label="ByteTrack · 공 가림 · 프롬프트 비교 편집"></video>
   <div class="vr-votes" role="group" aria-label="내 영상 평가" data-video-id="bytetrack-occlusion-test/prompt-study/compare-prompts.mp4">
       <button type="button" data-vote="like" aria-pressed="false">좋아요</button>
       <button type="button" data-vote="dislike" aria-pressed="false">싫어요</button>
-      <span role="status"></span></div></div></details><details class="vision-reel vr-candidate" id="candidate-ac002b2386a91ccc">
-  <summary>ByteTrack · 공 가림 · Flow 시작·끝 이미지</summary><div class="vr-content">
+      <span role="status"></span></div><div class="vr-links"><a href="../videos.html">영상 보관함</a></div></div></details><details class="vision-reel vr-candidate" id="candidate-ac002b2386a91ccc">
+  <summary><span>ByteTrack · 공 가림 · Flow 시작·끝 이미지</span><small>제작 실험</small></summary><div class="vr-content">
   <p><strong>제작 방식</strong> · 공의 시작 위치와 끝 위치를 이미지로 지정해 Google Flow에서 생성했습니다.</p>
   <video controls playsinline preload="none" data-poster="../media/vision/bytetrack-occlusion-test/prompt-study/flow-frames.preview.jpg" src="../media/vision/bytetrack-occlusion-test/prompt-study/flow-frames.mp4" aria-label="ByteTrack · 공 가림 · Flow 시작·끝 이미지"></video>
   <div class="vr-votes" role="group" aria-label="내 영상 평가" data-video-id="bytetrack-occlusion-test/prompt-study/flow-frames.mp4">
       <button type="button" data-vote="like" aria-pressed="false">좋아요</button>
       <button type="button" data-vote="dislike" aria-pressed="false">싫어요</button>
-      <span role="status"></span></div></div></details><details class="vision-reel vr-candidate" id="candidate-630299e9d749f43e">
-  <summary>ByteTrack · 공 가림 · Wan 기본 문안 (33053)</summary><div class="vr-content">
+      <span role="status"></span></div><div class="vr-links"><a href="../videos.html">영상 보관함</a></div></div></details><details class="vision-reel vr-candidate" id="candidate-630299e9d749f43e">
+  <summary><span>ByteTrack · 공 가림 · Wan 기본 문안 (33053)</span><small>제작 실험</small></summary><div class="vr-content">
   <p><strong>제작 방식</strong> · 기본 동작 프롬프트와 시드 33053으로 로컬 Wan에서 생성했습니다.</p>
   <video controls playsinline preload="none" data-poster="../media/vision/bytetrack-occlusion-test/prompt-study/original-33053.preview.jpg" src="../media/vision/bytetrack-occlusion-test/prompt-study/original-33053.mp4" aria-label="ByteTrack · 공 가림 · Wan 기본 문안 (33053)"></video>
   <div class="vr-votes" role="group" aria-label="내 영상 평가" data-video-id="bytetrack-occlusion-test/prompt-study/original-33053.mp4">
       <button type="button" data-vote="like" aria-pressed="false">좋아요</button>
       <button type="button" data-vote="dislike" aria-pressed="false">싫어요</button>
-      <span role="status"></span></div></div></details><details class="vision-reel vr-candidate" id="candidate-e57363e2cb13a95e">
-  <summary>ByteTrack · 공 가림 · Wan 위치 지시 (33052)</summary><div class="vr-content">
+      <span role="status"></span></div><div class="vr-links"><a href="../videos.html">영상 보관함</a></div></div></details><details class="vision-reel vr-candidate" id="candidate-e57363e2cb13a95e">
+  <summary><span>ByteTrack · 공 가림 · Wan 위치 지시 (33052)</span><small>제작 실험</small></summary><div class="vr-content">
   <p><strong>제작 방식</strong> · 공과 기둥의 앞뒤 관계를 지정하고 시드 33052로 생성했습니다.</p>
   <video controls playsinline preload="none" data-poster="../media/vision/bytetrack-occlusion-test/prompt-study/spatial-33052.preview.jpg" src="../media/vision/bytetrack-occlusion-test/prompt-study/spatial-33052.mp4" aria-label="ByteTrack · 공 가림 · Wan 위치 지시 (33052)"></video>
   <div class="vr-votes" role="group" aria-label="내 영상 평가" data-video-id="bytetrack-occlusion-test/prompt-study/spatial-33052.mp4">
       <button type="button" data-vote="like" aria-pressed="false">좋아요</button>
       <button type="button" data-vote="dislike" aria-pressed="false">싫어요</button>
-      <span role="status"></span></div></div></details><details class="vision-reel vr-candidate" id="candidate-f739817d3eb3f275">
-  <summary>ByteTrack · 공 가림 · Wan 위치 지시 (33053)</summary><div class="vr-content">
+      <span role="status"></span></div><div class="vr-links"><a href="../videos.html">영상 보관함</a></div></div></details><details class="vision-reel vr-candidate" id="candidate-f739817d3eb3f275">
+  <summary><span>ByteTrack · 공 가림 · Wan 위치 지시 (33053)</span><small>제작 실험</small></summary><div class="vr-content">
   <p><strong>제작 방식</strong> · 같은 공간 관계 프롬프트를 유지하고 시드를 33053으로 바꿔 생성했습니다.</p>
   <video controls playsinline preload="none" data-poster="../media/vision/bytetrack-occlusion-test/prompt-study/spatial-33053.preview.jpg" src="../media/vision/bytetrack-occlusion-test/prompt-study/spatial-33053.mp4" aria-label="ByteTrack · 공 가림 · Wan 위치 지시 (33053)"></video>
   <div class="vr-votes" role="group" aria-label="내 영상 평가" data-video-id="bytetrack-occlusion-test/prompt-study/spatial-33053.mp4">
       <button type="button" data-vote="like" aria-pressed="false">좋아요</button>
       <button type="button" data-vote="dislike" aria-pressed="false">싫어요</button>
-      <span role="status"></span></div></div></details><details class="vision-reel vr-candidate" id="candidate-505c2d457e95a827">
-  <summary>ByteTrack 2단계 연결 · 46편 미리보기 · 동시 비교</summary><div class="vr-content">
-  <p><strong>제작 방식</strong> · 두 조건의 도식을 한 화면에 놓았습니다. Supertonic 3 F2로 낮은 점수의 검출을 다시 살펴볼 때 이어지는 트랙을 설명합니다.</p>
-  <video controls playsinline preload="none" data-poster="../media/vision/planned-candidates/bytetrack-low-score/compare.preview.jpg" src="../media/vision/planned-candidates/bytetrack-low-score/compare.mp4?v=f2-1" aria-label="ByteTrack 2단계 연결 · 46편 미리보기 · 동시 비교"></video>
-  <div class="vr-votes" role="group" aria-label="내 영상 평가" data-video-id="planned-candidates/bytetrack-low-score/compare.mp4">
-      <button type="button" data-vote="like" aria-pressed="false">좋아요</button>
-      <button type="button" data-vote="dislike" aria-pressed="false">싫어요</button>
-      <span role="status"></span></div><p class="vr-links"><a href="#candidate-05e65e692e5c297a">같은 영상의 이전 음성 듣기</a></p></div></details><details class="vision-reel vr-candidate" id="candidate-c34c1692016123c6">
-  <summary>ByteTrack 2단계 연결 · 46편 미리보기 · 순차 해설</summary><div class="vr-content">
-  <p><strong>제작 방식</strong> · 한국어 해설에 맞춰 조건별 도식을 차례로 보여줍니다. Supertonic 3 F2로 낮은 점수의 검출을 다시 살펴볼 때 이어지는 트랙을 설명합니다.</p>
-  <video controls playsinline preload="none" data-poster="../media/vision/planned-candidates/bytetrack-low-score/step.preview.jpg" src="../media/vision/planned-candidates/bytetrack-low-score/step.mp4?v=f2-1" aria-label="ByteTrack 2단계 연결 · 46편 미리보기 · 순차 해설"></video>
-  <div class="vr-votes" role="group" aria-label="내 영상 평가" data-video-id="planned-candidates/bytetrack-low-score/step.mp4">
-      <button type="button" data-vote="like" aria-pressed="false">좋아요</button>
-      <button type="button" data-vote="dislike" aria-pressed="false">싫어요</button>
-      <span role="status"></span></div><p class="vr-links"><a href="#candidate-f421ed4184816fe2">같은 영상의 이전 음성 듣기</a></p></div></details><details class="vision-reel vr-candidate" id="candidate-05e65e692e5c297a">
-  <summary>ByteTrack 2단계 연결 · 46편 이전 음성 · 동시 비교</summary><div class="vr-content">
-  <p><strong>제작 방식</strong> · 두 조건을 한 화면에 놓고 Windows Heami 음성이 기존 화면 설명을 읽는 초판입니다.</p>
-  <video controls playsinline preload="none" data-poster="../media/vision/planned-candidates/bytetrack-low-score/compare-heami.preview.jpg" src="../media/vision/planned-candidates/bytetrack-low-score/compare-heami.mp4" aria-label="ByteTrack 2단계 연결 · 46편 이전 음성 · 동시 비교"></video>
-  <div class="vr-votes" role="group" aria-label="내 영상 평가" data-video-id="planned-candidates/bytetrack-low-score/compare-heami.mp4">
-      <button type="button" data-vote="like" aria-pressed="false">좋아요</button>
-      <button type="button" data-vote="dislike" aria-pressed="false">싫어요</button>
-      <span role="status"></span></div><p class="vr-links"><a href="#candidate-505c2d457e95a827">같은 영상의 본편 음성 듣기</a></p></div></details><details class="vision-reel vr-candidate" id="candidate-f421ed4184816fe2">
-  <summary>ByteTrack 2단계 연결 · 46편 이전 음성 · 순차 해설</summary><div class="vr-content">
-  <p><strong>제작 방식</strong> · 조건별 도식을 차례로 보여주며 Windows Heami 음성이 기존 화면 설명을 읽는 초판입니다.</p>
-  <video controls playsinline preload="none" data-poster="../media/vision/planned-candidates/bytetrack-low-score/step-heami.preview.jpg" src="../media/vision/planned-candidates/bytetrack-low-score/step-heami.mp4" aria-label="ByteTrack 2단계 연결 · 46편 이전 음성 · 순차 해설"></video>
-  <div class="vr-votes" role="group" aria-label="내 영상 평가" data-video-id="planned-candidates/bytetrack-low-score/step-heami.mp4">
-      <button type="button" data-vote="like" aria-pressed="false">좋아요</button>
-      <button type="button" data-vote="dislike" aria-pressed="false">싫어요</button>
-      <span role="status"></span></div><p class="vr-links"><a href="#candidate-c34c1692016123c6">같은 영상의 본편 음성 듣기</a></p></div></details></details>
+      <span role="status"></span></div><div class="vr-links"><a href="../videos.html">영상 보관함</a></div></div></details></details></div>
 <!-- vision-reel:end -->
   <dl class="spec">
     <div><dt>문제</dt><dd>시간 축의 정체성 유지</dd></div>
