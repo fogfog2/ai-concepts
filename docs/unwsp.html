@@ -212,13 +212,14 @@
 <link rel="stylesheet" href="../vision-reels.css?v=3">
 <script src="../vision-reels.js?v=4" defer></script>
 <div id="video-explainer"><details class="vision-reel vr-candidate" id="candidate-36f517a2a1527dcd">
-  <summary><span>가중치 편집 · UnWSP · 단어를 막는 것과 개념을 지우는 것은 다르다</span><small>개념 해설 · 2:52</small></summary><div class="vr-content">
-  <p><strong>제작 방식</strong> · 논문 수치와 설명용 도식 · Pillow/FFmpeg · Supertonic 3 F2 한국어 해설</p>
-  <video controls playsinline preload="none" data-poster="../media/vision/unwsp/overview.preview.jpg" src="../media/vision/unwsp/overview.mp4" aria-label="가중치 편집 · UnWSP · 단어를 막는 것과 개념을 지우는 것은 다르다"><track kind="captions" src="../media/vision/unwsp/ko.vtt" srclang="ko" label="한국어"></video>
+  <summary><span>가중치 편집 · UnWSP · 단어를 막는 것과 개념을 지우는 것은 다르다</span><small>개념 해설 · 4분 27초</small></summary><div class="vr-content">
+  <p><strong>제작 방식</strong> · 3D 자전거와 오토바이로 두 편집 방식을 비교합니다. 2차원 계산과 논문 결과를 구분해 Supertonic 3 한국어 F2로 해설했습니다.</p>
+  <video controls playsinline preload="none" data-poster="../media/vision/unwsp/overview.preview.jpg" src="../media/vision/unwsp/overview.mp4?v=8bc0616106" aria-label="가중치 편집 · UnWSP · 단어를 막는 것과 개념을 지우는 것은 다르다"><track kind="captions" src="../media/vision/unwsp/ko.vtt" srclang="ko" label="한국어"></video>
   <div class="vr-votes" role="group" aria-label="내 영상 평가" data-video-id="unwsp/overview.mp4">
       <button type="button" data-vote="like" aria-pressed="false">좋아요</button>
       <button type="button" data-vote="dislike" aria-pressed="false">싫어요</button>
-      <span role="status"></span></div><div class="vr-links"><a href="../videos.html">영상 보관함</a><a href="../media/vision/unwsp/script.txt">시간표와 전체 대본</a></div></div></details></div>
+      <span role="status"></span></div><div class="vr-links"><a href="../videos.html">영상 보관함</a><a href="../media/vision/unwsp/script.txt">시간표와 전체 대본</a><a href="https://arxiv.org/html/2612.16657v1">참고 자료</a></div></div></details></div>
+
 
 <!-- vision-reel:end -->
   <dl class="spec">
@@ -252,6 +253,118 @@
 <p>그림 6(b)의 다른 편집자는 자전거를 표현하는 문맥 벡터에 공통된 방향을 찾고, 관련 개념과 공유하는 방향을 직교화로 분리한 뒤 U-Net의 value 행렬에 부분 투영을 적용했다. 자전거와 오토바이가 둘 다 두 바퀴를 가진다고 해서 ‘두 바퀴’ 전체를 제거할 필요는 없다는 가설이다. 같은 위치나 강도를 모든 층에 쓰면 해당 층이 표현하던 비표적 의미도 바뀔 수 있다.</p>
 <div class="eq"><span class="cap">설명용 단일 방향 예제 · 실제 패치 복제 아님</span><div class="line">u = (I − RRᵀ)c / ‖(I − RRᵀ)c‖　 (잔차가 0이 아닐 때)</div><div class="line">W′<sub>V</sub> = (I − αuuᵀ)W<sub>V</sub>　(입력 쪽 조건 행 벡터에 적용)</div><div class="line">0 ≤ α ≤ 1 · R의 열은 보존할 방향의 직교정규 기저.</div></div>
 <p>조건 벡터 c=(1, 1), 보존 방향 r=(1, 0)으로 단순화하면, r 방향을 빼고 남는 목표 방향은 u=(0, 1)이다. W<sub>V</sub>=I, α=0.75라면 c의 value는 (1, 1)에서 (1, 0.25)로 바뀌고, r의 value는 (1, 0)을 유지한다. α=1이면 이 모형의 u 성분은 0이 된다. 이 보존은 해당 행렬에서만 성립하며, 이미지 품질이나 실제 오토바이 생성 성공을 보장하지 않는다. 목표 방향이 전부 보존 공간에 들어 있으면 정규화할 잔차가 없으므로 다른 가설이 필요하다.</p>
+</section>
+<section id="experiment">
+<style>
+#video-explainer .vr-candidate video {width:min(100%,40.5vh);height:auto;aspect-ratio:9 / 16;max-height:72vh;margin-inline:auto}
+#experiment,#downloads {scroll-margin-top:5rem}
+.uw-tools {display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;margin:.8rem 0}
+.uw-tools button,.uw-tools a {font:inherit;font-size:.9rem;padding:.45rem .7rem;border-radius:.35rem;color:var(--ink);background:var(--panel);border:1px solid var(--rule-strong);cursor:pointer}
+.uw-tools button:hover,.uw-tools button:focus-visible {color:var(--accent);border-color:currentColor}
+#uw-box {border-block:1px solid var(--rule);padding:1rem 0;margin-top:1rem}
+#uw-box input {accent-color:#00857c}
+#uw-box input[type=range]{width:100%;display:block;margin:.6rem 0 1rem;min-height:2rem;cursor:pointer}
+#uw-box output{font:600 1.2rem monospace;color:var(--accent)}
+#uw-graphs {display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin:1rem 0}
+#uw-graphs figure {background:#f6f6f2;margin:0;padding:.7rem .65rem;color:#142d3c;border-radius:.4rem}
+#uw-graphs svg {display:block;width:100%;height:auto}
+#uw-graphs figcaption {color:#142d3c;font-size:.92rem;font-variant-numeric:tabular-nums;line-height:1.7}
+#uw-graphs figcaption div{display:flex;flex-wrap:wrap;justify-content:space-between;column-gap:.2rem}
+#uw-graphs figcaption b{font-weight:600}
+#uw-graphs figcaption div:first-child {color:#a63f16}
+#uw-graphs figcaption div:last-child {color:#006f6b}
+#uw-summary {margin:.7rem 0 0;font-size:1rem;min-height:3em}
+#uw-figs{display:grid;grid-template-columns:repeat(3,1fr);gap:1em;margin:1em 0}
+#uw-figs img{width:100%;height:auto;display:block;margin-bottom:.3em}
+#uw-figs a{font-size:.9rem}
+@media(max-width:610px){#uw-graphs,#uw-figs {grid-template-columns:1fr}#uw-graphs svg{max-height:14rem}}
+</style>
+<h2><span class="n">실험</span>자전거 신호를 같은 만큼 줄이면, 오토바이도 그대로일까?</h2>
+<p>본편 1분 43초부터 나오는 두 벡터를 직접 움직여 보자. 왼쪽 방식은 자전거 방향 전체를, 오른쪽 방식은 오토바이와 겹치는 방향을 뺀 잔차만 약화한다. 좁은 화면에서는 위아래로 표시된다. 두 그림의 축과 눈금은 같다.</p>
+<div id="uw-box">
+<label for="uw-strength">편집 강도 α　<output id="uw-value" for="uw-strength">0.75</output></label>
+<input type="range" min="0" max="100" value="75" id="uw-strength" step="1">
+<div><label><input type="checkbox" id="uw-shift"> 오토바이의 문맥을 바꾸기　(1, 0) → (1, 0.4)</label></div>
+<div class="uw-tools"><button type="button" data-alpha="0">원본</button><button type="button" data-alpha="75">영상과 같은 강도</button><button type="button" data-alpha="100">최대 강도</button></div>
+<div id="uw-graphs"><figure><strong>대각선 전체 약화</strong><svg viewBox="0 0 320 275" role="img" aria-label="대각선 편집 전후 좌표"></svg><figcaption></figcaption></figure>
+<figure><strong>세로축만 약화</strong><svg viewBox="0 0 320 275" role="img" aria-label="세로축 편집 전후 좌표"></svg><figcaption></figcaption></figure></div>
+<p id="uw-summary" aria-live="polite"></p></div>
+<p>가로는 공유 성분, 세로는 목표 성분으로 설정했다. 회색 점선은 원본, 주황색 원은 자전거, 청록색 사각형은 오토바이다. 강도 1에서는 영벡터가 원점에 표시된다. 좌표에는 단위가 없다. 합성 조건 네 개를 사용한 단일 행렬 계산이므로 이미지 생성 확률로 읽을 수 없다.</p>
+<div id="downloads"><h3>본편과 실험 자료</h3>
+<div class="uw-tools">
+<a href="../media/vision/unwsp/overview.mp4?v=8bc0616106" download>본편 MP4</a>
+<a href="../media/vision/unwsp/ko.vtt" download>한국어 자막</a>
+<a href="../media/vision/unwsp/script.txt">시간표와 대본</a>
+<a href="../media/vision/unwsp/unwsp.pdf">인쇄용 PDF</a>
+<a href="../media/vision/unwsp/experiment.zip" download>코드와 계산값 ZIP</a>
+</div><div id="uw-figs">
+<a href="../media/vision/unwsp/figure-1.png"><img loading="lazy" width="3000" height="1670" src="../media/vision/unwsp/figure-1.png" alt="가상 자전거와 오토바이의 축간 거리">01　대상과 입력</a>
+<a href="../media/vision/unwsp/figure-2.png"><img loading="lazy" width="3000" height="1670" src="../media/vision/unwsp/figure-2.png" alt="토큰 행 편집과 밸류 투영의 차이">02　두 가지 편집 위치</a>
+<a href="../media/vision/unwsp/figure-3.png"><img loading="lazy" width="3000" height="1670" src="../media/vision/unwsp/figure-3.png" alt="합성 입력 네 개의 편집 전후 값">03　수치와 실패 조건</a>
+</div></div>
+<script>
+(()=>{
+ const get=id=>document.getElementById('uw-'+id);
+ const slider=get('strength'),shift=get('shift'),graph=get('graphs');
+ const samples=[[[[1.0,1.0],[1.0,0.0],[1.0,0.4]],[[0.99,0.99],[0.995,-0.005],[0.993,0.393]],[[0.98,0.98],[0.99,-0.01],[0.986,0.386]],[[0.97,0.97],[0.985,-0.015],[0.979,0.379]],[[0.96,0.96],[0.98,-0.02],[0.972,0.372]],[[0.95,0.95],[0.975,-0.025],[0.965,0.365]],[[0.94,0.94],[0.97,-0.03],[0.958,0.358]],[[0.93,0.93],[0.965,-0.035],[0.951,0.351]],[[0.92,0.92],[0.96,-0.04],[0.944,0.344]],[[0.91,0.91],[0.955,-0.045],[0.937,0.337]],[[0.9,0.9],[0.95,-0.05],[0.93,0.33]],[[0.89,0.89],[0.945,-0.055],[0.923,0.323]],[[0.88,0.88],[0.94,-0.06],[0.916,0.316]],[[0.87,0.87],[0.935,-0.065],[0.909,0.309]],[[0.86,0.86],[0.93,-0.07],[0.902,0.302]],[[0.85,0.85],[0.925,-0.075],[0.895,0.295]],[[0.84,0.84],[0.92,-0.08],[0.888,0.288]],[[0.83,0.83],[0.915,-0.085],[0.881,0.281]],[[0.82,0.82],[0.91,-0.09],[0.874,0.274]],[[0.81,0.81],[0.905,-0.095],[0.867,0.267]],[[0.8,0.8],[0.9,-0.1],[0.86,0.26]],[[0.79,0.79],[0.895,-0.105],[0.853,0.253]],[[0.78,0.78],[0.89,-0.11],[0.846,0.246]],[[0.77,0.77],[0.885,-0.115],[0.839,0.239]],[[0.76,0.76],[0.88,-0.12],[0.832,0.232]],[[0.75,0.75],[0.875,-0.125],[0.825,0.225]],[[0.74,0.74],[0.87,-0.13],[0.818,0.218]],[[0.73,0.73],[0.865,-0.135],[0.811,0.211]],[[0.72,0.72],[0.86,-0.14],[0.804,0.204]],[[0.71,0.71],[0.855,-0.145],[0.797,0.197]],[[0.7,0.7],[0.85,-0.15],[0.79,0.19]],[[0.69,0.69],[0.845,-0.155],[0.783,0.183]],[[0.68,0.68],[0.84,-0.16],[0.776,0.176]],[[0.67,0.67],[0.835,-0.165],[0.769,0.169]],[[0.66,0.66],[0.83,-0.17],[0.762,0.162]],[[0.65,0.65],[0.825,-0.175],[0.755,0.155]],[[0.64,0.64],[0.82,-0.18],[0.748,0.148]],[[0.63,0.63],[0.815,-0.185],[0.741,0.141]],[[0.62,0.62],[0.81,-0.19],[0.734,0.134]],[[0.61,0.61],[0.805,-0.195],[0.727,0.127]],[[0.6,0.6],[0.8,-0.2],[0.72,0.12]],[[0.59,0.59],[0.795,-0.205],[0.713,0.113]],[[0.58,0.58],[0.79,-0.21],[0.706,0.106]],[[0.57,0.57],[0.785,-0.215],[0.699,0.099]],[[0.56,0.56],[0.78,-0.22],[0.692,0.092]],[[0.55,0.55],[0.775,-0.225],[0.685,0.085]],[[0.54,0.54],[0.77,-0.23],[0.678,0.078]],[[0.53,0.53],[0.765,-0.235],[0.671,0.071]],[[0.52,0.52],[0.76,-0.24],[0.664,0.064]],[[0.51,0.51],[0.755,-0.245],[0.657,0.057]],[[0.5,0.5],[0.75,-0.25],[0.65,0.05]],[[0.49,0.49],[0.745,-0.255],[0.643,0.043]],[[0.48,0.48],[0.74,-0.26],[0.636,0.036]],[[0.47,0.47],[0.735,-0.265],[0.629,0.029]],[[0.46,0.46],[0.73,-0.27],[0.622,0.022]],[[0.45,0.45],[0.725,-0.275],[0.615,0.015]],[[0.44,0.44],[0.72,-0.28],[0.608,0.008]],[[0.43,0.43],[0.715,-0.285],[0.601,0.001]],[[0.42,0.42],[0.71,-0.29],[0.594,-0.006]],[[0.41,0.41],[0.705,-0.295],[0.587,-0.013]],[[0.4,0.4],[0.7,-0.3],[0.58,-0.02]],[[0.39,0.39],[0.695,-0.305],[0.573,-0.027]],[[0.38,0.38],[0.69,-0.31],[0.566,-0.034]],[[0.37,0.37],[0.685,-0.315],[0.559,-0.041]],[[0.36,0.36],[0.68,-0.32],[0.552,-0.048]],[[0.35,0.35],[0.675,-0.325],[0.545,-0.055]],[[0.34,0.34],[0.67,-0.33],[0.538,-0.062]],[[0.33,0.33],[0.665,-0.335],[0.531,-0.069]],[[0.32,0.32],[0.66,-0.34],[0.524,-0.076]],[[0.31,0.31],[0.655,-0.345],[0.517,-0.083]],[[0.3,0.3],[0.65,-0.35],[0.51,-0.09]],[[0.29,0.29],[0.645,-0.355],[0.503,-0.097]],[[0.28,0.28],[0.64,-0.36],[0.496,-0.104]],[[0.27,0.27],[0.635,-0.365],[0.489,-0.111]],[[0.26,0.26],[0.63,-0.37],[0.482,-0.118]],[[0.25,0.25],[0.625,-0.375],[0.475,-0.125]],[[0.24,0.24],[0.62,-0.38],[0.468,-0.132]],[[0.23,0.23],[0.615,-0.385],[0.461,-0.139]],[[0.22,0.22],[0.61,-0.39],[0.454,-0.146]],[[0.21,0.21],[0.605,-0.395],[0.447,-0.153]],[[0.2,0.2],[0.6,-0.4],[0.44,-0.16]],[[0.19,0.19],[0.595,-0.405],[0.433,-0.167]],[[0.18,0.18],[0.59,-0.41],[0.426,-0.174]],[[0.17,0.17],[0.585,-0.415],[0.419,-0.181]],[[0.16,0.16],[0.58,-0.42],[0.412,-0.188]],[[0.15,0.15],[0.575,-0.425],[0.405,-0.195]],[[0.14,0.14],[0.57,-0.43],[0.398,-0.202]],[[0.13,0.13],[0.565,-0.435],[0.391,-0.209]],[[0.12,0.12],[0.56,-0.44],[0.384,-0.216]],[[0.11,0.11],[0.555,-0.445],[0.377,-0.223]],[[0.1,0.1],[0.55,-0.45],[0.37,-0.23]],[[0.09,0.09],[0.545,-0.455],[0.363,-0.237]],[[0.08,0.08],[0.54,-0.46],[0.356,-0.244]],[[0.07,0.07],[0.535,-0.465],[0.349,-0.251]],[[0.06,0.06],[0.53,-0.47],[0.342,-0.258]],[[0.05,0.05],[0.525,-0.475],[0.335,-0.265]],[[0.04,0.04],[0.52,-0.48],[0.328,-0.272]],[[0.03,0.03],[0.515,-0.485],[0.321,-0.279]],[[0.02,0.02],[0.51,-0.49],[0.314,-0.286]],[[0.01,0.01],[0.505,-0.495],[0.307,-0.293]],[[0.0,0.0],[0.5,-0.5],[0.3,-0.3]]],[[[1.0,1.0],[1.0,0.0],[1.0,0.4]],[[1.0,0.99],[1.0,0.0],[1.0,0.396]],[[1.0,0.98],[1.0,0.0],[1.0,0.392]],[[1.0,0.97],[1.0,0.0],[1.0,0.388]],[[1.0,0.96],[1.0,0.0],[1.0,0.384]],[[1.0,0.95],[1.0,0.0],[1.0,0.38]],[[1.0,0.94],[1.0,0.0],[1.0,0.376]],[[1.0,0.93],[1.0,0.0],[1.0,0.372]],[[1.0,0.92],[1.0,0.0],[1.0,0.368]],[[1.0,0.91],[1.0,0.0],[1.0,0.364]],[[1.0,0.9],[1.0,0.0],[1.0,0.36]],[[1.0,0.89],[1.0,0.0],[1.0,0.356]],[[1.0,0.88],[1.0,0.0],[1.0,0.352]],[[1.0,0.87],[1.0,0.0],[1.0,0.348]],[[1.0,0.86],[1.0,0.0],[1.0,0.344]],[[1.0,0.85],[1.0,0.0],[1.0,0.34]],[[1.0,0.84],[1.0,0.0],[1.0,0.336]],[[1.0,0.83],[1.0,0.0],[1.0,0.332]],[[1.0,0.82],[1.0,0.0],[1.0,0.328]],[[1.0,0.81],[1.0,0.0],[1.0,0.324]],[[1.0,0.8],[1.0,0.0],[1.0,0.32]],[[1.0,0.79],[1.0,0.0],[1.0,0.316]],[[1.0,0.78],[1.0,0.0],[1.0,0.312]],[[1.0,0.77],[1.0,0.0],[1.0,0.308]],[[1.0,0.76],[1.0,0.0],[1.0,0.304]],[[1.0,0.75],[1.0,0.0],[1.0,0.3]],[[1.0,0.74],[1.0,0.0],[1.0,0.296]],[[1.0,0.73],[1.0,0.0],[1.0,0.292]],[[1.0,0.72],[1.0,0.0],[1.0,0.288]],[[1.0,0.71],[1.0,0.0],[1.0,0.284]],[[1.0,0.7],[1.0,0.0],[1.0,0.28]],[[1.0,0.69],[1.0,0.0],[1.0,0.276]],[[1.0,0.68],[1.0,0.0],[1.0,0.272]],[[1.0,0.67],[1.0,0.0],[1.0,0.268]],[[1.0,0.66],[1.0,0.0],[1.0,0.264]],[[1.0,0.65],[1.0,0.0],[1.0,0.26]],[[1.0,0.64],[1.0,0.0],[1.0,0.256]],[[1.0,0.63],[1.0,0.0],[1.0,0.252]],[[1.0,0.62],[1.0,0.0],[1.0,0.248]],[[1.0,0.61],[1.0,0.0],[1.0,0.244]],[[1.0,0.6],[1.0,0.0],[1.0,0.24]],[[1.0,0.59],[1.0,0.0],[1.0,0.236]],[[1.0,0.58],[1.0,0.0],[1.0,0.232]],[[1.0,0.57],[1.0,0.0],[1.0,0.228]],[[1.0,0.56],[1.0,0.0],[1.0,0.224]],[[1.0,0.55],[1.0,0.0],[1.0,0.22]],[[1.0,0.54],[1.0,0.0],[1.0,0.216]],[[1.0,0.53],[1.0,0.0],[1.0,0.212]],[[1.0,0.52],[1.0,0.0],[1.0,0.208]],[[1.0,0.51],[1.0,0.0],[1.0,0.204]],[[1.0,0.5],[1.0,0.0],[1.0,0.2]],[[1.0,0.49],[1.0,0.0],[1.0,0.196]],[[1.0,0.48],[1.0,0.0],[1.0,0.192]],[[1.0,0.47],[1.0,0.0],[1.0,0.188]],[[1.0,0.46],[1.0,0.0],[1.0,0.184]],[[1.0,0.45],[1.0,0.0],[1.0,0.18]],[[1.0,0.44],[1.0,0.0],[1.0,0.176]],[[1.0,0.43],[1.0,0.0],[1.0,0.172]],[[1.0,0.42],[1.0,0.0],[1.0,0.168]],[[1.0,0.41],[1.0,0.0],[1.0,0.164]],[[1.0,0.4],[1.0,0.0],[1.0,0.16]],[[1.0,0.39],[1.0,0.0],[1.0,0.156]],[[1.0,0.38],[1.0,0.0],[1.0,0.152]],[[1.0,0.37],[1.0,0.0],[1.0,0.148]],[[1.0,0.36],[1.0,0.0],[1.0,0.144]],[[1.0,0.35],[1.0,0.0],[1.0,0.14]],[[1.0,0.34],[1.0,0.0],[1.0,0.136]],[[1.0,0.33],[1.0,0.0],[1.0,0.132]],[[1.0,0.32],[1.0,0.0],[1.0,0.128]],[[1.0,0.31],[1.0,0.0],[1.0,0.124]],[[1.0,0.3],[1.0,0.0],[1.0,0.12]],[[1.0,0.29],[1.0,0.0],[1.0,0.116]],[[1.0,0.28],[1.0,0.0],[1.0,0.112]],[[1.0,0.27],[1.0,0.0],[1.0,0.108]],[[1.0,0.26],[1.0,0.0],[1.0,0.104]],[[1.0,0.25],[1.0,0.0],[1.0,0.1]],[[1.0,0.24],[1.0,0.0],[1.0,0.096]],[[1.0,0.23],[1.0,0.0],[1.0,0.092]],[[1.0,0.22],[1.0,0.0],[1.0,0.088]],[[1.0,0.21],[1.0,0.0],[1.0,0.084]],[[1.0,0.2],[1.0,0.0],[1.0,0.08]],[[1.0,0.19],[1.0,0.0],[1.0,0.076]],[[1.0,0.18],[1.0,0.0],[1.0,0.072]],[[1.0,0.17],[1.0,0.0],[1.0,0.068]],[[1.0,0.16],[1.0,0.0],[1.0,0.064]],[[1.0,0.15],[1.0,0.0],[1.0,0.06]],[[1.0,0.14],[1.0,0.0],[1.0,0.056]],[[1.0,0.13],[1.0,0.0],[1.0,0.052]],[[1.0,0.12],[1.0,0.0],[1.0,0.048]],[[1.0,0.11],[1.0,0.0],[1.0,0.044]],[[1.0,0.1],[1.0,0.0],[1.0,0.04]],[[1.0,0.09],[1.0,0.0],[1.0,0.036]],[[1.0,0.08],[1.0,0.0],[1.0,0.032]],[[1.0,0.07],[1.0,0.0],[1.0,0.028]],[[1.0,0.06],[1.0,0.0],[1.0,0.024]],[[1.0,0.05],[1.0,0.0],[1.0,0.02]],[[1.0,0.04],[1.0,0.0],[1.0,0.016]],[[1.0,0.03],[1.0,0.0],[1.0,0.012]],[[1.0,0.02],[1.0,0.0],[1.0,0.008]],[[1.0,0.01],[1.0,0.0],[1.0,0.004]],[[1.0,0.0],[1.0,0.0],[1.0,0.0]]]];
+ const fmt=x=>String(Number(x.toFixed(3)));
+ function update(){
+   const a=+slider.value, j=shift.checked?2:1;
+   get('value').value=(a/100).toFixed(2);
+   const pt=([x,y])=>[56+156*x,182-156*y];
+   graph.querySelectorAll('figure').forEach((fig,m)=>{
+      const svg=fig.querySelector('svg'),cap=fig.querySelector('figcaption');
+      svg.replaceChildren();cap.replaceChildren();
+      function draw(tag,props,text){
+       const node=document.createElementNS('http://www.w3.org/2000/svg',tag);
+       for(const [key,v] of Object.entries(props))node.setAttribute(key,v);
+       if(text)node.textContent=text;svg.appendChild(node);
+      }
+      function line([x1,y1],[x2,y2],stroke,w,dash='none'){
+        draw('line',{x1,y1,x2,y2,stroke,'stroke-width':w,'stroke-dasharray':dash});
+      }
+      for(const k of [0,.5,1]){
+        line(pt([k,-.5]),pt([k,1]),'#c7d1d3',1);
+        line(pt([0,k]),pt([1.2,k]),'#c7d1d3',1);
+        draw('text',{x:pt([k,0])[0]-4,y:250,'font-size':13,fill:'#36515d'},fmt(k));
+        if(k)draw('text',{x:23,y:pt([0,k])[1]+5,'font-size':13,fill:'#36515d'},fmt(k));
+      }
+      line([56,11],[56,263],'#657785',1.5);line([36,182],[298,182],'#657785',1.5);
+      draw('text',{x:8,y:264,'font-size':13,fill:'#36515d'},'−0.5');
+      for(const k of [0,j]){
+        const input=samples[0][0][k],v=samples[m][a][k],color=k?'#007d78':'#c84c21';
+        line(pt([0,0]),pt(input),'#879699',2,'5 4');
+        line(pt([0,0]),pt(v),color,4);
+        const [x,y]=pt(v);
+        if(k)draw('rect',{x:x-5,y:y-5,width:10,height:10,fill:color});
+        else draw('circle',{cx:x,cy:y,r:6,fill:color});
+        const row=document.createElement('div'),name=document.createElement('b'),coord=document.createElement('span');
+        name.textContent=k?'오토바이':'자전거';coord.textContent='('+v.map(fmt).join(', ')+')';
+        row.append(name,coord);cap.appendChild(row);
+      }
+   });
+   const y=samples[1][a][j][1];
+   get('summary').textContent='세로축만 약화했을 때 오토바이의 세로 성분은 '+fmt(samples[1][0][j][1])+' → '+fmt(y)+'. '+(!a?'원본과 같은 상태다.':shift.checked?'보호한 방향 밖의 성분은 함께 줄어든다.':'가로축 위의 오토바이는 그대로 유지된다.');
+ }
+ slider.addEventListener('input',update);shift.addEventListener('change',update);
+ document.querySelectorAll('#uw-box [data-alpha]').forEach(b=>b.onclick=()=>{slider.value=b.dataset.alpha;update()});
+ update();
+ const video=document.querySelector('#video-explainer video');
+ if(video){
+    const nav=document.createElement('div');nav.className='uw-tools';
+    for(const [time,name] of [[0,'첫 질문'],[49.16,'교차 어텐션'],[103.69,'두 방식 비교'],[155.29,'실패 조건'],[208.3,'논문 수치']]){
+      const b=document.createElement('button');b.type='button';
+      b.textContent=Math.floor(time/60)+':'+String(Math.floor(time%60)).padStart(2,'0')+' '+name;
+      b.onclick=()=>{video.currentTime=time?time+.06:0;video.play().catch(()=>{});video.scrollIntoView({block:'center'})};
+      nav.appendChild(b);
+    }
+    for(const [h,label] of [['#experiment','웹 실험'],['#downloads','자료 받기']]){
+      const link=document.createElement('a');link.href=h;link.textContent=label;nav.appendChild(link);
+    }
+    video.after(nav);
+ }
+})();
+</script>
 </section>
 <section>
 <h2><span class="n">03</span>가설을 어떻게 찾아서 버리는가?</h2>
