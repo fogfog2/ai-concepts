@@ -605,6 +605,156 @@
       "hasVideo": true
     },
     {
+      "title": "칼만 필터",
+      "subtitle": "위치 센서가 흔들릴 때 어디까지 믿을까?",
+      "stage": "train",
+      "summary": "왕복 궤적을 0.05초 간격으로 모사하고 위치 센서에 잡음을 더해 두 필터의 추적 오차를 비교했습니다.",
+      "updated": "2026-12-12",
+      "slug": "kalman-filter",
+      "tags": [
+        "common",
+        "training"
+      ],
+      "url": "docs/kalman-filter.html",
+      "local": true,
+      "hasVideo": true
+    },
+    {
+      "title": "가우시안 과정 회귀",
+      "subtitle": "금속판에서 다시 측정할 곳을 어떻게 고를까?",
+      "stage": "train",
+      "summary": "가상 표면의 열세 지점을 측정하고, 커널의 길이 척도 세 가지로 예측선과 불확실성을 계산했습니다.",
+      "updated": "2026-12-12",
+      "slug": "gaussian-process-regression",
+      "tags": [
+        "common",
+        "training"
+      ],
+      "url": "docs/gaussian-process-regression.html",
+      "local": true,
+      "hasVideo": true
+    },
+    {
+      "title": "푸리에 특징",
+      "subtitle": "신경망이 놓친 미세한 가공 무늬를 되찾을 수 있을까?",
+      "stage": "train",
+      "summary": "주기가 다른 굴곡을 합성하고 동일한 신경망 세 개에 서로 다른 주파수를 입력해 학습 과정을 비교했습니다.",
+      "updated": "2026-12-12",
+      "slug": "fourier-features",
+      "tags": [
+        "common",
+        "training"
+      ],
+      "url": "docs/fourier-features.html",
+      "local": true,
+      "hasVideo": true
+    },
+    {
+      "title": "주성분 분석 (PCA)",
+      "subtitle": "보의 흔들림을 숫자 두 개로 기록할 수 있을까?",
+      "stage": "train",
+      "summary": "두 굽힘 모양과 센서 잡음으로 기록 240장을 만들고, 남긴 주성분 수에 따른 복원 오차를 계산했습니다.",
+      "updated": "2026-12-12",
+      "slug": "principal-component-analysis",
+      "tags": [
+        "common",
+        "training"
+      ],
+      "url": "docs/principal-component-analysis.html",
+      "local": true,
+      "hasVideo": true
+    },
+    {
+      "title": "K-평균 군집화",
+      "subtitle": "모터의 운전 조건을 이름표 없이 구분할 수 있을까?",
+      "stage": "train",
+      "summary": "세 운전 조건의 합성 기록을 군집화하고 표준화와 군집 수에 따라 분류가 어떻게 달라지는지 비교했습니다.",
+      "updated": "2026-12-12",
+      "slug": "k-means-clustering",
+      "tags": [
+        "common",
+        "training"
+      ],
+      "url": "docs/k-means-clustering.html",
+      "local": true,
+      "hasVideo": true
+    },
+    {
+      "title": "랜덤 포레스트 회귀",
+      "subtitle": "모터의 회전수만 알면 소비 전력을 예측할 수 있을까?",
+      "stage": "train",
+      "summary": "전력 변화가 급격한 가상 모터를 만들고, 세 회귀 모델이 학습 범위 안팎에서 보인 차이를 계산했습니다.",
+      "updated": "2026-12-12",
+      "slug": "random-forest-regression",
+      "tags": [
+        "common",
+        "training"
+      ],
+      "url": "docs/random-forest-regression.html",
+      "local": true,
+      "hasVideo": true
+    },
+    {
+      "title": "아이솔레이션 포레스트",
+      "subtitle": "회전수도 전류도 평범한데 왜 이상할까?",
+      "stage": "train",
+      "summary": "가상 센서 기록 20건의 관계를 바꾸고 세 가지 입력 조건에서 탐지한 기록과 놓친 기록을 비교했습니다.",
+      "updated": "2026-12-12",
+      "slug": "isolation-forest",
+      "tags": [
+        "common",
+        "training"
+      ],
+      "url": "docs/isolation-forest.html",
+      "local": true,
+      "hasVideo": true
+    },
+    {
+      "title": "신경 미분방정식",
+      "subtitle": "같은 신경망인데 진동이 왜 더 커질까?",
+      "stage": "train",
+      "summary": "가상 감쇠 진동에서 가속도 함수를 학습한 뒤, 같은 신경망을 세 가지 적분 조건으로 실행했습니다.",
+      "updated": "2026-12-12",
+      "slug": "neural-ode",
+      "tags": [
+        "common",
+        "training"
+      ],
+      "url": "docs/neural-ode.html",
+      "local": true,
+      "hasVideo": true
+    },
+    {
+      "title": "딥오넷 (DeepONet)",
+      "subtitle": "하중이 달라질 때 보의 처짐을 어떻게 예측할까?",
+      "stage": "train",
+      "summary": "가상 보의 하중과 처짐을 480쌍 생성하고 하중 센서 수를 바꿔 세 신경망의 예측 오차를 비교했습니다.",
+      "updated": "2026-12-12",
+      "slug": "deep-operator-network",
+      "tags": [
+        "common",
+        "training"
+      ],
+      "url": "docs/deep-operator-network.html",
+      "local": true,
+      "hasVideo": true
+    },
+    {
+      "title": "컨포멀 예측",
+      "subtitle": "90% 예측 구간에 왜 85%만 들어왔을까?",
+      "stage": "train",
+      "summary": "전력 예측 오차 199개로 구간을 보정하고, 같은 시험 기록에 추가 부하를 가했을 때의 포함률을 계산했습니다.",
+      "updated": "2026-12-12",
+      "slug": "conformal-prediction",
+      "tags": [
+        "common",
+        "training"
+      ],
+      "url": "docs/conformal-prediction.html",
+      "local": true,
+      "hasVideo": true
+    },
+    {
       "title": "물리 정보 신경망 (PINN)",
       "subtitle": "온도계가 꺼진 뒤에도 온도를 예측할 수 있을까?",
       "stage": "train",

@@ -4,20 +4,80 @@
   <title>영상 보관함 · AI Concepts</title>
   <link rel="stylesheet" href="style.css?v=20261026">
   <link rel="stylesheet" href="vision-reels.css?v=3">
-  <script src="vision-reels.js?v=5" defer></script>
+  <script src="vision-reels.js?v=6" defer></script>
 </head><body class="video-library">
 <header class="site-header"><div class="header-inner"><a class="brand" href="index.html">AI Concepts</a></div></header>
 <main class="shell">
   <h1>영상 보관함</h1>
   <p>제목을 누르면 해당 영상이 열립니다. 좋아요와 싫어요는 이 브라우저에 저장되며, 같은 버튼을 다시 누르면 취소됩니다.</p>
   <div class="video-tools">
-    <label>영상 종류 <select id="video-kind"><option value="lesson">개념 해설</option><option value="34-55">34–55편 본편</option><option value="lab">제작 실험</option><option value="">전체</option></select></label>
+    <label>영상 종류 <select id="video-kind"><option value="lesson">개념 해설</option><option value="58-67">58–67편 공학 실험</option><option value="34-55">34–55편 본편</option><option value="lab">제작 실험</option><option value="">전체</option></select></label>
     <label>영상 찾기 <input type="search" id="video-search" placeholder="주제 또는 제작 방식"></label>
     <label>내 평가 <select id="video-filter"><option value="">전체</option><option value="like">좋아요</option><option value="dislike">싫어요</option><option value="unrated">미평가</option></select></label>
     <button type="button" id="video-export">내 평가 내려받기</button>
   </div>
   <p id="video-count" role="status"></p>
-  <div class="video-grid"><article class="video-card" data-kind="lesson"><a class="video-thumb" href="docs/physics-informed-neural-networks.html#candidate-cfbc60235e3393d4" tabindex="-1" aria-hidden="true"><img loading="lazy" decoding="async" src="media/vision/physics-informed-neural-networks/overview.preview.jpg" alt=""></a>
+  <div class="video-grid"><article class="video-card" data-kind="lesson" data-series="58-67"><a class="video-thumb" href="docs/kalman-filter.html#candidate-4e94d96156822283" tabindex="-1" aria-hidden="true"><img loading="lazy" decoding="async" src="media/vision/kalman-filter/overview.preview.jpg" alt=""></a>
+          <small>58편 · 칼만 필터 · 2분 13초</small><h2><a href="docs/kalman-filter.html#candidate-4e94d96156822283">위치 센서가 흔들릴 때 어디까지 믿을까?</a></h2>
+          <p>왕복 궤적을 0.05초 간격으로 모사하고 위치 센서에 잡음을 더해 두 필터의 추적 오차를 비교했습니다. Supertonic 3 한국어 F2로 해설했습니다.</p><div class="vr-votes" role="group" aria-label="내 영상 평가" data-video-id="kalman-filter/overview.mp4">
+      <button type="button" data-vote="like" aria-pressed="false">좋아요</button>
+      <button type="button" data-vote="dislike" aria-pressed="false">싫어요</button>
+      <span role="status"></span></div></article>
+<article class="video-card" data-kind="lesson" data-series="58-67"><a class="video-thumb" href="docs/gaussian-process-regression.html#candidate-ec361ec3e9aa601d" tabindex="-1" aria-hidden="true"><img loading="lazy" decoding="async" src="media/vision/gaussian-process-regression/overview.preview.jpg" alt=""></a>
+          <small>59편 · 가우시안 과정 회귀 · 2분 16초</small><h2><a href="docs/gaussian-process-regression.html#candidate-ec361ec3e9aa601d">금속판에서 다시 측정할 곳을 어떻게 고를까?</a></h2>
+          <p>가상 표면의 열세 지점을 측정하고, 커널의 길이 척도 세 가지로 예측선과 불확실성을 계산했습니다. Supertonic 3 한국어 F2로 해설했습니다.</p><div class="vr-votes" role="group" aria-label="내 영상 평가" data-video-id="gaussian-process-regression/overview.mp4">
+      <button type="button" data-vote="like" aria-pressed="false">좋아요</button>
+      <button type="button" data-vote="dislike" aria-pressed="false">싫어요</button>
+      <span role="status"></span></div></article>
+<article class="video-card" data-kind="lesson" data-series="58-67"><a class="video-thumb" href="docs/fourier-features.html#candidate-6fec34d12eb08c6a" tabindex="-1" aria-hidden="true"><img loading="lazy" decoding="async" src="media/vision/fourier-features/overview.preview.jpg" alt=""></a>
+          <small>60편 · 푸리에 특징 · 2분 18초</small><h2><a href="docs/fourier-features.html#candidate-6fec34d12eb08c6a">신경망이 놓친 미세한 가공 무늬를 되찾을 수 있을까?</a></h2>
+          <p>주기가 다른 굴곡을 합성하고 동일한 신경망 세 개에 서로 다른 주파수를 입력해 학습 과정을 비교했습니다. Supertonic 3 한국어 F2로 해설했습니다.</p><div class="vr-votes" role="group" aria-label="내 영상 평가" data-video-id="fourier-features/overview.mp4">
+      <button type="button" data-vote="like" aria-pressed="false">좋아요</button>
+      <button type="button" data-vote="dislike" aria-pressed="false">싫어요</button>
+      <span role="status"></span></div></article>
+<article class="video-card" data-kind="lesson" data-series="58-67"><a class="video-thumb" href="docs/principal-component-analysis.html#candidate-0614e52d23d632ad" tabindex="-1" aria-hidden="true"><img loading="lazy" decoding="async" src="media/vision/principal-component-analysis/overview.preview.jpg" alt=""></a>
+          <small>61편 · 주성분 분석 (PCA) · 2분 15초</small><h2><a href="docs/principal-component-analysis.html#candidate-0614e52d23d632ad">보의 흔들림을 숫자 두 개로 기록할 수 있을까?</a></h2>
+          <p>두 굽힘 모양과 센서 잡음으로 기록 240장을 만들고, 남긴 주성분 수에 따른 복원 오차를 계산했습니다. Supertonic 3 한국어 F2로 해설했습니다.</p><div class="vr-votes" role="group" aria-label="내 영상 평가" data-video-id="principal-component-analysis/overview.mp4">
+      <button type="button" data-vote="like" aria-pressed="false">좋아요</button>
+      <button type="button" data-vote="dislike" aria-pressed="false">싫어요</button>
+      <span role="status"></span></div></article>
+<article class="video-card" data-kind="lesson" data-series="58-67"><a class="video-thumb" href="docs/k-means-clustering.html#candidate-032b6b524b7d2b4f" tabindex="-1" aria-hidden="true"><img loading="lazy" decoding="async" src="media/vision/k-means-clustering/overview.preview.jpg" alt=""></a>
+          <small>62편 · K-평균 군집화 · 2분 19초</small><h2><a href="docs/k-means-clustering.html#candidate-032b6b524b7d2b4f">모터의 운전 조건을 이름표 없이 구분할 수 있을까?</a></h2>
+          <p>세 운전 조건의 합성 기록을 군집화하고 표준화와 군집 수에 따라 분류가 어떻게 달라지는지 비교했습니다. Supertonic 3 한국어 F2로 해설했습니다.</p><div class="vr-votes" role="group" aria-label="내 영상 평가" data-video-id="k-means-clustering/overview.mp4">
+      <button type="button" data-vote="like" aria-pressed="false">좋아요</button>
+      <button type="button" data-vote="dislike" aria-pressed="false">싫어요</button>
+      <span role="status"></span></div></article>
+<article class="video-card" data-kind="lesson" data-series="58-67"><a class="video-thumb" href="docs/random-forest-regression.html#candidate-4b22fe24aa0a8e79" tabindex="-1" aria-hidden="true"><img loading="lazy" decoding="async" src="media/vision/random-forest-regression/overview.preview.jpg" alt=""></a>
+          <small>63편 · 랜덤 포레스트 회귀 · 2분 20초</small><h2><a href="docs/random-forest-regression.html#candidate-4b22fe24aa0a8e79">모터의 회전수만 알면 소비 전력을 예측할 수 있을까?</a></h2>
+          <p>전력 변화가 급격한 가상 모터를 만들고, 세 회귀 모델이 학습 범위 안팎에서 보인 차이를 계산했습니다. Supertonic 3 한국어 F2로 해설했습니다.</p><div class="vr-votes" role="group" aria-label="내 영상 평가" data-video-id="random-forest-regression/overview.mp4">
+      <button type="button" data-vote="like" aria-pressed="false">좋아요</button>
+      <button type="button" data-vote="dislike" aria-pressed="false">싫어요</button>
+      <span role="status"></span></div></article>
+<article class="video-card" data-kind="lesson" data-series="58-67"><a class="video-thumb" href="docs/isolation-forest.html#candidate-37b229b4570416e6" tabindex="-1" aria-hidden="true"><img loading="lazy" decoding="async" src="media/vision/isolation-forest/overview.preview.jpg" alt=""></a>
+          <small>64편 · 아이솔레이션 포레스트 · 2분 20초</small><h2><a href="docs/isolation-forest.html#candidate-37b229b4570416e6">회전수도 전류도 평범한데 왜 이상할까?</a></h2>
+          <p>가상 센서 기록 20건의 관계를 바꾸고 세 가지 입력 조건에서 탐지한 기록과 놓친 기록을 비교했습니다. Supertonic 3 한국어 F2로 해설했습니다.</p><div class="vr-votes" role="group" aria-label="내 영상 평가" data-video-id="isolation-forest/overview.mp4">
+      <button type="button" data-vote="like" aria-pressed="false">좋아요</button>
+      <button type="button" data-vote="dislike" aria-pressed="false">싫어요</button>
+      <span role="status"></span></div></article>
+<article class="video-card" data-kind="lesson" data-series="58-67"><a class="video-thumb" href="docs/neural-ode.html#candidate-c2ce265d5b1e48f8" tabindex="-1" aria-hidden="true"><img loading="lazy" decoding="async" src="media/vision/neural-ode/overview.preview.jpg" alt=""></a>
+          <small>65편 · 신경 미분방정식 · 2분 31초</small><h2><a href="docs/neural-ode.html#candidate-c2ce265d5b1e48f8">같은 신경망인데 진동이 왜 더 커질까?</a></h2>
+          <p>가상 감쇠 진동에서 가속도 함수를 학습한 뒤, 같은 신경망을 세 가지 적분 조건으로 실행했습니다. Supertonic 3 한국어 F2로 해설했습니다.</p><div class="vr-votes" role="group" aria-label="내 영상 평가" data-video-id="neural-ode/overview.mp4">
+      <button type="button" data-vote="like" aria-pressed="false">좋아요</button>
+      <button type="button" data-vote="dislike" aria-pressed="false">싫어요</button>
+      <span role="status"></span></div></article>
+<article class="video-card" data-kind="lesson" data-series="58-67"><a class="video-thumb" href="docs/deep-operator-network.html#candidate-d619bec955a6800e" tabindex="-1" aria-hidden="true"><img loading="lazy" decoding="async" src="media/vision/deep-operator-network/overview.preview.jpg" alt=""></a>
+          <small>66편 · 딥오넷 (DeepONet) · 2분 19초</small><h2><a href="docs/deep-operator-network.html#candidate-d619bec955a6800e">하중이 달라질 때 보의 처짐을 어떻게 예측할까?</a></h2>
+          <p>가상 보의 하중과 처짐을 480쌍 생성하고 하중 센서 수를 바꿔 세 신경망의 예측 오차를 비교했습니다. Supertonic 3 한국어 F2로 해설했습니다.</p><div class="vr-votes" role="group" aria-label="내 영상 평가" data-video-id="deep-operator-network/overview.mp4">
+      <button type="button" data-vote="like" aria-pressed="false">좋아요</button>
+      <button type="button" data-vote="dislike" aria-pressed="false">싫어요</button>
+      <span role="status"></span></div></article>
+<article class="video-card" data-kind="lesson" data-series="58-67"><a class="video-thumb" href="docs/conformal-prediction.html#candidate-08b6ec2641d119e1" tabindex="-1" aria-hidden="true"><img loading="lazy" decoding="async" src="media/vision/conformal-prediction/overview.preview.jpg" alt=""></a>
+          <small>67편 · 컨포멀 예측 · 2분 29초</small><h2><a href="docs/conformal-prediction.html#candidate-08b6ec2641d119e1">90% 예측 구간에 왜 85%만 들어왔을까?</a></h2>
+          <p>전력 예측 오차 199개로 구간을 보정하고, 같은 시험 기록에 추가 부하를 가했을 때의 포함률을 계산했습니다. Supertonic 3 한국어 F2로 해설했습니다.</p><div class="vr-votes" role="group" aria-label="내 영상 평가" data-video-id="conformal-prediction/overview.mp4">
+      <button type="button" data-vote="like" aria-pressed="false">좋아요</button>
+      <button type="button" data-vote="dislike" aria-pressed="false">싫어요</button>
+      <span role="status"></span></div></article>
+<article class="video-card" data-kind="lesson"><a class="video-thumb" href="docs/physics-informed-neural-networks.html#candidate-cfbc60235e3393d4" tabindex="-1" aria-hidden="true"><img loading="lazy" decoding="async" src="media/vision/physics-informed-neural-networks/overview.preview.jpg" alt=""></a>
           <small>57편 · 물리 정보 신경망 (PINN) · 5분 6초</small><h2><a href="docs/physics-informed-neural-networks.html#candidate-cfbc60235e3393d4">온도계가 꺼진 뒤에도 온도를 예측할 수 있을까?</a></h2>
           <p>가상 열전도 장치를 3D로 만들고, 신경망 세 종류를 다섯 번씩 학습해 온도 예측을 해석해와 비교했습니다. Supertonic 3 한국어 F2로 해설했습니다.</p><div class="vr-votes" role="group" aria-label="내 영상 평가" data-video-id="physics-informed-neural-networks/overview.mp4">
       <button type="button" data-vote="like" aria-pressed="false">좋아요</button>
