@@ -153,6 +153,22 @@
   ],
   "items": [
     {
+      "title": "UnWSP",
+      "subtitle": "단어를 막는 것과 개념을 지우는 것은 다르다",
+      "stage": "align",
+      "summary": "가중치 패치와 생성 결과 피드백으로 개념 억제·보존·화질의 균형을 찾는 방법.",
+      "updated": "2026-12-13",
+      "slug": "unwsp",
+      "tags": [
+        "vision",
+        "generative",
+        "alignment"
+      ],
+      "url": "docs/unwsp.html",
+      "local": true,
+      "hasVideo": true
+    },
+    {
       "title": "Tokenization",
       "subtitle": "글자와 단어 사이에서 타협하다",
       "stage": "basics",
