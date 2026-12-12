@@ -1,0 +1,403 @@
+<meta charset="utf-8">
+<title>Weight Space Learning — 가중치만 보고 구멍의 모양을 알아낼 수 있을까?</title>
+
+<style>
+  /* 목록 페이지와 같은 톤. 문서 자체의 팔레트를 건드리지 않도록
+     currentColor 대신 자체 변수를 쓰고, 라이트/다크 양쪽을 정의한다. */
+  .site-nav {
+    --nav-bg: #f4f4f2; --nav-fg: #4d5654; --nav-line: #d5d7d3; --nav-hi: #0f6f63;
+    position: sticky; top: 0; z-index: 50;
+    display: flex; align-items: center; gap: .55rem;
+    padding: .5rem 1.1rem;
+    font: 500 .74rem/1 ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace;
+    letter-spacing: .06em;
+    background: var(--nav-bg);
+    color: var(--nav-fg);
+    border-bottom: 1px solid var(--nav-line);
+  }
+  @media (prefers-color-scheme: dark) {
+    .site-nav { --nav-bg: #101211; --nav-fg: #9fa9a6; --nav-line: #242927; --nav-hi: #3fc9b4; }
+  }
+  :root[data-theme="dark"] .site-nav { --nav-bg: #101211; --nav-fg: #9fa9a6; --nav-line: #242927; --nav-hi: #3fc9b4; }
+  :root[data-theme="light"] .site-nav { --nav-bg: #f4f4f2; --nav-fg: #4d5654; --nav-line: #d5d7d3; --nav-hi: #0f6f63; }
+  .site-nav a { color: var(--nav-fg); text-decoration: none; }
+  .site-nav a:hover, .site-nav a:focus-visible { color: var(--nav-hi); outline: none; }
+  .site-nav .sep { opacity: .45; }
+  .site-nav .cur { opacity: .7; }
+  @media print { .site-nav { display: none; } }
+</style>
+<nav class="site-nav"><a href="../index.html">← AI CONCEPTS</a><span class="sep">/</span><span class="cur">Weight Space Learning</span></nav>
+<link rel="stylesheet" href="../docs-nav.css">
+<script src="../docs-nav.js" defer></script>
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<style>
+  :root {
+    --paper: #f7f8f5;
+    --panel: #eaf0ef;
+    --ink: #142d3c;
+    --ink-soft: #405969;
+    --ink-faint: #596d77;
+    --rule: #cbd8d6;
+    --rule-strong: #91aba9;
+    --accent: #006b66;
+    --accent-fill: #daeeeb;
+    --accent-line: #17867e;
+    --muted: #708683;
+    --muted-fill: #e3ebe8;
+    --warn: #b44621;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+    --paper: #0d202b;
+    --panel: #132d3b;
+    --ink: #ebf5f3;
+    --ink-soft: #c5d8db;
+    --ink-faint: #a1bbc4;
+    --rule: #31505a;
+    --rule-strong: #5a818a;
+    --accent: #6fe0d1;
+    --accent-fill: #1e453f;
+    --accent-line: #57c1b4;
+    --muted: #94a8a4;
+    --muted-fill: #1f3a45;
+    --warn: #ffb48b;
+    }
+  }
+  :root[data-theme="dark"] {
+    --paper: #0d202b;
+    --panel: #132d3b;
+    --ink: #ebf5f3;
+    --ink-soft: #c5d8db;
+    --ink-faint: #a1bbc4;
+    --rule: #31505a;
+    --rule-strong: #5a818a;
+    --accent: #6fe0d1;
+    --accent-fill: #1e453f;
+    --accent-line: #57c1b4;
+    --muted: #94a8a4;
+    --muted-fill: #1f3a45;
+    --warn: #ffb48b;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: "Pretendard Variable", Pretendard, "Apple SD Gothic Neo",
+      "Noto Sans KR", "Malgun Gothic", ui-sans-serif, -apple-system, "Segoe UI", Roboto, sans-serif;
+    line-height: 1.75;
+    word-break: keep-all;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .mono, .eyebrow, .spec dt, .spec dd, code, .kicker, figcaption .tag {
+    font-family: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+  }
+
+  a { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: 2px; }
+  a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+  .sheet {
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 3.5rem 1.5rem 5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 2.8rem;
+  }
+
+  .backlink {
+    display: inline-flex; align-items: center; gap: 0.4rem;
+    font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+    font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase;
+    color: var(--ink-faint); text-decoration: none; margin-bottom: -1.6rem;
+  }
+  .backlink:hover { color: var(--accent); }
+
+  .masthead { display: flex; flex-direction: column; gap: 0.85rem; }
+  .eyebrow { margin: 0; font-size: 0.7rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--accent); }
+  h1 { margin: 0; font-size: clamp(2.2rem, 7.5vw, 3.4rem); font-weight: 800; letter-spacing: -0.035em; line-height: 1.0; }
+  .subtitle { margin: 0; font-size: clamp(1rem, 2.6vw, 1.2rem); font-weight: 700; color: var(--ink-soft); letter-spacing: -0.01em; text-wrap: balance; }
+  .dek { margin: 0.2rem 0 0; max-width: 62ch; color: var(--ink-soft); font-size: 1.02rem; }
+
+  .spec { margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr)); border-top: 1px solid var(--rule-strong); border-bottom: 1px solid var(--rule-strong); }
+  .spec > div { padding: 0.85rem 1rem 0.9rem; border-left: 1px solid var(--rule); }
+  .spec > div:first-child { border-left: none; padding-left: 0; }
+  .spec dt { margin: 0 0 0.25rem; font-size: 0.65rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-faint); }
+  .spec dd { margin: 0; font-size: 0.93rem; color: var(--ink); font-variant-numeric: tabular-nums; }
+
+  section { display: flex; flex-direction: column; gap: 1rem; }
+  section > h2 {
+    margin: 0; display: grid; grid-template-columns: 2.1rem 1fr; gap: 0.85rem; align-items: start;
+    font-size: 1.3rem; font-weight: 800; letter-spacing: -0.02em; line-height: 1.35; text-wrap: balance;
+  }
+  section > h2 .n {
+    font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+    font-size: 0.78rem; font-weight: 500; color: var(--accent);
+    border: 1px solid var(--rule-strong); border-radius: 2px;
+    text-align: center; line-height: 1.55rem; height: 1.7rem; margin-top: 0.2rem;
+    font-variant-numeric: tabular-nums;
+  }
+  section p { margin: 0; max-width: 66ch; }
+  section ul { margin: 0; padding-left: 1.15rem; max-width: 66ch; display: flex; flex-direction: column; gap: 0.55rem; }
+  section li::marker { color: var(--accent); }
+
+  strong { font-weight: 700; }
+  em { font-style: normal; color: var(--accent); font-weight: 600; }
+  code { font-size: 0.87em; background: var(--panel); border: 1px solid var(--rule); border-radius: 3px; padding: 0.05em 0.35em; white-space: nowrap; }
+
+  .eq {
+    background: var(--panel); border: 1px solid var(--rule); border-left: 3px solid var(--accent-line);
+    padding: 1rem 1.1rem; overflow-x: auto;
+    font-family: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 0.98rem; white-space: nowrap;
+  }
+  .eq .cap { display: block; font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-faint); margin-bottom: 0.5rem; white-space: normal; }
+  .eq .line + .line { margin-top: 0.45rem; }
+
+  figure { margin: 0.4rem 0; background: var(--panel); border: 1px solid var(--rule); }
+  .plate { overflow-x: auto; padding: 1.2rem 1rem 0.5rem; }
+  .plate svg { display: block; min-width: 620px; width: 100%; height: auto; }
+  figcaption { border-top: 1px solid var(--rule); padding: 0.7rem 1rem 0.8rem; font-size: 0.84rem; color: var(--ink-soft); line-height: 1.6; }
+  figcaption .tag { color: var(--accent); font-size: 0.67rem; letter-spacing: 0.12em; text-transform: uppercase; margin-right: 0.5rem; }
+
+  .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 0; border: 1px solid var(--rule); background: var(--panel); }
+  .pair > div { padding: 0.95rem 1.05rem 1.05rem; }
+  .pair > div + div { border-left: 1px solid var(--rule); }
+  .pair .kicker { display: block; font-size: 0.66rem; letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 0.45rem; }
+  .pair .fast .kicker { color: var(--accent); }
+  .pair .slow .kicker { color: var(--muted); }
+  .pair .fast { border-top: 2px solid var(--accent-line); }
+  .pair .slow { border-top: 2px solid var(--muted); }
+  .pair p { margin: 0; font-size: 0.9rem; color: var(--ink-soft); }
+  .pair .slow p { color: var(--ink-faint); }
+
+  .note { border: 1px solid var(--rule); border-top: 2px solid var(--accent-line); background: var(--panel); padding: 1rem 1.1rem; font-size: 0.93rem; color: var(--ink-soft); max-width: 66ch; }
+  .note b { color: var(--ink); }
+
+  table.data { border-collapse: collapse; font-size: 0.88rem; min-width: 30rem; }
+  .scroller { overflow-x: auto; border: 1px solid var(--rule); background: var(--panel); }
+  table.data th, table.data td { text-align: left; padding: 0.6rem 0.9rem; border-bottom: 1px solid var(--rule); }
+  table.data th { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: 0.66rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-faint); font-weight: 500; }
+  table.data td { color: var(--ink-soft); font-variant-numeric: tabular-nums; }
+  table.data tr:last-child td { border-bottom: none; }
+  table.data td.hi { color: var(--accent); font-weight: 700; }
+
+  footer { border-top: 1px solid var(--rule-strong); padding-top: 1.4rem; display: flex; flex-direction: column; gap: 0.9rem; font-size: 0.88rem; color: var(--ink-soft); }
+  footer h2 { margin: 0; font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: 0.7rem; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-faint); }
+  footer ul { margin: 0; padding-left: 1.15rem; display: flex; flex-direction: column; gap: 0.45rem; }
+  .colophon { color: var(--ink-faint); font-size: 0.8rem; border-top: 1px solid var(--rule); padding-top: 0.9rem; }
+
+  @media (max-width: 560px) {
+    .pair { grid-template-columns: 1fr; }
+    .pair > div + div { border-left: none; }
+    .spec > div { border-left: none; padding-left: 0; }
+  }
+  @media (prefers-reduced-motion: reduce) { * { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; } }
+</style>
+
+<div class="sheet">
+
+  <a class="backlink" href="../index.html">&larr; AI Concepts Archive</a>
+
+  <header class="masthead">
+    <p class="eyebrow">Training · Weight Space Learning · 2026-12-12</p>
+    <h1>Weight Space Learning</h1>
+    <p class="subtitle">가중치만 보고 구멍의 모양을 알아낼 수 있을까?</p>
+    <p class="dek">가상 금속판 600개의 형상을 각각 작은 신경망에 기록했다. 학습이 끝난 <strong>신경망 자체를 데이터로 삼는 법</strong>을 살펴보고, 뉴런의 연결을 직접 바꿔 본다.</p>
+  </header>
+<!-- vision-reel:start -->
+<link rel="stylesheet" href="../vision-reels.css?v=3">
+<script src="../vision-reels.js?v=4" defer></script>
+<div id="video-explainer"><details class="vision-reel vr-candidate" id="candidate-365e34e6df88900c">
+  <summary><span>Weight Space Learning · 가중치만 보고 구멍의 모양을 알아낼 수 있을까?</span><small>56편 본편 · 4분 30초</small></summary><div class="vr-content">
+  <p><strong>제작 방식</strong> · 금속판을 설계 치수로 3D 렌더링하고, 신경망 600개를 직접 학습해 가중치와 거리장의 변화를 시각화했습니다. Supertonic 3 한국어 F2로 해설했습니다.</p>
+  <video controls playsinline preload="none" data-poster="../media/vision/weight-space-learning/overview.preview.jpg" src="../media/vision/weight-space-learning/overview.mp4" aria-label="Weight Space Learning · 가중치만 보고 구멍의 모양을 알아낼 수 있을까?"><track kind="captions" src="../media/vision/weight-space-learning/ko.vtt" srclang="ko" label="한국어"></video>
+  <div class="vr-votes" role="group" aria-label="내 영상 평가" data-video-id="weight-space-learning/overview.mp4">
+      <button type="button" data-vote="like" aria-pressed="false">좋아요</button>
+      <button type="button" data-vote="dislike" aria-pressed="false">싫어요</button>
+      <span role="status"></span></div><div class="vr-links"><a href="../videos.html">영상 보관함</a><a href="../media/vision/weight-space-learning/script.txt">시간표와 전체 대본</a><a href="https://arxiv.org/abs/2603.10090">참고 자료</a></div></div></details></div>
+
+<!-- vision-reel:end -->
+  <dl class="spec">
+    <div><dt>기록하는 모델</dt><dd>좌표 → 부호 거리</dd></div>
+    <div><dt>읽는 모델</dt><dd>가중치 → 형상</dd></div>
+    <div><dt>실험</dt><dd>원형과 긴 구멍 300쌍</dd></div>
+    <div><dt>검증</dt><dd>시험 모델 120개</dd></div>
+  </dl>
+
+<section>
+<h2><span class="n">01</span>모델 한 개가 데이터 한 점이 된다</h2>
+<p>가운데 구멍을 보고 금속판을 두 종류로 나눈다고 하자. 사진이 있다면 윤곽을 살펴볼 수 있다. 그런데 남아 있는 자료가 <strong>구멍의 모양을 학습한 신경망</strong>뿐이라면 어떨까?</p>
+<p>신경망이 학습한 숫자를 모두 꺼내 한 줄에 놓자. 숫자 하나를 축 하나로 삼으면 모델 한 개는 가중치 공간의 점 하나가 된다. 이 예에서는 모델마다 가중치와 편향이 총 97개다. 두 번째 신경망은 이 97차원 공간에서 원형 구멍을 기록한 모델과 긴 구멍을 기록한 모델을 구별하는 규칙을 배운다.</p>
+<div class="note"><b>함께 보는 자료</b>　<a href="../media/vision/weight-space-learning/weight-space-learning.pdf">도판과 해설 PDF · 3쪽</a>　<a href="../media/vision/weight-space-learning/experiment.zip" download>실험 코드와 가중치 ZIP</a>　<a href="../media/vision/weight-space-learning/overview.mp4">본편 MP4</a>　<a href="#experiment">연결 바꿔 보기</a></div>
+</section>
+<section>
+<h2><span class="n">02</span>첫 번째 신경망에 형상을 기록한다</h2>
+<p>가상 금속판에서 반지름과 중심 위치를 바꿔 원형 구멍 300개를 설계했다. 각 원에 대응하는 긴 구멍은 같은 중심과 면적을 갖도록 만들었다. 이렇게 하면 넓이만 알아내서는 쌍의 어느 쪽이 원형인지 구별할 수 없다.</p>
+<figure>
+<a href="../media/vision/weight-space-learning/figure-1.png"><img width="3000" height="1750" loading="lazy" src="../media/vision/weight-space-learning/figure-1.png" alt="같은 넓이의 원형 구멍과 긴 구멍, 긴 구멍의 부호 거리장" style="display:block;width:100%;height:auto"></a>
+<figcaption><span class="tag">FIG. 01</span>480번과 481번은 모두 334.0 mm²다. 설계값으로 렌더링한 금속판에서 중앙 40 × 40 mm만 사용했다. 모서리 체결 구멍과 표면 질감은 학습에서 제외했다.　<a href="../media/vision/weight-space-learning/figure-1.png" download>원본 PNG</a></figcaption>
+</figure>
+<p>한 점에서 경계까지의 최단 거리를 구하고, 구멍 안이면 음수, 밖이면 양수로 기록한다. 이렇게 만든 <strong>부호 거리장</strong>에서 거리 0인 점들을 이으면 구멍의 테두리가 된다. 신경망이 좌표를 받아 거리를 돌려주게 하면 좌표를 얼마나 촘촘히 찍느냐에 따라 다양한 해상도로 윤곽을 그릴 수 있다.</p>
+<p>형상마다 입력 2개, 은닉 뉴런 24개, 출력 1개인 신경망을 따로 학습했다. 시험 모델 120개를 각각 101 × 101개 좌표에서 평가했다. 설계 거리와 예측 거리 사이의 평균 절대 오차는 <strong>0.103 mm</strong>였다. 이 숫자는 첫 모델의 거리 오차다. 다음 단계에서 물을 것은 두 번째 모델이 구멍의 종류를 맞히는지다.</p>
+</section>
+<section id="experiment">
+<h2><span class="n">03</span>뉴런의 이름표를 바꾸면 무슨 일이 생길까?</h2>
+<p>한 뉴런에는 입력 가중치 두 개, 편향 한 개, 출력 가중치 한 개가 있다. 입력과 출력 연결을 통째로 옮기면 마지막 덧셈의 순서만 바뀐다. 2 + 7과 7 + 2의 합이 같은 것과 같다. 이런 성질을 <strong>순열 대칭</strong>이라고 한다.</p>
+<style>
+.wsl-probe {padding:clamp(10px,2vw,22px); background:var(--panel); border:1px solid var(--rule)}
+.wsl-probe .choices{display:flex;gap:.5rem;flex-wrap:wrap;margin:.6rem 0 1rem}
+.wsl-probe button {color:var(--ink);background:var(--paper);border:1px solid var(--rule-strong);font:inherit;font-size:.92rem;cursor:pointer;padding:.55rem .75rem}
+.wsl-probe button[aria-pressed=true] {background:var(--accent);border-color:var(--accent);color:var(--paper);font-weight:700}
+.wsl-probe .fields {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;text-align:center;font-weight:600;font-size:.92rem}
+.wsl-probe canvas {width:100%;height:auto;display:block;cursor:crosshair;touch-action:manipulation;margin:.45rem 0}
+.wsl-probe label {display:grid;grid-template-columns:1.6em minmax(0,1fr) 6em;gap:.6em;align-items:center;font-variant-numeric:tabular-nums;text-align:right}
+.wsl-probe input {width:100%;accent-color:var(--accent);height:32px}
+.wsl-probe output {font:600 1rem ui-monospace,Consolas,monospace;color:var(--accent)}
+.wsl-probe .read {margin:.8rem 0;padding:.75rem 0;border-block:1px solid var(--rule);font-size:.95rem}
+.wsl-probe .fine {color:var(--ink-soft);margin-top:.6rem;font-size:.86rem}
+</style>
+<div class="wsl-probe">
+<strong>모델 481의 연결을 바꿔 보세요</strong>
+<div class="choices" role="group" aria-label="연결을 옮기는 방법">
+<button type="button" aria-pressed="true">네 계수 함께 이동</button>
+<button type="button" aria-pressed="false">출력 연결만 이동</button>
+</div>
+<div class="fields">
+<div>학습 직후<canvas width="372" height="454" role="img" aria-label="원래 가중치와 긴 구멍의 거리장"></canvas><output></output></div>
+<div><span id="wsl-mode">묶음 이동</span><canvas width="372" height="454" role="img" aria-label="연결을 옮긴 가중치와 거리장"></canvas><output></output></div>
+</div>
+<div class="read" aria-live="polite"></div>
+<label>x <input type="range" min="-20" max="20" step="0.1" value="0" aria-label="x 좌표"><span></span></label>
+<label>y <input type="range" min="-20" max="20" step="0.1" value="0" aria-label="y 좌표"><span></span></label>
+<p class="fine">위의 색 띠는 뉴런 24개의 계수입니다. 아래 그림을 누르거나 좌표를 조절하면 두 모델이 같은 지점에서 계산한 거리를 볼 수 있습니다. 검은 선은 예측한 경계입니다.</p>
+</div>
+<script>
+(() => {
+  const {z,b,perm} = {"z":[[-0.4460015296936035,-0.1957937330007553,0.03880941867828369,-0.08126415312290192],[-1.0709564685821533,-0.0020660122390836477,-0.34067973494529724,0.2485881894826889],[-0.2155473530292511,-0.447613924741745,-0.6595161557197571,0.12943246960639954],[-0.8379700779914856,-0.06312922388315201,-0.4384203851222992,0.18433910608291626],[-0.04423265531659126,0.13838355243206024,-0.40672314167022705,0.03456468880176544],[0.5087807774543762,-0.7508149147033691,-0.05535499006509781,0.35363832116127014],[-0.2849721908569336,0.2961718738079071,0.2608189582824707,-0.2818199694156647],[-0.7872241139411926,0.0016735265962779522,0.06752799451351166,-0.1391795575618744],[-0.18717359006404877,0.7642813920974731,0.03248435631394386,0.26240766048431396],[-0.09087944030761719,-0.26198795437812805,-0.3716852366924286,-0.22577263414859772],[0.019165264442563057,1.0497688055038452,0.026954002678394318,0.35748985409736633],[0.7523699998855591,0.29852965474128723,-0.38065072894096375,0.3404744267463684],[-0.7805760502815247,0.8183360695838928,-0.6208221912384033,-0.16551150381565094],[0.11346697807312012,-0.8125900030136108,-0.029951030388474464,0.31669095158576965],[-0.7217494249343872,0.38664519786834717,-0.20997416973114014,0.14874662458896637],[-0.3733258843421936,-1.2019425630569458,-0.01451881229877472,0.3110501170158386],[0.5956411957740784,0.7680045366287231,-0.04565291851758957,0.1534910947084427],[1.1266471147537231,0.044614046812057495,-0.5639417171478271,0.22627931833267212],[-0.685600757598877,0.3524627387523651,0.25135338306427,0.2356637567281723],[-0.30238524079322815,0.8094748258590698,0.042514506727457047,0.23614326119422913],[-0.940793514251709,0.7311576008796692,0.022414930164813995,0.22484813630580902],[-1.130004644393921,-0.33914539217948914,-0.08442601561546326,-0.11361080408096313],[-0.09221283346414566,0.2859903872013092,0.6597236394882202,-0.23357148468494415],[-1.2838151454925537,-0.7494499683380127,-0.4916258156299591,0.17320802807807922]],"b":-0.15821275115013123,"perm":[19,13,8,5,17,16,11,18,20,2,10,6,14,1,0,22,12,7,9,4,3,21,15,23]};
+  const root = document.querySelector('.wsl-probe');
+  const many = selector => [...root.querySelectorAll(selector)];
+  const [x,y] = many('input'), buttons = many('button'), canvases = many('canvas');
+  const N = canvases[0].width, dy = canvases[0].height - N;
+  const variants = [z, perm.map(i => z[i]), z.map((r,j) => [...r.slice(0,3),z[perm[j]][3]])];
+  const distance = (rows,px,py) => {
+    let d = b;
+    for (const [wx,wy,bias,v] of rows) d += v*Math.max(0,wx*px/20+wy*py/20+bias);
+    return 20*d;
+  };
+  const ramp = [[20,60,119],[55,147,174],[243,246,233],[250,197,131],[218,99,54],[135,34,38]];
+  const cache = [];
+  function raster(k) {
+    if (cache[k]) return cache[k];
+    const rows = variants[k], tmp = document.createElement('canvas');
+    tmp.width = N;
+    tmp.height = N+dy;
+    const ctx = tmp.getContext('2d'), a = ctx.createImageData(N,N);
+    for (let i=0;i<24;i++) for(let j=0;j<4;j++) {
+      const v = rows[i][j], t = Math.min(1,Math.pow(Math.abs(v)/1.32,.73));
+      ctx.fillStyle = 'rgb('+(v<0?[23,85,149]:[200,76,33]).map(n => Math.round(239+(n-239)*t)).join(',')+')';
+      ctx.fillRect(Math.round(i*N/24),j*17,14,16);
+    }
+    for(let r=0;r<N;r++) for(let c=0;c<N;c++) {
+      const d = distance(rows,40*c/(N-1)-20,20-40*r/(N-1));
+      const t = Math.min(5,Math.max(0,(d+10)/5)), j = Math.min(4, Math.floor(t));
+      const i = 4*(r*N+c), u = t-j;
+      for(let channel=0;channel<3;channel++)
+        a.data[i+channel] = Math.abs(d)<.15 ? [20,45,60][channel] :
+          (1-u)*ramp[j][channel]+u*ramp[j+1][channel];
+      a.data[i+3] = 255;
+    }
+    ctx.putImageData(a,0,dy);
+    cache[k]=tmp;
+    return tmp;
+  }
+  let mode = 1;
+  function draw() {
+    const px=Number(x.value), py=Number(y.value);
+    const vals = [0,mode].map(k => distance(variants[k],px,py));
+    many('label span').forEach((s,j) => s.textContent = [px,py][j].toFixed(1)+' mm');
+    canvases.forEach((canvas,j) => {
+      const ctx = canvas.getContext('2d');
+      ctx.clearRect(0,0,N,N+dy);
+      ctx.drawImage(raster(j?mode:0),0,0);
+      const u=(px+20)*(N-1)/40,v=dy+(20-py)*(N-1)/40;
+      ctx.beginPath();
+      ctx.arc(u,v,8,0,Math.PI*2);
+      ctx.strokeStyle='#142D3C';ctx.lineWidth=7;ctx.stroke();
+      ctx.strokeStyle='white';ctx.lineWidth=3;ctx.stroke();
+      many('output')[j].textContent=vals[j].toFixed(3)+' mm';
+    });
+    root.querySelector('#wsl-mode').textContent=mode===1?'묶음 이동':'출력만 이동';
+    root.querySelector('.read').textContent = '이 지점의 절대 차이  '+Math.abs(vals[1]-vals[0]).toFixed(3)+' mm · '+
+      (mode===1?'열의 순서만 바뀌어 두 윤곽이 겹칩니다.':'맨 아래 행만 움직여 출력과 입력의 짝이 달라졌습니다.');
+  }
+  buttons.forEach((btn,j) => btn.addEventListener('click', () => {
+    mode=j+1;
+    buttons.forEach(b => b.setAttribute('aria-pressed',String(btn===b)));
+    draw();
+  }));
+  [x,y].forEach(slider => slider.addEventListener('input',draw));
+  canvases.forEach(canvas => canvas.addEventListener('click',e => {
+    const rect=canvas.getBoundingClientRect(), row=(e.clientY-rect.top)*(N+dy)/rect.height-dy;
+    if(row<0)return;
+    x.value=40*(e.clientX-rect.left)/rect.width-20;
+    y.value=20-40*row/N;
+    draw();
+  }));
+  draw();
+})();
+</script>
+
+<p>이 예제에서 뉴런 하나가 최종 출력에 보태는 양은 <code>v × ReLU(wₓ x + wᵧ y + b)</code>다. ReLU는 음수만 0으로 바꾼다. 네 계수의 짝을 유지한 채 24개 항을 재배열해도 합은 같다. 맨 끝에는 공통 출력 편향 한 개가 더해진다. 입력 좌표는 20으로 나눴고 결과에 20을 곱해 밀리미터로 되돌렸다.</p>
+<figure>
+<a href="../media/vision/weight-space-learning/figure-2.png"><img width="3000" height="1750" loading="lazy" src="../media/vision/weight-space-learning/figure-2.png" alt="학습한 거리장, 뉴런 묶음 전체를 옮긴 거리장, 출력 연결만 옮긴 거리장" style="display:block;width:100%;height:auto"></a>
+<figcaption><span class="tag">FIG. 02</span>모델 481에서 B와 A의 최대 차이는 부동소수점 반올림 수준이다. C에서는 출력 연결만 옮긴 결과가 A와 평균 6.13 mm 달랐다. 위의 실험은 선택한 한 점을, 도판은 격자 전체를 비교한다.　<a href="../media/vision/weight-space-learning/figure-2.png" download>원본 PNG</a></figcaption>
+</figure>
+</section>
+<section>
+<h2><span class="n">04</span>두 번째 신경망은 가중치를 어떻게 읽을까?</h2>
+<p>분류기에는 첫 번째 신경망의 가중치와 편향만 전달했다. 설계 좌표와 복원한 윤곽, 모델 번호는 입력에서 제외했다. 분류기는 학습할 때만 각 모델이 기록한 구멍의 종류를 정답으로 받았다.</p>
+<ul>
+<li><strong>한 줄로 펼치기</strong>　97개 숫자를 순서대로 입력한다. 첫 번째 칸과 다섯 번째 칸을 서로 다른 규칙으로 읽을 수 있다. 같은 기능을 하는 모델도 뉴런을 재배열하면 숫자의 자리가 달라진다.</li>
+<li><strong>뉴런별로 묶기</strong>　뉴런마다 네 숫자를 같은 작은 신경망에 통과시켜 64개 특징을 얻는다. 24개 뉴런에서 얻은 특징을 항목별로 평균 내고 출력 편향을 붙여 분류한다. 평균은 읽는 순서에 영향을 받지 않는다. <a href="https://proceedings.neurips.cc/paper_files/paper/2017/hash/f22e4747da1aa27e363d86d40ff442fe-Abstract.html">Deep Sets</a>의 아이디어를 이 구조에 맞춰 적용했다.</li>
+</ul>
+<p>형상 쌍을 통째로 배정해 학습 400개, 검증 80개, 시험 120개로 나눴다. 검증 손실이 가장 작은 학습 시점을 선택했다. 분류기 초기값을 다섯 번 바꿔 같은 시험 세트에서 비교했다.</p>
+<figure>
+<a href="../media/vision/weight-space-learning/figure-3.png"><img width="3000" height="1750" loading="lazy" src="../media/vision/weight-space-learning/figure-3.png" alt="한 줄로 펼친 분류기의 평균 정답률 68.0%, 묶음 분류기의 평균 정답률 96.8%" style="display:block;width:100%;height:auto"></a>
+<figcaption><span class="tag">FIG. 03</span>왼쪽은 원래 순서에서의 정답률이다. 오른쪽은 모델의 기능을 유지한 채 뉴런을 섞었을 때 판정이 바뀐 비율이다.　<a href="../media/vision/weight-space-learning/figure-3.png" download>원본 PNG</a></figcaption>
+</figure>
+<div class="scroller"><table class="data" style="width:100%">
+<thead><tr><th>입력 방식</th><th>분류기 매개변수</th><th>평균 정답률</th><th>판정 변경 횟수</th></tr></thead>
+<tbody><tr><td>한 줄로 펼침</td><td>6,337개</td><td>68.0%</td><td>4,154 / 12,000</td></tr>
+<tr><td>뉴런별 묶음</td><td>6,625개</td><td class="hi">96.8%</td><td class="hi">0 / 12,000</td></tr></tbody>
+</table></div>
+<p><strong>틀린 답도 그대로였다.</strong> 초기값 270의 묶음 분류기는 긴 구멍 483번을 원형으로 잘못 판단했다. 뉴런을 스무 번 섞어도 답은 원형이었다. 순서가 달라져도 답을 지키는 능력과 정답을 맞히는 능력은 따로 측정해야 한다.</p>
+<div class="note">비교 횟수 12,000은 시험 모델 120개에 순열 20개와 초기값 5개를 적용한 합계다. 같은 구조로 학습한 두 가지 합성 형상에 한정한 결과다. 분류기의 크기와 구조도 달라 정답률 차이 전부를 순열 대칭만으로 설명할 수 없다. 실제 가공품의 검사 성능은 이 실험으로 알 수 없다.</div>
+</section>
+<section>
+<h2><span class="n">05</span>가중치로 무엇을 더 할 수 있을까?</h2>
+<p><a href="https://arxiv.org/abs/2603.10090">Han 등의 조사 논문</a>은 가중치 공간 연구를 이해, 표현, 생성으로 나눈다. 이번 실험에서 같은 기능을 만드는 서로 다른 배열을 찾은 일은 <strong>이해</strong>에 해당한다. 뉴런별 특징을 모아 모델 한 개를 벡터로 요약한 일은 <strong>표현</strong>에 해당한다.</p>
+<p>그 벡터를 이용하면 유사한 모델을 검색할 수 있다. 영상에서는 시험 모델 481과 학습 모델 400개의 분류기 내부 벡터를 비교해 코사인 유사도가 높은 세 개를 골랐다. 이 유사도가 모든 치수의 유사성을 보장하지는 않는다.</p>
+<p><strong>생성</strong>은 원하는 특성을 조건으로 새 모델의 가중치를 만드는 연구다. 이번 영상에서는 개념도로만 다뤘다. 에이전트가 기존 모델의 숫자를 직접 수정하는 예는 <a href="weight-space-programming.html">Weight-Space Programming</a>에서 볼 수 있다.</p>
+</section>
+<section>
+<h2><span class="n">06</span>실험을 다시 확인하려면</h2>
+<p><a href="../media/vision/weight-space-learning/experiment.zip" download>실험 자료 ZIP</a>에 학습 코드, 실행 안내서, 모델 600개의 가중치, 형상별 오차, 분류기별 정답 수와 판정 변경 횟수를 담았다. <code>fields.csv</code>의 481번과 <code>readers.csv</code>의 초기값 270부터 살펴보자. 이 수치와 도판은 이 글을 위해 새로 만든 합성 실험에서 얻었다.</p>
+<p><a href="../media/vision/weight-space-learning/weight-space-learning.pdf">인쇄용 해설 PDF</a>　<a href="../media/vision/weight-space-learning/script.txt">시간표와 대본</a>　<a href="../media/vision/weight-space-learning/ko.vtt" download>한국어 자막</a></p>
+</section>
+
+  <footer>
+    <h2>더 읽을거리</h2>
+    <ul>
+      <li><a href="https://arxiv.org/abs/2603.10090">Han et al., A Survey of Weight Space Learning</a> · 가중치 이해와 표현, 생성의 관계를 정리한 2026년 사전 공개 논문.</li>
+      <li><a href="https://proceedings.mlr.press/v202/navon23a.html">Navon et al., Equivariant Architectures for Learning in Deep Weight Spaces</a> · 은닉 뉴런의 순열 대칭을 반영하는 층의 설계. ICML 2023.</li>
+      <li><a href="https://proceedings.neurips.cc/paper_files/paper/2023/hash/4e9d8aeeab6120c3c83ccf95d4c211d3-Abstract-Conference.html">Zhou et al., Permutation Equivariant Neural Functionals</a> · 암시적 표현 분류와 모델 성능 예측 사례. NeurIPS 2023.</li>
+      <li><a href="https://proceedings.neurips.cc/paper_files/paper/2017/hash/f22e4747da1aa27e363d86d40ff442fe-Abstract.html">Zaheer et al., Deep Sets</a> · 원소의 순서에 무관한 집합 표현. 2017.</li>
+    </ul>
+    <p class="colophon">AI Concepts Archive · 자동 생성 학습 노트 · 2026-12-12</p>
+  </footer>
+
+</div>

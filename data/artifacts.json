@@ -605,6 +605,22 @@
       "hasVideo": true
     },
     {
+      "title": "Weight Space Learning",
+      "subtitle": "가중치만 보고 구멍의 모양을 알아낼 수 있을까?",
+      "stage": "train",
+      "summary": "가상 금속판 600개의 형상을 신경망에 기록하고, 뉴런 순서를 바꿔 가며 가중치를 읽는 두 분류기를 비교한다.",
+      "updated": "2026-12-12",
+      "slug": "weight-space-learning",
+      "tags": [
+        "common",
+        "training",
+        "feature"
+      ],
+      "url": "docs/weight-space-learning.html",
+      "local": true,
+      "hasVideo": true
+    },
+    {
       "title": "Weight-Space Programming",
       "subtitle": "LLM이 신경망 가중치를 읽고 고친다",
       "stage": "align",
