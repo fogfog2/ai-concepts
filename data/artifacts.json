@@ -153,6 +153,7 @@
   ],
   "items": [
     {
+      "hasLab": true,
       "title": "UnWSP",
       "subtitle": "단어를 막는 것과 개념을 지우는 것은 다르다",
       "stage": "align",
