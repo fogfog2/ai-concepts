@@ -605,6 +605,21 @@
       "hasVideo": true
     },
     {
+      "title": "물리 정보 신경망 (PINN)",
+      "subtitle": "온도계가 꺼진 뒤에도 온도를 예측할 수 있을까?",
+      "stage": "train",
+      "summary": "열전도 방정식을 학습에 넣는 법을 알아본다. 금속 막대의 온도 기록 18개로 세 모델을 훈련해 열확산율에 따른 오차를 비교한다.",
+      "updated": "2026-12-12",
+      "slug": "physics-informed-neural-networks",
+      "tags": [
+        "common",
+        "training"
+      ],
+      "url": "docs/physics-informed-neural-networks.html",
+      "local": true,
+      "hasVideo": true
+    },
+    {
       "title": "Weight Space Learning",
       "subtitle": "가중치만 보고 구멍의 모양을 알아낼 수 있을까?",
       "stage": "train",
