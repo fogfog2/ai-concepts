@@ -96,3 +96,4 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,[t
 @media(max-width:390px){.brand-mark{width:25px;height:25px}.benchmark-link{font-size:.66rem}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
 .home-sections { display: flex; gap: clamp(.5rem, 2vw, 1.4rem); align-items: center; margin-left: auto; }
+.doc-row .lab-mark{display:inline-block;color:var(--mint);border:1px solid currentColor;border-radius:4px;padding:0 .33rem;font-size:.66rem;vertical-align:.1em;white-space:nowrap}

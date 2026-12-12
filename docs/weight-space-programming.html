@@ -297,6 +297,14 @@ for alpha in [0.0, 0.5, 1.0]:
 <p>가중치를 볼 수 없는 API 전용 모델은 이 방식의 직접 편집 대상이 될 수 없다. 반대로 편집자 역할은 API 모델이 맡고, 대상은 로컬 오픈 가중치 모델로 둘 수 있다. 이 경우 편집자가 실제로 읽은 텐서와 통계의 범위가 한계가 된다. 수십억 개 숫자를 모두 프롬프트로 읽는 방식보다 층별 분석과 국소 가설 검증이 현실적인 출발점이다.</p>
 <div class="note"><b>확인한 범위.</b> 이 페이지는 저자 보고·공개 로그·체크포인트 카드와 관련 논문을 읽어 작성했다. 선형 예제와 비율 계산은 실행 검증했다. 원문의 게임 실험이나 Qwen/Gemma 전체 벤치마크는 재실행하지 않았으며, 일반 모델의 재학습을 대체할 정도의 범용성은 아직 입증된 결과로 취급하지 않는다.</div>
 </section>
+<section>
+<h2><span class="n">06</span>검출과 검색에 옮길 때의 대조 실험</h2>
+<div class="note"><b>적용 가설.</b> 위 Qwen 사례로 YOLO나 ResNet의 성능 향상 폭을 추정할 수 없다. 다음은 효과를 확인하기 위한 실험 설계다.</div>
+<p>동일한 FP32 체크포인트에서 출발한다. 편집자에게 허용한 표본과 순전파 예산을 기록하고, 무수정 모델·임계값 조정·같은 예산의 미세조정·직접 편집을 비교한다. 별도 학습 결과를 결합하는 <a href="task-arithmetic.html">Task Arithmetic</a>과 <a href="model-soups.html">Model Soups</a>도 비교할 수 있다. 부호가 충돌하는 작업은 <a href="model-merging.html">TIES 병합</a>을, 한 학습의 후반부 표본은 <a href="swa.html">SWA</a>를 참고한다.</p>
+<ul><li><strong>YOLO.</strong> 특정 포장재에서 발생하는 오검출을 택한다. 클래스 헤드의 편향 변경이 점수 임계값 이동과 같은 효과인지 PR 곡선으로 확인한다. 전체 AP와 작은 물체 재현율도 측정한다.</li>
+<li><strong>ResNet 임베딩.</strong> 혼동하는 품목 쌍을 선정하고 투영층 변경 전후의 Recall@1과 고정 FMR 재현율을 비교한다. 기존 갤러리 유지와 전체 재추출을 분리해 벡터 호환성을 확인한다.</li></ul>
+<p>수정안을 고르는 데이터와 최종 시험 촬영 세션을 분리한다. 변화가 검증되면 배포용 양자화를 다시 실행하고 타깃 장비에서 같은 지표를 재측정한다. 원본 해시와 편집 차분을 보관해 되돌릴 수 있게 한다.</p>
+</section>
 
   <footer>
     <h2>더 읽을거리</h2>
@@ -310,7 +318,7 @@ for alpha in [0.0, 0.5, 1.0]:
       <li><a href="https://arxiv.org/abs/1609.09106">Ha et al., HyperNetworks</a> — 다른 신경망의 가중치를 생성하는 학습된 모델.</li>
       <li><a href="https://arxiv.org/abs/2301.05062">Lindner et al., Tracr</a> — 프로그램을 Transformer로 컴파일하는 비교 대상.</li>
     </ul>
-    <p class="colophon">AI Concepts Archive · 자동 생성 학습 노트 · 2026-11-06</p>
+    <p class="colophon">AI Concepts Archive · 자동 생성 학습 노트 · 2026-12-12</p>
   </footer>
 
 </div>

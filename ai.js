@@ -1,6 +1,6 @@
 (function () {
   'use strict';
-  var state = {days: [], day: -1, items: [], stages: [], tags: [], domain: null, topics: [], videoOnly: false, query: '', docsReady: false};
+  var state = {days: [], day: -1, items: [], stages: [], tags: [], domain: null, topics: [], videoOnly: false, labsOnly: false, query: '', docsReady: false};
   var $ = function (id) { return document.getElementById(id); };
   var tabs = Array.from(document.querySelectorAll('[role="tab"]'));
   var esc = function (s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;'); };
@@ -23,7 +23,12 @@
     var hash = location.hash.slice(1);
     // The footer's #main link scrolls up without changing the selected panel.
     if (hash === 'main') return;
-    var library = hash === 'library' || hash === 'explore' || hash.indexOf('stage-') === 0;
+    var library = hash === 'labs' || hash === 'library' || hash === 'explore' || hash.indexOf('stage-') === 0;
+    if (hash === 'labs' && state.docsReady && !state.labsOnly) {
+      state.labsOnly = true;
+      renderFilters();
+      renderDocs();
+    }
     activateTab(library ? 'library' : 'news');
     if (library && hash.indexOf('stage-') === 0 && $(hash)) $(hash).scrollIntoView({block: 'start'});
   }
@@ -74,16 +79,16 @@
       return t === exceptTopic || tags.indexOf(t) >= 0;
     });
   }
-  function visibleDocs(videoOnly) {
+  function visibleDocs(videoOnly, labsOnly = state.labsOnly) {
     return state.items.filter(function (d) {
-      return (!videoOnly || d.hasVideo) && matchesTags(d.tags || [], state.domain) &&
+      return (!labsOnly || d.hasLab) && (!videoOnly || d.hasVideo) && matchesTags(d.tags || [], state.domain) &&
         (!state.query || [d.title, d.subtitle, d.summary, d.slug].join(' ').toLocaleLowerCase().indexOf(state.query) >= 0);
     });
   }
   function countWith(id, group) {
     return state.items.filter(function (d) {
       var tags = d.tags || [];
-      return (!state.videoOnly || d.hasVideo) && tags.indexOf(id) >= 0 &&
+      return (!state.labsOnly || d.hasLab) && (!state.videoOnly || d.hasVideo) && tags.indexOf(id) >= 0 &&
         matchesTags(tags, group === 'domain' ? null : state.domain, id);
     }).length;
   }
@@ -96,19 +101,26 @@
     }
     var video = '<div class="frow"><span class="flabel">형식</span><button type="button" id="video-only" class="chip' +
       (state.videoOnly ? ' on' : '') + '" aria-pressed="' + String(state.videoOnly) +
-      '">영상 있음<span class="n" id="video-count">' + visibleDocs(true).length + '</span></button></div>';
+      '">영상 있음<span class="n" id="video-count">' + visibleDocs(true).length + '</span></button>' +
+      '<button type="button" id="labs-only" class="chip' + (state.labsOnly ? ' on' : '') +
+      '" aria-pressed="' + String(state.labsOnly) + '">직접 실험<span class="n" id="lab-count">' +
+      visibleDocs(state.videoOnly, true).length + '</span></button></div>';
     $('filters').innerHTML = video + group('domain', '분야') + group('topic', '주제') +
-      ((state.domain || state.topics.length || state.videoOnly) ? '<button type="button" class="chip clear" id="clear">필터 해제</button>' : '');
+      ((state.domain || state.topics.length || state.videoOnly || state.labsOnly) ? '<button type="button" class="chip clear" id="clear">필터 해제</button>' : '');
   }
   $('filters').addEventListener('click', function (e) {
     var b = e.target.closest('button');
     if (!b) return;
-    if (b.id === 'clear') { state.domain = null; state.topics = []; state.videoOnly = false; }
+    if (b.id === 'clear') { state.domain = null; state.topics = []; state.videoOnly = false; state.labsOnly = false; }
+    else if (b.id === 'labs-only') state.labsOnly = !state.labsOnly;
     else if (b.id === 'video-only') state.videoOnly = !state.videoOnly;
     else if (b.dataset.group === 'domain') state.domain = state.domain === b.dataset.tag ? null : b.dataset.tag;
     else {
       var i = state.topics.indexOf(b.dataset.tag);
       if (i >= 0) state.topics.splice(i, 1); else state.topics.push(b.dataset.tag);
+    }
+    if (b.id === 'labs-only' || b.id === 'clear') {
+      history.replaceState(null, '', state.labsOnly ? '#labs' : '#library');
     }
     var focusId = b.id, focusTag = b.dataset.tag;
     renderFilters();
@@ -123,13 +135,14 @@
       var list = docs.filter(function (d) { return d.stage === s.id; });
       if (!list.length) return '';
       return '<section class="stage-block" id="stage-' + esc(s.id) + '"><h3>' + esc(s.name) + '</h3><div class="doc-list">' + list.map(function (d) {
-        return '<a class="doc-row" href="' + esc(d.url) + '"' + (d.local ? '' : ' target="_blank" rel="noopener noreferrer"') + '><strong>' + esc(d.title) + '</strong><p>' + esc(d.summary || d.subtitle) + '</p></a>';
+        return '<a class="doc-row" href="' + esc(d.url) + '"' + (d.local ? '' : ' target="_blank" rel="noopener noreferrer"') + '><strong>' + esc(d.title) + (d.hasLab ? ' <small class="lab-mark">직접 실험</small>' : '') + '</strong><p>' + esc(d.summary || d.subtitle) + '</p></a>';
       }).join('') + '</div></section>';
     }).join('') : '<p class="empty">일치하는 문서가 없습니다. 검색어나 필터를 줄여보세요.</p>';
   }
   $('doc-search').addEventListener('input', function () {
     state.query = this.value.trim().toLocaleLowerCase();
     if (state.docsReady) {
+      $('lab-count').textContent = visibleDocs(state.videoOnly, true).length;
       $('video-count').textContent = visibleDocs(true).length;
       renderDocs();
     }

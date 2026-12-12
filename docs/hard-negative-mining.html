@@ -1,0 +1,253 @@
+<meta charset="utf-8">
+<title>Hard Negative Mining</title>
+
+<style>
+  /* 목록 페이지와 같은 톤. 문서 자체의 팔레트를 건드리지 않도록
+     currentColor 대신 자체 변수를 쓰고, 라이트/다크 양쪽을 정의한다. */
+  .site-nav {
+    --nav-bg: #f4f4f2; --nav-fg: #4d5654; --nav-line: #d5d7d3; --nav-hi: #0f6f63;
+    position: sticky; top: 0; z-index: 50;
+    display: flex; align-items: center; gap: .55rem;
+    padding: .5rem 1.1rem;
+    font: 500 .74rem/1 ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace;
+    letter-spacing: .06em;
+    background: var(--nav-bg);
+    color: var(--nav-fg);
+    border-bottom: 1px solid var(--nav-line);
+  }
+  @media (prefers-color-scheme: dark) {
+    .site-nav { --nav-bg: #101211; --nav-fg: #9fa9a6; --nav-line: #242927; --nav-hi: #3fc9b4; }
+  }
+  :root[data-theme="dark"] .site-nav { --nav-bg: #101211; --nav-fg: #9fa9a6; --nav-line: #242927; --nav-hi: #3fc9b4; }
+  :root[data-theme="light"] .site-nav { --nav-bg: #f4f4f2; --nav-fg: #4d5654; --nav-line: #d5d7d3; --nav-hi: #0f6f63; }
+  .site-nav a { color: var(--nav-fg); text-decoration: none; }
+  .site-nav a:hover, .site-nav a:focus-visible { color: var(--nav-hi); outline: none; }
+  .site-nav .sep { opacity: .45; }
+  .site-nav .cur { opacity: .7; }
+  @media print { .site-nav { display: none; } }
+</style>
+<nav class="site-nav"><a href="../index.html">← AI CONCEPTS</a><span class="sep">/</span><span class="cur">Hard Negative Mining</span></nav>
+<link rel="stylesheet" href="../docs-nav.css">
+<script src="../docs-nav.js" defer></script>
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<style>
+  :root {
+    --paper: #fafaf7;
+    --panel: #f1f1ed;
+    --ink: #1b2029;
+    --ink-soft: #374251;
+    --ink-faint: #53616a;
+    --rule: #d8ddd9;
+    --rule-strong: #aab3b5;
+    --accent: #24654c;
+    --accent-fill: #e8eeee;
+    --accent-line: #24654c;
+    --muted: #738088;
+    --muted-fill: #dee2e3;
+    --warn: #99361c;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+    --paper: #14171d;
+    --panel: #1e232a;
+    --ink: #f6f5f1;
+    --ink-soft: #cbd2da;
+    --ink-faint: #a9b4bf;
+    --rule: #37414b;
+    --rule-strong: #56646f;
+    --accent: #8ad7b6;
+    --accent-fill: #23313b;
+    --accent-line: #8ad7b6;
+    --muted: #939ca4;
+    --muted-fill: #303844;
+    --warn: #ffb180;
+    }
+  }
+  :root[data-theme="dark"] {
+    --paper: #14171d;
+    --panel: #1e232a;
+    --ink: #f6f5f1;
+    --ink-soft: #cbd2da;
+    --ink-faint: #a9b4bf;
+    --rule: #37414b;
+    --rule-strong: #56646f;
+    --accent: #8ad7b6;
+    --accent-fill: #23313b;
+    --accent-line: #8ad7b6;
+    --muted: #939ca4;
+    --muted-fill: #303844;
+    --warn: #ffb180;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: "Pretendard Variable", Pretendard, "Apple SD Gothic Neo",
+      "Noto Sans KR", "Malgun Gothic", ui-sans-serif, -apple-system, "Segoe UI", Roboto, sans-serif;
+    line-height: 1.75;
+    word-break: keep-all;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .mono, .eyebrow, .spec dt, .spec dd, code, .kicker, figcaption .tag {
+    font-family: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+  }
+
+  a { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: 2px; }
+  a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+  .sheet {
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 3.5rem 1.5rem 5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 2.8rem;
+  }
+
+  .backlink {
+    display: inline-flex; align-items: center; gap: 0.4rem;
+    font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+    font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase;
+    color: var(--ink-faint); text-decoration: none; margin-bottom: -1.6rem;
+  }
+  .backlink:hover { color: var(--accent); }
+
+  .masthead { display: flex; flex-direction: column; gap: 0.85rem; }
+  .eyebrow { margin: 0; font-size: 0.7rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--accent); }
+  h1 { margin: 0; font-size: clamp(2.2rem, 7.5vw, 3.4rem); font-weight: 800; letter-spacing: -0.035em; line-height: 1.0; }
+  .subtitle { margin: 0; font-size: clamp(1rem, 2.6vw, 1.2rem); font-weight: 700; color: var(--ink-soft); letter-spacing: -0.01em; text-wrap: balance; }
+  .dek { margin: 0.2rem 0 0; max-width: 62ch; color: var(--ink-soft); font-size: 1.02rem; }
+
+  .spec { margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr)); border-top: 1px solid var(--rule-strong); border-bottom: 1px solid var(--rule-strong); }
+  .spec > div { padding: 0.85rem 1rem 0.9rem; border-left: 1px solid var(--rule); }
+  .spec > div:first-child { border-left: none; padding-left: 0; }
+  .spec dt { margin: 0 0 0.25rem; font-size: 0.65rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-faint); }
+  .spec dd { margin: 0; font-size: 0.93rem; color: var(--ink); font-variant-numeric: tabular-nums; }
+
+  section { display: flex; flex-direction: column; gap: 1rem; }
+  section > h2 {
+    margin: 0; display: grid; grid-template-columns: 2.1rem 1fr; gap: 0.85rem; align-items: start;
+    font-size: 1.3rem; font-weight: 800; letter-spacing: -0.02em; line-height: 1.35; text-wrap: balance;
+  }
+  section > h2 .n {
+    font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+    font-size: 0.78rem; font-weight: 500; color: var(--accent);
+    border: 1px solid var(--rule-strong); border-radius: 2px;
+    text-align: center; line-height: 1.55rem; height: 1.7rem; margin-top: 0.2rem;
+    font-variant-numeric: tabular-nums;
+  }
+  section p { margin: 0; max-width: 66ch; }
+  section ul { margin: 0; padding-left: 1.15rem; max-width: 66ch; display: flex; flex-direction: column; gap: 0.55rem; }
+  section li::marker { color: var(--accent); }
+
+  strong { font-weight: 700; }
+  em { font-style: normal; color: var(--accent); font-weight: 600; }
+  code { font-size: 0.87em; background: var(--panel); border: 1px solid var(--rule); border-radius: 3px; padding: 0.05em 0.35em; white-space: nowrap; }
+
+  .eq {
+    background: var(--panel); border: 1px solid var(--rule); border-left: 3px solid var(--accent-line);
+    padding: 1rem 1.1rem; overflow-x: auto;
+    font-family: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 0.98rem; white-space: nowrap;
+  }
+  .eq .cap { display: block; font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-faint); margin-bottom: 0.5rem; white-space: normal; }
+  .eq .line + .line { margin-top: 0.45rem; }
+
+  figure { margin: 0.4rem 0; background: var(--panel); border: 1px solid var(--rule); }
+  .plate { overflow-x: auto; padding: 1.2rem 1rem 0.5rem; }
+  .plate svg { display: block; min-width: 620px; width: 100%; height: auto; }
+  figcaption { border-top: 1px solid var(--rule); padding: 0.7rem 1rem 0.8rem; font-size: 0.84rem; color: var(--ink-soft); line-height: 1.6; }
+  figcaption .tag { color: var(--accent); font-size: 0.67rem; letter-spacing: 0.12em; text-transform: uppercase; margin-right: 0.5rem; }
+
+  .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 0; border: 1px solid var(--rule); background: var(--panel); }
+  .pair > div { padding: 0.95rem 1.05rem 1.05rem; }
+  .pair > div + div { border-left: 1px solid var(--rule); }
+  .pair .kicker { display: block; font-size: 0.66rem; letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 0.45rem; }
+  .pair .fast .kicker { color: var(--accent); }
+  .pair .slow .kicker { color: var(--muted); }
+  .pair .fast { border-top: 2px solid var(--accent-line); }
+  .pair .slow { border-top: 2px solid var(--muted); }
+  .pair p { margin: 0; font-size: 0.9rem; color: var(--ink-soft); }
+  .pair .slow p { color: var(--ink-faint); }
+
+  .note { border: 1px solid var(--rule); border-top: 2px solid var(--accent-line); background: var(--panel); padding: 1rem 1.1rem; font-size: 0.93rem; color: var(--ink-soft); max-width: 66ch; }
+  .note b { color: var(--ink); }
+
+  table.data { border-collapse: collapse; font-size: 0.88rem; min-width: 30rem; }
+  .scroller { overflow-x: auto; border: 1px solid var(--rule); background: var(--panel); }
+  table.data th, table.data td { text-align: left; padding: 0.6rem 0.9rem; border-bottom: 1px solid var(--rule); }
+  table.data th { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: 0.66rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-faint); font-weight: 500; }
+  table.data td { color: var(--ink-soft); font-variant-numeric: tabular-nums; }
+  table.data tr:last-child td { border-bottom: none; }
+  table.data td.hi { color: var(--accent); font-weight: 700; }
+
+  footer { border-top: 1px solid var(--rule-strong); padding-top: 1.4rem; display: flex; flex-direction: column; gap: 0.9rem; font-size: 0.88rem; color: var(--ink-soft); }
+  footer h2 { margin: 0; font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: 0.7rem; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-faint); }
+  footer ul { margin: 0; padding-left: 1.15rem; display: flex; flex-direction: column; gap: 0.45rem; }
+  .colophon { color: var(--ink-faint); font-size: 0.8rem; border-top: 1px solid var(--rule); padding-top: 0.9rem; }
+
+  @media (max-width: 560px) {
+    .pair { grid-template-columns: 1fr; }
+    .pair > div + div { border-left: none; }
+    .spec > div { border-left: none; padding-left: 0; }
+  }
+  @media (prefers-reduced-motion: reduce) { * { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; } }
+</style>
+
+<div class="sheet">
+
+  <a class="backlink" href="../index.html">&larr; AI Concepts Archive</a>
+
+  <header class="masthead">
+    <p class="eyebrow">AI Concepts · 실무 노트</p>
+    <h1>Hard Negative Mining</h1>
+    <p class="subtitle">가장 비슷한 오답이 언제 학습에 도움이 될까?</p>
+    <p class="dek">배치 속 가까운 오답을 찾고, 너무 쉬운 쌍과 의심스러운 라벨을 구분한다. 검증 세트로 혼동 개선과 전체 성능을 함께 측정한다.</p>
+  </header>
+
+  <dl class="spec">
+    <div><dt>적용 시점</dt><dd>임베딩 학습 · 배치 구성</dd></div>
+    <div><dt>예제</dt><dd>Python 3 · 표준 문법</dd></div>
+    <div><dt>근거</dt><dd>원문과 가상 계산 구분</dd></div>
+  </dl>
+
+<section><h2><span class="n">01</span>문제가 생기는 순간</h2><p>투명 용기에 든 오이와 애호박을 구분해야 하는데 배치에는 음료수만 잔뜩 있다면 대부분의 음성 쌍이 이미 멀다. 손실에 기여할 만한 오답을 배치 안에서 골라 학습 신호를 만든다.</p></section>
+<section><h2><span class="n">02</span>계산 원리</h2><p>기준 샘플 a와 같은 정체성의 p, 다른 정체성의 n을 고른다. 거리가 작을수록 가깝다. d(a,n)이 d(a,p)보다 작으면 hard, 그보다 크면서 마진 안에 들면 semi-hard다. Batch-hard는 기준마다 가장 먼 양성과 가장 가까운 음성을 고른다. 자기 자신은 양성에서 제외한다.</p><div class="eq"><span class="cap">핵심 식</span>L = max(0, d(a,p) − d(a,n) + m)</div></section>
+<section><h2><span class="n">03</span>숫자로 확인하기</h2><p>제곱 유클리드 거리로 양성이 0.30, 마진이 0.20이다. 음성 거리가 0.18이면 손실은 0.32, 0.42이면 0.08, 0.85이면 0이다. 가운데 사례가 semi-hard다. 거리 함수를 바꾸면 같은 마진의 의미도 달라진다.</p><figure><svg viewBox="0 0 480 126" role="img" aria-label="삼중항 손실 · Hard:0.32, Semi-hard:0.08, Easy:0" style="width:100%;display:block">
+    <g fill="var(--ink)" font-size="15"><g transform="translate(0 6)">
+          <text x="8" y="21">Hard</text>
+          <rect x="142" y="7" width="268" height="16" rx="3" fill="var(--rule)"/>
+          <rect x="142" y="7" width="268.00" height="16" rx="3" fill="var(--accent)"/>
+          <text x="470" y="21" text-anchor="end">0.32</text></g><g transform="translate(0 44)">
+          <text x="8" y="21">Semi-hard</text>
+          <rect x="142" y="7" width="268" height="16" rx="3" fill="var(--rule)"/>
+          <rect x="142" y="7" width="67.00" height="16" rx="3" fill="var(--accent)"/>
+          <text x="470" y="21" text-anchor="end">0.08</text></g><g transform="translate(0 82)">
+          <text x="8" y="21">Easy</text>
+          <rect x="142" y="7" width="268" height="16" rx="3" fill="var(--rule)"/>
+          <rect x="142" y="7" width="0.00" height="16" rx="3" fill="var(--accent)"/>
+          <text x="470" y="21" text-anchor="end">0</text></g></g></svg>
+    <figcaption>설명용 예제 · 삼중항 손실 · 막대는 0에서 시작한다.</figcaption></figure><details open><summary>Python 3으로 계산 확인</summary><pre class="eq" style="white-space:pre-wrap;overflow-wrap:anywhere">positive, margin = .30, .20
+negatives = [.18, .42, .85]
+loss = [max(0, positive - n + margin) for n in negatives]
+assert [round(x, 2) for x in loss] == [.32, .08, 0]</pre></details></section>
+<section><h2><span class="n">04</span>실험 설계와 실패 조건</h2><p>예컨대 16개 품목을 4장씩 뽑으면 배치 64장에서 기준 하나당 양성 3개와 음성 60개가 생긴다. 촬영 세션을 섞고 동일 영상을 복사한 프레임은 제거한다. 무작위·semi-hard·batch-hard를 같은 배치 예산에서 비교한다. 혼동 품목의 Recall@1과 전체 FMR을 함께 기록한다.</p><div class="note"><b>주의할 점</b> 가장 가까운 음성은 라벨 오류일 수 있다. 포장 단위와 개별 상품을 같은 것으로 볼지 먼저 결정한다. 반복해서 뽑히는 상위 음성 쌍을 사람이 확인한다. 모든 음성을 쓰는 지도 대조학습에서는 온도가 어려운 음성에 주어지는 비중에도 영향을 준다.</div></section>
+<section><h2><span class="n">05</span>연구 결과의 해석</h2><p>FaceNet은 온라인 삼중항 선택을, Hermans 등은 배치 내부에서 어려운 쌍을 고르는 전략을 다룬다. 논문 간 수치를 비교하기 전에 백본, 분할, 거리 정의와 평가 프로토콜부터 맞춘다.</p><p>이어서 읽기 · <a href="metric-learning.html">메트릭 러닝</a> · <a href="similarity-threshold.html">유사도 임계값</a> · <a href="open-set-ood.html">Open-set Recognition과 OOD</a></p></section>
+
+  <footer>
+    <h2>더 읽을거리</h2>
+    <ul>
+      <li><a href="https://arxiv.org/abs/1503.03832">FaceNet</a></li>
+      <li><a href="https://arxiv.org/abs/1703.07737">In Defense of the Triplet Loss for Person Re-Identification</a></li>
+      <li><a href="https://arxiv.org/abs/2004.11362">Supervised Contrastive Learning</a></li>
+      <li><a href="https://arxiv.org/abs/2003.08505">A Metric Learning Reality Check</a></li>
+      <li><a href="https://arxiv.org/abs/1801.07698">ArcFace</a></li>
+    </ul>
+    <p class="colophon">AI Concepts Archive · 자동 생성 학습 노트 · 2026-12-12</p>
+  </footer>
+
+</div>

@@ -403,13 +403,9 @@
       수십 개의 대표 사례만 있어도 공개 순위표보다 훨씬 많은 것을 알려준다.
     </p>
     <div class="note">
-      <b>지표를 고르는 일이 곧 개선 방향을 고르는 일이다.</b>
-      <a href="object-tracking.html">다중 객체 추적</a>이 알기 쉬운 사례다 —
-      오래 쓰인 MOTA 는 검출 오류와 정체성 오류를 한 분수에 더해서,
-      정체성 실패가 몇 배로 늘어도 점수가 거의 안 움직인다.
-      그래서 MOTA 만 보면 <em>검출만 잘하는 추적기</em>가 이긴다.
-      뒤에 나온 HOTA 는 둘을 <strong>따로 재서 기하평균으로 합쳐</strong> 이 편향을 없앴다.
-      <em>총점보다 분해가 유용하다</em>는 것이 여기서 얻은 교훈이다.
+      <b>종합 점수를 분해해서 본다.</b> <a href="object-tracking.html">다중 객체 추적</a>에서 MOTA는 누락, 오검출, ID 전환을 합산해 정답 검출 수로 나눈 값을 1에서 뺀다.
+      ID 전환이 드문 데이터에서는 연결 품질이 크게 달라져도 총점 차이가 작을 수 있다.
+      <a href="https://arxiv.org/abs/2009.07736">HOTA</a>는 매칭 임계값별로 검출과 연결 정확도의 기하평균을 구한 뒤 여러 임계값에서 평균한다. DetA와 AssA를 함께 보면 어느 단계가 달라졌는지 알 수 있다.
     </div>
     <p>
       마지막으로 짚을 것은 <strong>무엇이 측정되지 않는가</strong>다.
@@ -418,6 +414,16 @@
       실제 서비스에서 문제가 되는 것은 오히려 이쪽인 경우가 많다.
       <em>순위표에 없는 축을 스스로 정의하는 것</em>이 평가 설계의 실질이다.
     </p>
+  </section>
+  <section>
+    <h2><span class="n">06</span>추론 예산을 올린 효과를 분리하려면</h2>
+    <p><a href="../benchmarks.html">모델별 벤치마크 그래프</a>에서 먼저 같은 모델의 effort를 바꿔 본다. 제조사별 low와 high는 상대 설정이다. 같은 이름이어도 토큰 수와 실제 계산량이 다를 수 있다.</p>
+    <p>문제 버전, 채점기, 도구 권한, 실행 환경, 시간 제한, 재시도 횟수를 고정한다. 한 번의 정답률인 pass@1과 여러 시도 중 한 번이라도 성공할 확률인 pass@k를 섞지 않는다. 제한 시간 초과도 전체 시도에 포함한다.</p>
+    <div class="eq"><span class="cap">설명용 예제 · 같은 100문제, 각 1회</span>
+    <div class="line">A: 70개 성공 / 총 $10 → 성공당 $0.143</div>
+    <div class="line">B: 75개 성공 / 총 $20 → 성공당 $0.267</div>
+    <div class="line">추가 성공 1건당 비용 = ($20 − $10) / 5 = $2</div></div>
+    <p>점수 차이는 5%p다. 어떤 문제에서 승패가 바뀌었는지 쌍별로 비교하고 반복 실행의 변동 폭과 p95 지연도 함께 본다. 비용에는 청구된 추론 토큰과 도구 비용을 포함한다. 미공개 비용은 빈칸으로 남긴다.</p>
   </section>
 
   <footer>
@@ -430,7 +436,7 @@
       <li>Dubois et al., <em>Length-Controlled AlpacaEval</em> (arXiv:2404.04475) — 길이 편향을 통제한 승률.</li>
       <li>Liang et al., <em>Holistic Evaluation of Language Models</em> (arXiv:2211.09110) — 정확도 외의 축을 함께 재는 시도.</li>
     </ul>
-    <p class="colophon">AI Concepts Archive · 자동 생성 학습 노트 · 2026-08-10</p>
+    <p class="colophon">AI Concepts Archive · 자동 생성 학습 노트 · 2026-12-12</p>
   </footer>
 
 </div>

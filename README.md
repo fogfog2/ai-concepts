@@ -1,17 +1,15 @@
 # AI Concepts
 
-AI 기술 문서를 **파이프라인 → 개념 지도 → 본문** 순서로 탐색하는 정적 사이트입니다.
+[기술정보](https://fogfog2.github.io/ai-concepts/#library)에서 주제·태그·영상 여부로 문서를 찾습니다. [직접 실험](https://fogfog2.github.io/ai-concepts/#labs)에서는 계산기나 실험 데이터가 있는 문서만 볼 수 있습니다.
 
-👉 [사이트 보기](https://fogfog2.github.io/ai-concepts/)
-
-현재 문서 86편, 9단계입니다. 첫 화면의 단계 카드를 누르면 두 번째 화면에 해당 단계의 주요 갈래와 연결된 문서가 나타납니다. 아키텍처 단계는 Transformer·CNN·상태 공간 모델 등으로 나뉘며 LLM / Vision / 공통 관점으로 좁혀 볼 수 있습니다. 검색과 태그 필터로 전체 문서를 바로 찾을 수도 있습니다.
+2026-12-12 검토본은 9단계 111편입니다. 현재 편수는 [카탈로그](data/artifacts.json)에서 집계해 기술정보 화면에 표시합니다.
 
 ## 콘텐츠
 
-- **오늘의 추천:** `data/recommendation.json`의 날짜·문서·선정 이유를 표시합니다.
-- **AI 소식:** `data/news.json`에서 마지막 게시일을 명시하고, 원문으로 연결합니다.
-- **Claude × Codex 비교:** [benchmarks.html](benchmarks.html)에서 Astra·Sol(6.1 포함)·Luna와 Fable·Opus·Sonnet의 low·medium·high·xhigh·max 결과를 비교합니다. 10개 벤치마크 선택, effort 곡선·점수/비용 표, 두 설정의 직접 비교를 제공합니다. AA의 공통 API 평가와 과거 제품 하네스 기록을 구분하고, 미공개·fallback·확인 날짜를 표시합니다. 데이터 원본과 갱신·검증기는 `ai-daily-routine`에서 관리합니다.
-- **기술 문서:** 각 문서에 목차와 이전·다음 탐색 링크가 있습니다.
+- [AI 소식](index.html)에서 게시 날짜와 출처를 확인합니다.
+- [모델 벤치마크](benchmarks.html)에서 공개 점수와 추론 설정, 비용을 비교합니다.
+- 문서의 입문·실무·심화 버튼은 같은 본문에서 추천하는 절로 안내합니다. 심화에서 참고문헌으로 이동할 수 있습니다.
+- [유사도](docs/similarity-threshold.html#lab), [양자화](docs/ondevice-quantization.html#lab), [NMS](docs/nms.html#lab), [LoRA](docs/lora.html#lab), [Attention](docs/transformer.html#lab), [증류](docs/knowledge-distillation.html#lab), [PCA](docs/principal-component-analysis.html#lab), [모델 병합](docs/model-merging.html#lab) 실험은 브라우저에서 계산합니다.
 
 ## 구조
 
@@ -23,7 +21,7 @@ data/artifacts.json                      문서 목록
 data/news.json                           최근 소식
 data/recommendation.json                 오늘의 추천
 data/benchmarks.json                     공개 평가 결과
-docs/<slug>.html                         기술 문서 86편
+docs/<slug>.html                         기술 문서
 ```
 
 데이터 파일과 기술 문서는 [ai-daily-routine](https://github.com/fogfog2/ai-daily-routine)의 카탈로그·생성기·뉴스 아카이브에서 만들어집니다. 다음 동기화에서 덮어써지므로 생성된 JSON이나 HTML은 직접 편집하지 않습니다. UI 파일은 이 저장소에서 관리합니다.

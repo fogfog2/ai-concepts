@@ -244,6 +244,7 @@
       "hasVideo": true
     },
     {
+      "hasLab": true,
       "title": "Transformer",
       "subtitle": "모든 단어가 서로를 바라보다",
       "stage": "arch",
@@ -373,7 +374,7 @@
       "subtitle": "휴대폰에서 도는 신경망",
       "stage": "arch",
       "summary": "공간과 채널을 분리해 8~9배를 아끼는 법, 그리고 FLOPs 를 줄여도 안 빨라지는 이유.",
-      "updated": "2026-08-11",
+      "updated": "2026-12-12",
       "slug": "efficient-backbone",
       "tags": [
         "vision",
@@ -498,7 +499,7 @@
       "subtitle": "같은 것은 가깝게, 다른 것은 멀게",
       "stage": "train",
       "summary": "클래스가 정해지지 않은 세계에서 거리 자체를 학습한다. 삼중항에서 각도 마진까지.",
-      "updated": "2026-08-11",
+      "updated": "2026-12-12",
       "slug": "metric-learning",
       "tags": [
         "vision",
@@ -513,8 +514,8 @@
       "title": "DINO 와 자기증류",
       "subtitle": "라벨 없이 배운 시각 특징",
       "stage": "train",
-      "summary": "교사가 학생의 과거 평균인데도 붕괴하지 않는 이유. 센터링과 샤프닝의 균형에서 DINOv3까지.",
-      "updated": "2026-08-12",
+      "summary": "교사가 학생의 과거 평균인데도 붕괴하지 않는 이유. 센터링과 샤프닝, DINOv3, 임베딩 검색과 경량화 실험.",
+      "updated": "2026-12-12",
       "slug": "dino-self-distillation",
       "tags": [
         "vision",
@@ -605,6 +606,7 @@
       "hasVideo": true
     },
     {
+      "hasLab": true,
       "title": "칼만 필터",
       "subtitle": "위치 센서가 흔들릴 때 어디까지 믿을까?",
       "stage": "train",
@@ -620,6 +622,7 @@
       "hasVideo": true
     },
     {
+      "hasLab": true,
       "title": "가우시안 과정 회귀",
       "subtitle": "금속판에서 다시 측정할 곳을 어떻게 고를까?",
       "stage": "train",
@@ -635,6 +638,7 @@
       "hasVideo": true
     },
     {
+      "hasLab": true,
       "title": "푸리에 특징",
       "subtitle": "신경망이 놓친 미세한 가공 무늬를 되찾을 수 있을까?",
       "stage": "train",
@@ -650,6 +654,7 @@
       "hasVideo": true
     },
     {
+      "hasLab": true,
       "title": "주성분 분석 (PCA)",
       "subtitle": "보의 흔들림을 숫자 두 개로 기록할 수 있을까?",
       "stage": "train",
@@ -665,6 +670,7 @@
       "hasVideo": true
     },
     {
+      "hasLab": true,
       "title": "K-평균 군집화",
       "subtitle": "모터의 운전 조건을 이름표 없이 구분할 수 있을까?",
       "stage": "train",
@@ -680,6 +686,7 @@
       "hasVideo": true
     },
     {
+      "hasLab": true,
       "title": "랜덤 포레스트 회귀",
       "subtitle": "모터의 회전수만 알면 소비 전력을 예측할 수 있을까?",
       "stage": "train",
@@ -695,6 +702,7 @@
       "hasVideo": true
     },
     {
+      "hasLab": true,
       "title": "아이솔레이션 포레스트",
       "subtitle": "회전수도 전류도 평범한데 왜 이상할까?",
       "stage": "train",
@@ -710,6 +718,7 @@
       "hasVideo": true
     },
     {
+      "hasLab": true,
       "title": "신경 미분방정식",
       "subtitle": "같은 신경망인데 진동이 왜 더 커질까?",
       "stage": "train",
@@ -725,6 +734,7 @@
       "hasVideo": true
     },
     {
+      "hasLab": true,
       "title": "딥오넷 (DeepONet)",
       "subtitle": "하중이 달라질 때 보의 처짐을 어떻게 예측할까?",
       "stage": "train",
@@ -740,6 +750,7 @@
       "hasVideo": true
     },
     {
+      "hasLab": true,
       "title": "컨포멀 예측",
       "subtitle": "90% 예측 구간에 왜 85%만 들어왔을까?",
       "stage": "train",
@@ -755,6 +766,7 @@
       "hasVideo": true
     },
     {
+      "hasLab": true,
       "title": "물리 정보 신경망 (PINN)",
       "subtitle": "온도계가 꺼진 뒤에도 온도를 예측할 수 있을까?",
       "stage": "train",
@@ -770,6 +782,7 @@
       "hasVideo": true
     },
     {
+      "hasLab": true,
       "title": "Weight Space Learning",
       "subtitle": "가중치만 보고 구멍의 모양을 알아낼 수 있을까?",
       "stage": "train",
@@ -786,11 +799,57 @@
       "hasVideo": true
     },
     {
+      "title": "가중치 지수이동평균 · EMA",
+      "subtitle": "마지막 스텝의 흔들림을 얼마나 남길까?",
+      "stage": "train",
+      "summary": "최근 가중치에 더 큰 비중을 주는 별도 모델을 유지한다. 갱신 주기와 감쇠율이 기억하는 시간을 직접 계산한다.",
+      "updated": "2026-12-12",
+      "slug": "ema-weights",
+      "tags": [
+        "common",
+        "training"
+      ],
+      "url": "docs/ema-weights.html",
+      "local": true,
+      "hasVideo": false
+    },
+    {
+      "title": "확률적 가중치 평균 · SWA",
+      "subtitle": "한 번의 학습에서 어느 시점을 모을까?",
+      "stage": "train",
+      "summary": "학습 후반의 여러 지점을 균등하게 평균한다. 저장 시점과 BatchNorm 재추정에 따라 달라지는 결과를 확인한다.",
+      "updated": "2026-12-12",
+      "slug": "swa",
+      "tags": [
+        "common",
+        "training"
+      ],
+      "url": "docs/swa.html",
+      "local": true,
+      "hasVideo": false
+    },
+    {
+      "title": "Hard Negative Mining",
+      "subtitle": "가장 비슷한 오답이 언제 학습에 도움이 될까?",
+      "stage": "train",
+      "summary": "배치 속 가까운 오답을 찾고, 너무 쉬운 쌍과 의심스러운 라벨을 구분한다. 검증 세트로 혼동 개선과 전체 성능을 함께 측정한다.",
+      "updated": "2026-12-12",
+      "slug": "hard-negative-mining",
+      "tags": [
+        "vision",
+        "feature",
+        "training"
+      ],
+      "url": "docs/hard-negative-mining.html",
+      "local": true,
+      "hasVideo": false
+    },
+    {
       "title": "Weight-Space Programming",
       "subtitle": "LLM이 신경망 가중치를 읽고 고친다",
       "stage": "align",
-      "summary": "직접 가중치 편집의 원리, Qwen 반복 억제 사례와 평가 한계, 선형 예제.",
-      "updated": "2026-11-06",
+      "summary": "직접 가중치 편집의 원리, Qwen 반복 억제 사례와 평가 한계, 선형 예제와 비전 모델 대조 실험 설계.",
+      "updated": "2026-12-12",
       "slug": "weight-space-programming",
       "tags": [
         "common",
@@ -803,11 +862,12 @@
       "hasVideo": false
     },
     {
+      "hasLab": true,
       "title": "LoRA",
       "subtitle": "얼린 가중치 옆에 샛길을 내다",
       "stage": "align",
-      "summary": "ΔW를 저랭크로 쪼개 학습 파라미터를 0.06%로 줄이는 법.",
-      "updated": "2026-08-07",
+      "summary": "4,096 × 4,096 행렬에서 랭크 8의 학습 비율 0.39%를 계산하고 병합 비용을 구분한다.",
+      "updated": "2026-12-12",
       "slug": "lora",
       "tags": [
         "common",
@@ -912,6 +972,55 @@
       "hasVideo": false
     },
     {
+      "title": "Model Soups",
+      "subtitle": "여러 번의 미세조정 결과를 한 모델에 담을 수 있을까?",
+      "stage": "align",
+      "summary": "같은 초기 모델에서 출발한 후보를 균등 평균하거나 검증 성능에 따라 선별한다. 추론 한 번으로 얻는 결과와 앙상블의 차이를 살펴본다.",
+      "updated": "2026-12-12",
+      "slug": "model-soups",
+      "tags": [
+        "common",
+        "training",
+        "efficiency"
+      ],
+      "url": "docs/model-soups.html",
+      "local": true,
+      "hasVideo": false
+    },
+    {
+      "title": "Task Arithmetic",
+      "subtitle": "두 작업의 변화량을 더할 때 기준점은 어디인가?",
+      "stage": "align",
+      "summary": "공통 기반 가중치를 빼서 작업별 차분을 만들고 덧셈과 감산을 비교한다. 계수에 따라 평균과 같아지는 조건을 계산한다.",
+      "updated": "2026-12-12",
+      "slug": "task-arithmetic",
+      "tags": [
+        "common",
+        "alignment",
+        "training"
+      ],
+      "url": "docs/task-arithmetic.html",
+      "local": true,
+      "hasVideo": false
+    },
+    {
+      "hasLab": true,
+      "title": "Model Merging · TIES",
+      "subtitle": "서로 반대로 움직인 가중치를 어떻게 합칠까?",
+      "stage": "align",
+      "summary": "작업 벡터의 작은 변화와 부호 충돌을 분리한다. TIES의 정리·부호 선택·선택 평균을 세 좌표로 계산한다.",
+      "updated": "2026-12-12",
+      "slug": "model-merging",
+      "tags": [
+        "common",
+        "alignment",
+        "efficiency"
+      ],
+      "url": "docs/model-merging.html",
+      "local": true,
+      "hasVideo": false
+    },
+    {
       "title": "FlashAttention",
       "subtitle": "어텐션을 메모리 계층에 맞춰 다시 쓰다",
       "stage": "infer",
@@ -975,6 +1084,7 @@
       "hasVideo": false
     },
     {
+      "hasLab": true,
       "title": "Quantization",
       "subtitle": "정밀도를 깎아 모델을 옮기다",
       "stage": "infer",
@@ -991,11 +1101,12 @@
       "hasVideo": true
     },
     {
+      "hasLab": true,
       "title": "온디바이스 양자화",
       "subtitle": "INT8 로 실제 굴리기",
       "stage": "infer",
-      "summary": "가중치만이 아니라 활성값까지. per-channel 이 필요한 이유를 단계 수로 보인다.",
-      "updated": "2026-08-11",
+      "summary": "W8A8 정수 내적과 채널별 스케일, INT32 편향 범위 및 실제 장비의 실행 경로를 확인한다.",
+      "updated": "2026-12-12",
       "slug": "ondevice-quantization",
       "tags": [
         "vision",
@@ -1010,8 +1121,8 @@
       "title": "캘리브레이션",
       "subtitle": "보지 못한 입력의 범위를 정하기",
       "stage": "infer",
-      "summary": "활성값 범위를 몇백 장으로 추정한다. 최댓값을 쓸 것인가 잘라낼 것인가.",
-      "updated": "2026-08-11",
+      "summary": "활성값 범위 추정과 보정 데이터 규모별 수렴 실험.",
+      "updated": "2026-12-12",
       "slug": "calibration",
       "tags": [
         "vision",
@@ -1039,6 +1150,7 @@
       "hasVideo": true
     },
     {
+      "hasLab": true,
       "title": "Knowledge Distillation",
       "subtitle": "큰 모델의 판단을 옮겨 담다",
       "stage": "infer",
@@ -1071,6 +1183,54 @@
       "hasVideo": true
     },
     {
+      "title": "Roofline 모델과 메모리 대역폭",
+      "subtitle": "연산량을 절반으로 줄여도 지연이 그대로인 이유",
+      "stage": "infer",
+      "summary": "연산량과 이동 바이트를 나눠 병목을 추정한다. 가속기의 처리량 상한과 실행 시간 하한을 실제 프로파일과 비교한다.",
+      "updated": "2026-12-12",
+      "slug": "roofline",
+      "tags": [
+        "common",
+        "on-device",
+        "efficiency"
+      ],
+      "url": "docs/roofline.html",
+      "local": true,
+      "hasVideo": false
+    },
+    {
+      "title": "Structural Re-parameterization",
+      "subtitle": "학습용 세 갈래를 배포용 합성곱 하나로 바꾸기",
+      "stage": "infer",
+      "summary": "RepVGG의 Conv–BN 접기와 병렬 커널 덧셈을 직접 계산한다. 변환 후 출력 일치와 정수 양자화 오차를 따로 점검한다.",
+      "updated": "2026-12-12",
+      "slug": "structural-reparameterization",
+      "tags": [
+        "vision",
+        "on-device",
+        "arch"
+      ],
+      "url": "docs/structural-reparameterization.html",
+      "local": true,
+      "hasVideo": false
+    },
+    {
+      "title": "양자화 오차 분석과 혼합 정밀도",
+      "subtitle": "한 층만 FP16으로 복구한다면 어디를 고를까?",
+      "stage": "infer",
+      "summary": "출력 오차가 큰 층과 최종 정확도에 민감한 층을 구분한다. 한 층씩 복구한 결과와 실행 지연을 함께 비교한다.",
+      "updated": "2026-12-12",
+      "slug": "quantization-error",
+      "tags": [
+        "vision",
+        "on-device",
+        "efficiency"
+      ],
+      "url": "docs/quantization-error.html",
+      "local": true,
+      "hasVideo": false
+    },
+    {
       "title": "분산 학습 — DP·TP·PP",
       "subtitle": "한 장에 담기지 않을 때",
       "stage": "infra",
@@ -1091,7 +1251,7 @@
       "subtitle": "모델보다 오래 걸리는 일",
       "stage": "infra",
       "summary": "수집·라벨링·검수는 일방향이 아니라 순환이다. 라벨 불일치를 활용하는 법.",
-      "updated": "2026-08-11",
+      "updated": "2026-12-12",
       "slug": "data-pipeline",
       "tags": [
         "common",
@@ -1310,7 +1470,7 @@
       "subtitle": "모델과 기기 사이",
       "stage": "apply",
       "summary": "연산자 지원이 모델을 정한다. 그래프 분할과 전처리 불일치, 그리고 발열.",
-      "updated": "2026-08-11",
+      "updated": "2026-12-12",
       "slug": "mobile-runtime",
       "tags": [
         "vision",
@@ -1341,8 +1501,8 @@
       "title": "평가와 벤치마크",
       "subtitle": "무엇을 재고 있는가",
       "stage": "eval",
-      "summary": "점수가 오르는 것과 능력이 오르는 것의 차이. 오염과 포화, 그리고 대안.",
-      "updated": "2026-08-10",
+      "summary": "데이터 오염과 포화, 추론 예산과 성공당 비용을 비교하는 법.",
+      "updated": "2026-12-12",
       "slug": "evaluation-benchmarks",
       "tags": [
         "common",
@@ -1353,11 +1513,12 @@
       "hasVideo": false
     },
     {
+      "hasLab": true,
       "title": "유사도 임계값",
       "subtitle": "어디서 자를 것인가",
       "stage": "eval",
-      "summary": "두 분포는 반드시 겹친다. 규모가 커지면 같은 임계값이 무너지는 이유까지.",
-      "updated": "2026-08-11",
+      "summary": "FMR과 정밀도의 분모, 1:N 검색의 기대 오수락 건수와 FPIR을 계산한다.",
+      "updated": "2026-12-12",
       "slug": "similarity-threshold",
       "tags": [
         "vision",
@@ -1445,6 +1606,22 @@
       "url": "docs/interpretability.html",
       "local": true,
       "hasVideo": true
+    },
+    {
+      "title": "Open-set Recognition과 OOD",
+      "subtitle": "처음 보는 물체와 낯선 촬영 조건을 구분할 수 있을까?",
+      "stage": "eval",
+      "summary": "미등록 클래스 거부와 입력 분포 변화 탐지를 분리한다. 알려진 물체를 얼마나 유지하면서 미지 입력을 거르는지 측정한다.",
+      "updated": "2026-12-12",
+      "slug": "open-set-ood",
+      "tags": [
+        "vision",
+        "feature",
+        "safety"
+      ],
+      "url": "docs/open-set-ood.html",
+      "local": true,
+      "hasVideo": false
     },
     {
       "title": "① Object Detection 계보",
@@ -1686,6 +1863,7 @@
       "hasVideo": true
     },
     {
+      "hasLab": true,
       "title": "NMS",
       "subtitle": "중복 상자를 걷어내는 마지막 수작업",
       "stage": "detect",
@@ -1705,8 +1883,8 @@
       "title": "＋ YOLOv5 (심화)",
       "subtitle": "격자 위에 앵커를 놓다",
       "stage": "detect",
-      "summary": "앵커 디코딩 공식, 이웃 칸까지 쓰는 정적 라벨 할당, 그리고 모델 스케일링.",
-      "updated": "2026-08-06",
+      "summary": "기존 v7.0의 앵커 디코딩과 라벨 할당을 살펴보고 YOLOv5u의 출력 후보 수와 비교한다.",
+      "updated": "2026-12-12",
       "slug": "yolov5",
       "tags": [
         "vision",

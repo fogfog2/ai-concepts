@@ -1,0 +1,257 @@
+<meta charset="utf-8">
+<title>가중치 지수이동평균 · EMA</title>
+
+<style>
+  /* 목록 페이지와 같은 톤. 문서 자체의 팔레트를 건드리지 않도록
+     currentColor 대신 자체 변수를 쓰고, 라이트/다크 양쪽을 정의한다. */
+  .site-nav {
+    --nav-bg: #f4f4f2; --nav-fg: #4d5654; --nav-line: #d5d7d3; --nav-hi: #0f6f63;
+    position: sticky; top: 0; z-index: 50;
+    display: flex; align-items: center; gap: .55rem;
+    padding: .5rem 1.1rem;
+    font: 500 .74rem/1 ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace;
+    letter-spacing: .06em;
+    background: var(--nav-bg);
+    color: var(--nav-fg);
+    border-bottom: 1px solid var(--nav-line);
+  }
+  @media (prefers-color-scheme: dark) {
+    .site-nav { --nav-bg: #101211; --nav-fg: #9fa9a6; --nav-line: #242927; --nav-hi: #3fc9b4; }
+  }
+  :root[data-theme="dark"] .site-nav { --nav-bg: #101211; --nav-fg: #9fa9a6; --nav-line: #242927; --nav-hi: #3fc9b4; }
+  :root[data-theme="light"] .site-nav { --nav-bg: #f4f4f2; --nav-fg: #4d5654; --nav-line: #d5d7d3; --nav-hi: #0f6f63; }
+  .site-nav a { color: var(--nav-fg); text-decoration: none; }
+  .site-nav a:hover, .site-nav a:focus-visible { color: var(--nav-hi); outline: none; }
+  .site-nav .sep { opacity: .45; }
+  .site-nav .cur { opacity: .7; }
+  @media print { .site-nav { display: none; } }
+</style>
+<nav class="site-nav"><a href="../index.html">← AI CONCEPTS</a><span class="sep">/</span><span class="cur">가중치 지수이동평균 · EMA</span></nav>
+<link rel="stylesheet" href="../docs-nav.css">
+<script src="../docs-nav.js" defer></script>
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<style>
+  :root {
+    --paper: #fafaf7;
+    --panel: #f1f1ed;
+    --ink: #1b2029;
+    --ink-soft: #374251;
+    --ink-faint: #53616a;
+    --rule: #d8ddd9;
+    --rule-strong: #aab3b5;
+    --accent: #24654c;
+    --accent-fill: #e8eeee;
+    --accent-line: #24654c;
+    --muted: #738088;
+    --muted-fill: #dee2e3;
+    --warn: #99361c;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+    --paper: #14171d;
+    --panel: #1e232a;
+    --ink: #f6f5f1;
+    --ink-soft: #cbd2da;
+    --ink-faint: #a9b4bf;
+    --rule: #37414b;
+    --rule-strong: #56646f;
+    --accent: #8ad7b6;
+    --accent-fill: #23313b;
+    --accent-line: #8ad7b6;
+    --muted: #939ca4;
+    --muted-fill: #303844;
+    --warn: #ffb180;
+    }
+  }
+  :root[data-theme="dark"] {
+    --paper: #14171d;
+    --panel: #1e232a;
+    --ink: #f6f5f1;
+    --ink-soft: #cbd2da;
+    --ink-faint: #a9b4bf;
+    --rule: #37414b;
+    --rule-strong: #56646f;
+    --accent: #8ad7b6;
+    --accent-fill: #23313b;
+    --accent-line: #8ad7b6;
+    --muted: #939ca4;
+    --muted-fill: #303844;
+    --warn: #ffb180;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: "Pretendard Variable", Pretendard, "Apple SD Gothic Neo",
+      "Noto Sans KR", "Malgun Gothic", ui-sans-serif, -apple-system, "Segoe UI", Roboto, sans-serif;
+    line-height: 1.75;
+    word-break: keep-all;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .mono, .eyebrow, .spec dt, .spec dd, code, .kicker, figcaption .tag {
+    font-family: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+  }
+
+  a { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: 2px; }
+  a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+  .sheet {
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 3.5rem 1.5rem 5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 2.8rem;
+  }
+
+  .backlink {
+    display: inline-flex; align-items: center; gap: 0.4rem;
+    font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+    font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase;
+    color: var(--ink-faint); text-decoration: none; margin-bottom: -1.6rem;
+  }
+  .backlink:hover { color: var(--accent); }
+
+  .masthead { display: flex; flex-direction: column; gap: 0.85rem; }
+  .eyebrow { margin: 0; font-size: 0.7rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--accent); }
+  h1 { margin: 0; font-size: clamp(2.2rem, 7.5vw, 3.4rem); font-weight: 800; letter-spacing: -0.035em; line-height: 1.0; }
+  .subtitle { margin: 0; font-size: clamp(1rem, 2.6vw, 1.2rem); font-weight: 700; color: var(--ink-soft); letter-spacing: -0.01em; text-wrap: balance; }
+  .dek { margin: 0.2rem 0 0; max-width: 62ch; color: var(--ink-soft); font-size: 1.02rem; }
+
+  .spec { margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr)); border-top: 1px solid var(--rule-strong); border-bottom: 1px solid var(--rule-strong); }
+  .spec > div { padding: 0.85rem 1rem 0.9rem; border-left: 1px solid var(--rule); }
+  .spec > div:first-child { border-left: none; padding-left: 0; }
+  .spec dt { margin: 0 0 0.25rem; font-size: 0.65rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-faint); }
+  .spec dd { margin: 0; font-size: 0.93rem; color: var(--ink); font-variant-numeric: tabular-nums; }
+
+  section { display: flex; flex-direction: column; gap: 1rem; }
+  section > h2 {
+    margin: 0; display: grid; grid-template-columns: 2.1rem 1fr; gap: 0.85rem; align-items: start;
+    font-size: 1.3rem; font-weight: 800; letter-spacing: -0.02em; line-height: 1.35; text-wrap: balance;
+  }
+  section > h2 .n {
+    font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+    font-size: 0.78rem; font-weight: 500; color: var(--accent);
+    border: 1px solid var(--rule-strong); border-radius: 2px;
+    text-align: center; line-height: 1.55rem; height: 1.7rem; margin-top: 0.2rem;
+    font-variant-numeric: tabular-nums;
+  }
+  section p { margin: 0; max-width: 66ch; }
+  section ul { margin: 0; padding-left: 1.15rem; max-width: 66ch; display: flex; flex-direction: column; gap: 0.55rem; }
+  section li::marker { color: var(--accent); }
+
+  strong { font-weight: 700; }
+  em { font-style: normal; color: var(--accent); font-weight: 600; }
+  code { font-size: 0.87em; background: var(--panel); border: 1px solid var(--rule); border-radius: 3px; padding: 0.05em 0.35em; white-space: nowrap; }
+
+  .eq {
+    background: var(--panel); border: 1px solid var(--rule); border-left: 3px solid var(--accent-line);
+    padding: 1rem 1.1rem; overflow-x: auto;
+    font-family: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 0.98rem; white-space: nowrap;
+  }
+  .eq .cap { display: block; font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-faint); margin-bottom: 0.5rem; white-space: normal; }
+  .eq .line + .line { margin-top: 0.45rem; }
+
+  figure { margin: 0.4rem 0; background: var(--panel); border: 1px solid var(--rule); }
+  .plate { overflow-x: auto; padding: 1.2rem 1rem 0.5rem; }
+  .plate svg { display: block; min-width: 620px; width: 100%; height: auto; }
+  figcaption { border-top: 1px solid var(--rule); padding: 0.7rem 1rem 0.8rem; font-size: 0.84rem; color: var(--ink-soft); line-height: 1.6; }
+  figcaption .tag { color: var(--accent); font-size: 0.67rem; letter-spacing: 0.12em; text-transform: uppercase; margin-right: 0.5rem; }
+
+  .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 0; border: 1px solid var(--rule); background: var(--panel); }
+  .pair > div { padding: 0.95rem 1.05rem 1.05rem; }
+  .pair > div + div { border-left: 1px solid var(--rule); }
+  .pair .kicker { display: block; font-size: 0.66rem; letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 0.45rem; }
+  .pair .fast .kicker { color: var(--accent); }
+  .pair .slow .kicker { color: var(--muted); }
+  .pair .fast { border-top: 2px solid var(--accent-line); }
+  .pair .slow { border-top: 2px solid var(--muted); }
+  .pair p { margin: 0; font-size: 0.9rem; color: var(--ink-soft); }
+  .pair .slow p { color: var(--ink-faint); }
+
+  .note { border: 1px solid var(--rule); border-top: 2px solid var(--accent-line); background: var(--panel); padding: 1rem 1.1rem; font-size: 0.93rem; color: var(--ink-soft); max-width: 66ch; }
+  .note b { color: var(--ink); }
+
+  table.data { border-collapse: collapse; font-size: 0.88rem; min-width: 30rem; }
+  .scroller { overflow-x: auto; border: 1px solid var(--rule); background: var(--panel); }
+  table.data th, table.data td { text-align: left; padding: 0.6rem 0.9rem; border-bottom: 1px solid var(--rule); }
+  table.data th { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: 0.66rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-faint); font-weight: 500; }
+  table.data td { color: var(--ink-soft); font-variant-numeric: tabular-nums; }
+  table.data tr:last-child td { border-bottom: none; }
+  table.data td.hi { color: var(--accent); font-weight: 700; }
+
+  footer { border-top: 1px solid var(--rule-strong); padding-top: 1.4rem; display: flex; flex-direction: column; gap: 0.9rem; font-size: 0.88rem; color: var(--ink-soft); }
+  footer h2 { margin: 0; font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: 0.7rem; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-faint); }
+  footer ul { margin: 0; padding-left: 1.15rem; display: flex; flex-direction: column; gap: 0.45rem; }
+  .colophon { color: var(--ink-faint); font-size: 0.8rem; border-top: 1px solid var(--rule); padding-top: 0.9rem; }
+
+  @media (max-width: 560px) {
+    .pair { grid-template-columns: 1fr; }
+    .pair > div + div { border-left: none; }
+    .spec > div { border-left: none; padding-left: 0; }
+  }
+  @media (prefers-reduced-motion: reduce) { * { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; } }
+</style>
+
+<div class="sheet">
+
+  <a class="backlink" href="../index.html">&larr; AI Concepts Archive</a>
+
+  <header class="masthead">
+    <p class="eyebrow">AI Concepts · 실무 노트</p>
+    <h1>가중치 지수이동평균 · EMA</h1>
+    <p class="subtitle">마지막 스텝의 흔들림을 얼마나 남길까?</p>
+    <p class="dek">최근 가중치에 더 큰 비중을 주는 별도 모델을 유지한다. 갱신 주기와 감쇠율이 기억하는 시간을 직접 계산한다.</p>
+  </header>
+
+  <dl class="spec">
+    <div><dt>적용 시점</dt><dd>옵티마이저 갱신 직후</dd></div>
+    <div><dt>예제</dt><dd>Python 3 · 표준 문법</dd></div>
+    <div><dt>근거</dt><dd>원문과 가상 계산 구분</dd></div>
+  </dl>
+
+<section><h2><span class="n">01</span>문제가 생기는 순간</h2><p>마지막 미니배치에 가려진 물체가 몰리면 그 배치가 밀어 준 방향으로 학습이 끝난다. 같은 모델을 한 벌 더 만들어 최근 경로를 부드럽게 따라가게 하면 어떨까? 온라인 모델은 계속 학습하고 평균 모델은 평가용으로 보관한다.</p></section>
+<section><h2><span class="n">02</span>계산 원리</h2><p>처음에는 학습 모델을 복사한다. 스텝마다 기존 평균에 β, 새 파라미터에 1−β를 배정한다. k번 전 기여는 βᵏ 배로 줄어든다. β=0.99면 반감기는 약 69회다. 10스텝마다 한 번만 복사하면 같은 β로 반감기도 약 690스텝이 된다. 스텝 기준 감쇠를 유지하려면 10회 간격의 계수를 β¹⁰으로 바꾼다. 중간 관측을 건너뛰므로 경로까지 같아지지는 않는다.</p><div class="eq"><span class="cap">핵심 식</span>m₀ = θ₀  ·  mₜ = β mₜ₋₁ + (1−β) θₜ</div></section>
+<section><h2><span class="n">03</span>숫자로 확인하기</h2><p>초깃값 2에서 두 번 갱신한 파라미터가 4와 3이다. β가 0.9라면 첫 평균은 2.2이고 다음 평균은 2.28이다. 마지막 값 3과 어느 쪽이 좋은지는 검증 데이터로 판단한다.</p><figure><svg viewBox="0 0 480 164" role="img" aria-label="가중치 한 좌표 · 초깃값:2, 첫 평균:2.2, 둘째 평균:2.28, 최종 원본:3" style="width:100%;display:block">
+    <g fill="var(--ink)" font-size="15"><g transform="translate(0 6)">
+          <text x="8" y="21">초깃값</text>
+          <rect x="142" y="7" width="268" height="16" rx="3" fill="var(--rule)"/>
+          <rect x="142" y="7" width="178.67" height="16" rx="3" fill="var(--accent)"/>
+          <text x="470" y="21" text-anchor="end">2</text></g><g transform="translate(0 44)">
+          <text x="8" y="21">첫 평균</text>
+          <rect x="142" y="7" width="268" height="16" rx="3" fill="var(--rule)"/>
+          <rect x="142" y="7" width="196.53" height="16" rx="3" fill="var(--accent)"/>
+          <text x="470" y="21" text-anchor="end">2.2</text></g><g transform="translate(0 82)">
+          <text x="8" y="21">둘째 평균</text>
+          <rect x="142" y="7" width="268" height="16" rx="3" fill="var(--rule)"/>
+          <rect x="142" y="7" width="203.68" height="16" rx="3" fill="var(--accent)"/>
+          <text x="470" y="21" text-anchor="end">2.28</text></g><g transform="translate(0 120)">
+          <text x="8" y="21">최종 원본</text>
+          <rect x="142" y="7" width="268" height="16" rx="3" fill="var(--rule)"/>
+          <rect x="142" y="7" width="268.00" height="16" rx="3" fill="var(--accent)"/>
+          <text x="470" y="21" text-anchor="end">3</text></g></g></svg>
+    <figcaption>설명용 예제 · 가중치 한 좌표 · 막대는 0에서 시작한다.</figcaption></figure><details open><summary>Python 3으로 계산 확인</summary><pre class="eq" style="white-space:pre-wrap;overflow-wrap:anywhere">m = 2.0
+for weight in (4.0, 3.0):
+    m = 0.9 * m + 0.1 * weight
+assert round(m, 2) == 2.28</pre></details></section>
+<section><h2><span class="n">04</span>실험 설계와 실패 조건</h2><p>검출 학습에서 같은 스텝의 원본과 EMA를 eval 모드로 평가한다. 전체 AP, 작은 물체 AP, 조명별 재현율을 같은 검증 세트로 비교한다. PyTorch의 AveragedModel과 get_ema_multi_avg_fn을 쓸 때는 실제 파라미터가 갱신된 뒤 update_parameters를 호출한다. 재시작 파일에는 평균과 갱신 횟수, β를 함께 저장한다.</p><div class="note"><b>주의할 점</b> 미세조정 직후에는 이전 도메인의 흔적이 오래 남을 수 있다. 짧은 학습에서는 β를 낮추거나 시작 시점을 늦춰 비교한다. BatchNorm 통계는 별도 버퍼다. 복사·평균·재추정 중 어떤 정책을 썼는지 고정한다. 정수 카운터까지 평균하지 않는다.</div></section>
+<section><h2><span class="n">05</span>연구 결과의 해석</h2><p>EMA 연구는 평균 모델의 일반화와 교사 역할을 구분해 분석한다. DINO에서는 이 평균이 학생에게 학습 목표를 제공한다. 평가용 복사본만 유지하는 실험과 학습 과정 자체가 달라진다.</p><p>이어서 읽기 · <a href="dino-self-distillation.html">DINO 와 자기증류</a> · <a href="swa.html">확률적 가중치 평균 · SWA</a> · <a href="model-soups.html">Model Soups</a></p></section>
+
+  <footer>
+    <h2>더 읽을거리</h2>
+    <ul>
+      <li><a href="https://arxiv.org/abs/2411.18704">Exponential Moving Average of Weights in Deep Learning</a></li>
+      <li><a href="https://docs.pytorch.org/docs/main/generated/torch.optim.swa_utils.AveragedModel.html">PyTorch · AveragedModel</a></li>
+      <li><a href="https://arxiv.org/abs/2104.14294">Emerging Properties in Self-Supervised Vision Transformers</a></li>
+      <li><a href="https://arxiv.org/abs/2006.07733">Bootstrap Your Own Latent</a></li>
+      <li><a href="https://arxiv.org/abs/1803.05407">Averaging Weights Leads to Wider Optima and Better Generalization</a></li>
+    </ul>
+    <p class="colophon">AI Concepts Archive · 자동 생성 학습 노트 · 2026-12-12</p>
+  </footer>
+
+</div>
