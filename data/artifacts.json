@@ -1054,6 +1054,22 @@
       "hasVideo": false
     },
     {
+      "title": "테스트 시점 적응 · TTA",
+      "subtitle": "어두워진 카메라에서 모델의 확신을 높이면 정답도 늘까?",
+      "stage": "align",
+      "summary": "정답이 없는 입력으로 모델을 갱신하는 Tent의 순서를 따라간다. 오답의 엔트로피도 줄어드는 이유를 계산하고, 연속 영상에서 적응을 멈출 조건을 설계한다.",
+      "updated": "2026-12-14",
+      "slug": "test-time-adaptation",
+      "tags": [
+        "common",
+        "training",
+        "safety"
+      ],
+      "url": "docs/test-time-adaptation.html",
+      "local": true,
+      "hasVideo": false
+    },
+    {
       "title": "FlashAttention",
       "subtitle": "어텐션을 메모리 계층에 맞춰 다시 쓰다",
       "stage": "infer",
@@ -1170,8 +1186,8 @@
       "title": "QAT",
       "subtitle": "깎일 것을 알고 자라게 하기",
       "stage": "infer",
-      "summary": "반올림은 미분 불가다. STE 로 우회해 양자화를 학습에 넣는 방법.",
-      "updated": "2026-08-11",
+      "summary": "INT8 반올림과 포화, LSQ의 입력·스케일 기울기를 계산하고 블록 재구성 PTQ와 비교한다.",
+      "updated": "2026-12-14",
       "slug": "qat",
       "tags": [
         "common",
@@ -1203,8 +1219,8 @@
       "title": "Pruning & Sparsity",
       "subtitle": "쓰지 않는 연결을 잘라내다",
       "stage": "infer",
-      "summary": "비정형 희소성이 이론상 이득을 실제 속도로 바꾸지 못하는 이유. 2:4 구조적 희소성.",
-      "updated": "2026-08-10",
+      "summary": "OBD와 OBS의 손실 근사, 2:4 희소성의 축과 저장량, 채널 제거 후 실행 커널을 확인한다.",
+      "updated": "2026-12-14",
       "slug": "pruning-sparsity",
       "tags": [
         "common",
@@ -1645,7 +1661,7 @@
       "subtitle": "처음 보는 물체와 낯선 촬영 조건을 구분할 수 있을까?",
       "stage": "eval",
       "summary": "미등록 클래스 거부와 입력 분포 변화 탐지를 분리한다. 알려진 물체를 얼마나 유지하면서 미지 입력을 거르는지 측정한다.",
-      "updated": "2026-12-12",
+      "updated": "2026-12-14",
       "slug": "open-set-ood",
       "tags": [
         "vision",

@@ -237,7 +237,7 @@ assert correct / known == .87
 assert round(correct / accepted, 3) == .946
 assert leaked / unknown == .2</pre></details></section>
 <section><h2><span class="n">04</span>실험 설계와 실패 조건</h2><p>기존 품목의 새 촬영 세션, 외형이 비슷한 미등록 품목, 완전히 다른 물체, 센서 변화 네 그룹을 분리한다. 검증에 쓴 미지 품목과 시험용 미지 품목도 겹치지 않게 한다. 알려진 입력 유지율을 같은 수준으로 맞춘 뒤 그룹별 미지 수락률과 검토 대기량을 비교한다.</p><div class="note"><b>주의할 점</b> 분포 밖에서도 softmax가 과신할 수 있다. 에너지 점수는 로짓의 절대 수준에도 반응한다. E = −T log Σ exp(zₖ/T)를 쓰면 보통 낮은 쪽을 분포 안으로 보며 점수 방향을 명시해야 한다. 갤러리 확장이나 양자화 후에는 임계값을 재검증한다.</div></section>
-<section><h2><span class="n">05</span>연구 결과의 해석</h2><p>OpenMax는 열린 클래스 집합의 문제를 다루고, MSP·ODIN·에너지 기반 연구는 다른 점수와 입력 처리 전략을 비교한다. 어느 범위까지 정상으로 정의했는지에 따라 같은 사진의 정답이 달라진다.</p><p>이어서 읽기 · <a href="similarity-threshold.html">유사도 임계값</a> · <a href="hard-negative-mining.html">Hard Negative Mining</a> · <a href="evaluation-benchmarks.html">평가와 벤치마크</a></p></section>
+<section><h2><span class="n">05</span>연구 결과의 해석</h2><p>OpenMax는 열린 클래스 집합의 문제를 다루고, MSP·ODIN·에너지 기반 연구는 다른 점수와 입력 처리 전략을 비교한다. 어느 범위까지 정상으로 정의했는지에 따라 같은 사진의 정답이 달라진다.</p><p>이어서 읽기 · <a href="similarity-threshold.html">유사도 임계값</a> · <a href="hard-negative-mining.html">Hard Negative Mining</a> · <a href="evaluation-benchmarks.html">평가와 벤치마크</a> · <a href="test-time-adaptation.html">테스트 시점 적응 · TTA</a></p></section>
 
   <footer>
     <h2>더 읽을거리</h2>
@@ -248,7 +248,7 @@ assert leaked / unknown == .2</pre></details></section>
       <li><a href="https://arxiv.org/abs/2010.03759">Energy-based Out-of-distribution Detection</a></li>
       <li><a href="https://arxiv.org/abs/1812.04606">Deep Anomaly Detection with Outlier Exposure</a></li>
     </ul>
-    <p class="colophon">AI Concepts Archive · 자동 생성 학습 노트 · 2026-12-12</p>
+    <p class="colophon">AI Concepts Archive · 자동 생성 학습 노트 · 2026-12-14</p>
   </footer>
 
 </div>
