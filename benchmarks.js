@@ -8,7 +8,10 @@
   var model = function (id) { return data.models.find(function (m) { return m.id === id; }); };
   var result = function (id, effort) { return data.results.find(function (r) { return r.model === id && r.effort === effort; }); };
   var visible = function () { return data.models.filter(function (m) { return (!m.legacy || $('show-legacy').checked) && selected.has(m.id); }); };
-  var format = function (v, b) { return v == null ? '미공개' : v.toFixed(b.unit === 'Elo' ? 0 : 1) + (b.unit === '%' ? '%' : ' ' + b.unit); };
+  var format = function (v, b) {
+    var decimals = Number.isInteger(b.decimals) && b.decimals >= 0 && b.decimals <= 4 ? b.decimals : (b.unit === 'Elo' ? 0 : 1);
+    return v == null ? '미공개' : v.toFixed(decimals) + (b.unit === '%' ? '%' : ' ' + b.unit);
+  };
   var money = function (v) { return v == null ? '비용 미공개' : '$' + v.toFixed(v < 0.01 ? 4 : 2) + ' / 작업'; };
   var color = function (id) { return colors[data.models.findIndex(function (m) { return m.id === id; })]; };
   var options = function (values, chosen) { return values.map(function (v) { return '<option value="' + esc(v.id) + '"' + (v.id === chosen ? ' selected' : '') + '>' + esc(v.name) + '</option>'; }).join(''); };
