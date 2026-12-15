@@ -1,7 +1,24 @@
 {
   "note": "archive/*.md 가 단일 출처 — 이 파일을 직접 편집하지 말 것.",
-  "checked_at": "2026-12-15",
+  "checked_at": "2026-12-16",
   "days": [
+    {
+      "date": "2026-12-15",
+      "items": [
+        {
+          "title": "Codex — 새 채팅의 Astra 기본 선택과 goal·persistent 작업 흐름 제공",
+          "category": "도구",
+          "url": "https://github.com/openai/codex/releases/tag/rust-v0.178.0",
+          "facts": [
+            "OpenAI는12월15일22:13:51 UTC에Codex0.178.0 안정판을 게시했다(KST12-16 07:13:51). 모델을 따로 설정하지 않은 적격 consumer/business 계정의 새 채팅은GPT-6.3 Astra를 기본으로 선택한다. 기존에 모델을 지정한 모든 채팅의 설정이 강제로 바뀐다는 의미는 아니다.",
+            "Try in this thread로 현재 thread를 전환해도 저장한 기본값은 바뀌지 않는다. 지원하는 채팅에서는 /goal을 단독 실행한 뒤 과제를 보내고, /persistent로Persistent mode를 켜거나 끄며 sleep 중에도Tab으로 진행 중인 turn에 방향을 전달할 수 있다.",
+            "Windows의Cloud 채팅은 실험적 /agents 통합으로 열 수 있고, Cloud 채팅의$ 선택기로 업로드한 skill·ChatGPT 기본 skill·설치한 plugin의 skill을 고를 수 있다. 클라이언트 릴리스·실험적 통합·계정/지원 채팅 가용성을 구분한다.",
+            "이번 항목은 기본 모델 선택과 장기 작업 방식의 실질 변경만 선별했다. Astra 모델 자체의 최초 발표는 이미 게시한12월11일이며 이 릴리스가 새 모델 점수·effort별 품질·가격 인하를 입증하지 않는다. alpha0.179 및 작은 CLI/SDK 패치를 별도 뉴스로 채우지 않았다."
+          ],
+          "takeaway": "반복 작업을 goal과 persistent 흐름으로 운영할 때 모델 기본값·현재 thread 선택·지원 환경을 확인할 만하다. 장기 실행에서는 중간 지시와 계정 한도·실제 비용을 함께 관찰해야 한다."
+        }
+      ]
+    },
     {
       "date": "2026-12-14",
       "items": [
@@ -28,6 +45,30 @@
             "원문 릴리스 날짜와 API 가용성·호환성 문서를 확인했다. 관리 API의 정식 제공과 SDK namespace에 남은 beta 표기는 별개이며, 이번 실행에서 조직 관리 API를 실제 호출하거나 플러그인을 게시하지 않았다."
           ],
           "takeaway": "조직의 agent 플러그인을 CI에서 배포·롤백하고 접근을 관리하는 흐름을 정식 API로 구성할 수 있다. beta 헤더를 제거하는 SDK 전환에서는 검사 사유 문자열을 비교하는 로직도 함께 점검해야 한다."
+        },
+        {
+          "title": "ArcheOne-3D — 이미지·언어 지시에서 미터 단위 3D 상자를 출력하는 공개 모델",
+          "category": "비전",
+          "url": "https://github.com/ArcheOne-AI/ArcheOne-3D/blob/5cbae5455c8fc405d8db56cdc5709cbbb89a952c/README.md",
+          "facts": [
+            "연구팀은12월14일 코드·모델·평가 데이터를 공개했다고 알렸다. RGB 이미지와 언어·2D box/point 지시를 통합해 카메라 좌표계의3D 중심·크기(m)와 회전을 출력하며, 추가 depth 입력도 받는다. 추론 예제의 depth 입력 단위는mm로 출력 단위와 다르다.",
+            "공식 프로젝트의 동일7개 instruction 유형 평균은 RGB의 AP_I11.2%·AP_D27.3%, depth 추가 시34.9%·66.4%다. AP_I는3D IoU0.05~0.50, AP_D는물체 크기로 정규화한 중심거리0.50~1.00의 임계값을 각각0.05 간격으로 평균한다. 추가 입력의 효과를 같은 RGB 조건의 순수 모델 개선으로 해석하지 않는다.",
+            "비교 원표 이미지와 공식 프로젝트 homepage 소스, InTheWild_v3_val 평가 구성·거리/IoU 코드를 대조했다. 저자 표는 RynnBrain·WildDet3D 등과도 비교하지만 이번 벤치마크에는 확인된 두 입력 조건의 AP만 별도로 담았다. 분할 mask·일반 코딩 agent의 성공률과 다른 지표다.",
+            "코드와 평가 구성은 공개됐고 학습 데이터는 README에서 Coming Soon이다. Hugging Face 가중치·평가 데이터의 실제 다운로드, 전체 표본 수·하드웨어·반복 신뢰구간과 독립 재현은 미확인이다. 정량 수치는 모델 공급 연구팀의 자체 결과이며 카메라 보정·depth 품질에 따른 전이는 별도 검증해야 한다."
+          ],
+          "takeaway": "자연어로 지목한 물체의3D 위치·크기를 로봇 perception이나 장면 편집에 넘기는 파이프라인에 적용할 수 있다. depth 센서 유무와 좌표·단위를 맞춰 평가할 필요가 있다."
+        },
+        {
+          "title": "PLAMI — 동결 VLA에 계획·관찰·선택적 개입을 연결하는 로봇 agent 재현 코드",
+          "category": "로보틱스",
+          "url": "https://github.com/sarapieri/plami/blob/25af295bba0e6504870299c8db3ae1e2b87acd06/README.md",
+          "facts": [
+            "12월14일 공개 코드의 PLAMI는 frozen VLA에 하위 과제를 맡기고 구조화된 실행 보고·작은 시각 요약으로 진행을 확인한다. 실패하면 재시도하거나 agent가 직접 제어한다. 정상 PLAMI의 결정에는 로봇이 얻을 수 있는 정보만 쓰며 simulator 성공 신호를 제공하는 privileged ablation과 구분한다.",
+            "RoboCasa365 main은50과제×10seed, 다른 agent 비교는 별도15과제×10seed다. 후자는 atomic/seen/unseen 각5과제·같은 Xiaomi-Robotics-1·최대500turn/120분 조건이며 시뮬레이션 step horizon은 없다. main50·RoboVoLo·실제UR5의 결과를 이15과제 표에 합치지 않는다.",
+            "15과제 저자 표의 Claude Code 경로는 Opus5.5 성공률80.0%·episode당$2.16, Fable5.2 86.7%·$1.81이다. 비용은2026년11월 API 요율의 agent 추론비이며 현재 구독료·로봇 전체 운영비가 아니다. effort와 평가 당시CLI build·fallback·신뢰구간이 미공개여서 같은 effort의 보편적 우위를 단정하지 않는다.",
+            "README·실험 protocol·Claude 실행기·통계 코드를 확인했다. Codex/Gemini/Qwen은 다른 실행 경로여서 같은 순위표에 섞지 않았다. 코드 라이선스는CC BY-NC4.0이며 설치·시뮬레이터·실제 로봇 재현은 이번 환경에서 수행하지 않았다. 비용 추정 경로가 있지만 게시 표 행의 추정 사용 여부는 미공개다."
+          ],
+          "takeaway": "저비용 정책으로 평상시 동작을 실행하고 비싼 agent 추론을 실패 진단·복구에 집중하는 설계를 시험할 수 있다. 자신의 과제에서 개입 횟수·성공률·추론비를 함께 기록하는 방식이 적합하다."
         }
       ]
     },
@@ -93,6 +134,18 @@
             "공식 문서는 thinking_level·tool 선언·system_instruction 순서 등 prefix 변경이 cache hit에 미치는 영향도 설명한다. 이는 요금·운영 정책 예고이며 새 모델 점수·고정 비용 절감률·모든 cache 삭제 기능 발표가 아니다."
           ],
           "takeaway": "Gemini agent의 재사용 prefix·고유 prompt 비중을 나눠 1월 요금을 추정할 시점이다. SDK field 존재와 시행 시점을 구분하고 writes를 끌 요청·turn별 설정·Batch 예외를 점검할 만하다."
+        },
+        {
+          "title": "VoiceJudge — 공유 HuBERT로 TTS 후보를 비교하고 후속 학습 보상으로 활용",
+          "category": "음성",
+          "url": "https://github.com/ASLP-lab/VoiceJudge/commit/78ff65558a6e6fda2acedd1a3127ef98b1ec8294",
+          "facts": [
+            "12월 11일 공식 구현 갱신은 Hugging Face 배포 준비 스크립트와 모델 로딩·다중 차원 채점 코드를 추가·수정했다. frozen Chinese HuBERT-Base를 공유하고 naturalness·intelligibility·expressiveness 등 차원별 scalar head로 음성 후보를 평가한다. 새 논문 발표일을 이 커밋일로 대체하지 않는다.",
+            "원 파형은 16kHz mono로 변환·정규화하고 여러 head가 같은 HuBERT hidden states를 재사용한다. 같은 텍스트·화자의 TTS 후보를 비교하거나 GRPO/DPO 후속 학습에 활용할 수 있다. 절대 점수는 무한 범위이므로 MOS나 백분율이 아니라 비교 가능한 두 후보의 점수 차이를 해석해야 한다.",
+            "공식 README의 naturalness Test Macro는67.10%이며 cross-system과 within-system 방향 정확도를 같은 가중치로 평균한 값이다. scalar 차이를 뒤집는 A/B 순서 불변성의100%는 사람 선호 일치율100%와 다르다. 임의 언어·전체 TTS 모델로 일반화한 우위를 뜻하지 않는다.",
+            "현재 코드는9개 차원을 정의하지만 README 정량 표는5개 head만 제시한다. 공식 README와 모델·채점 코드를 읽었으며 가중치 다운로드·전체9개 제공 여부·한국어 전이·논문 전문·외부 평가 조건은 이번 환경에서 검증하지 못했다. 12-14 변경은 논문 링크/표현 갱신으로, 새 가중치 출시로 중복 게시하지 않는다."
+          ],
+          "takeaway": "여러 TTS 후보를 재정렬하거나 같은 음성 encoder를 재사용하는 보상 파이프라인에 적용할 만하다. 한국어 서비스에서는 사람 평가와의 일치율·차원별 편향을 따로 확인해야 한다."
         }
       ]
     },
@@ -2061,23 +2114,6 @@
             "판정이 달라진 162회 중 134회는 변경 의도에 맞고, 측정 불일치 28회는 원 점수를 유지했다. 오류·저장 산출물이 없는 실행도 4.0 점수를 유지하며, 모든 최종 점수는 이전 95% 신뢰구간 안이라고 밝혔다. 4.0·4.1 결과를 무조건 같은 버전으로 섞지 않는다."
           ],
           "takeaway": "Claude·Codex 순위를 읽을 때 모델·effort뿐 아니라 판정기 버전·재사용 산출물·원 점수 fallback을 확인해야 한다. 재채점에 따른 숫자 변화를 새 모델 능력 향상으로 해석하면 안 된다."
-        }
-      ]
-    },
-    {
-      "date": "2026-11-08",
-      "items": [
-        {
-          "title": "Activepieces 0.93.0 안정판 — MCP OAuth2·연결 클라이언트·Claude 연동 보강",
-          "category": "도구",
-          "url": "https://github.com/activepieces/activepieces/releases/tag/0.93.0",
-          "facts": [
-            "Activepieces는 11월 8일 14:30:22 UTC에 0.93.0 안정판을 공개했다. MCP client OAuth2, Connect 화면 개선과 다수의 에이전트용 연동 도구 변경을 포함한다.",
-            "MCP client piece는 인증 서버 discovery와 OAuth2 연결을 지원해 해당 방식으로만 인증하는 외부 MCP 서버에 연결할 수 있다. 구현 PR #15699는 10월 18일 병합됐으므로 이번 기사는 0.93.0 안정판 포함 변경이며 11월 8일 최초 구현으로 단정하지 않았다.",
-            "Connect 화면에 Copilot CLI·goose·Cline·Zed·Antigravity 설정 안내와 식별 처리를 추가했다. 여러 앱이 공유하는 콜백 주소를 Claude Code로 잘못 표시하던 규칙도 수정했다. 이는 기존 Claude Code 연동의 최초 출시나 모든 연결을 고유 식별한다는 보장은 아니다.",
-            "릴리스 노트는 구형 Anthropic 모델 종료 뒤 Ask Claude·Extract Structured Data가 동작하도록 하는 수정, 업로드 파일의 에이전트 검색과 채팅 도구 호출 기록 보존 수정도 포함한다. 공급사의 제품 변경이며 Claude·Codex 기반 모델의 성능 향상이나 독립 벤치마크 결과는 아니다."
-          ],
-          "takeaway": "MCP로 업무 자동화를 연결할 때 인증과 클라이언트 설정을 개선할 업데이트다. 자체 호스팅 업그레이드에서는 공식 호환성 변경 안내와 기존 플로의 동작을 함께 확인하면 된다."
         }
       ]
     }
