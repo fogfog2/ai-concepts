@@ -1,0 +1,304 @@
+<meta charset="utf-8">
+<title>RepViT · 모바일 CNN의 배포 변환</title>
+
+<style>
+  /* 목록 페이지와 같은 톤. 문서 자체의 팔레트를 건드리지 않도록
+     currentColor 대신 자체 변수를 쓰고, 라이트/다크 양쪽을 정의한다. */
+  .site-nav {
+    --nav-bg: #f4f4f2; --nav-fg: #4d5654; --nav-line: #d5d7d3; --nav-hi: #0f6f63;
+    position: sticky; top: 0; z-index: 50;
+    display: flex; align-items: center; gap: .55rem;
+    padding: .5rem 1.1rem;
+    font: 500 .74rem/1 ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace;
+    letter-spacing: .06em;
+    background: var(--nav-bg);
+    color: var(--nav-fg);
+    border-bottom: 1px solid var(--nav-line);
+  }
+  @media (prefers-color-scheme: dark) {
+    .site-nav { --nav-bg: #101211; --nav-fg: #9fa9a6; --nav-line: #242927; --nav-hi: #3fc9b4; }
+  }
+  :root[data-theme="dark"] .site-nav { --nav-bg: #101211; --nav-fg: #9fa9a6; --nav-line: #242927; --nav-hi: #3fc9b4; }
+  :root[data-theme="light"] .site-nav { --nav-bg: #f4f4f2; --nav-fg: #4d5654; --nav-line: #d5d7d3; --nav-hi: #0f6f63; }
+  .site-nav a { color: var(--nav-fg); text-decoration: none; }
+  .site-nav a:hover, .site-nav a:focus-visible { color: var(--nav-hi); outline: none; }
+  .site-nav .sep { opacity: .45; }
+  .site-nav .cur { opacity: .7; }
+  @media print { .site-nav { display: none; } }
+</style>
+<nav class="site-nav"><a href="../index.html">← AI CONCEPTS</a><span class="sep">/</span><span class="cur">RepViT · 모바일 CNN의 배포 변환</span></nav>
+<link rel="stylesheet" href="../docs-nav.css">
+<script src="../docs-nav.js" defer></script>
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<style>
+  :root {
+    --paper: #fafaf7;
+    --panel: #f1f1ed;
+    --ink: #1b2029;
+    --ink-soft: #374251;
+    --ink-faint: #53616a;
+    --rule: #d8ddd9;
+    --rule-strong: #aab3b5;
+    --accent: #126554;
+    --accent-fill: #e8eeee;
+    --accent-line: #126554;
+    --muted: #738088;
+    --muted-fill: #dee2e3;
+    --warn: #99361c;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+    --paper: #14171d;
+    --panel: #1e232a;
+    --ink: #f6f5f1;
+    --ink-soft: #cbd2da;
+    --ink-faint: #a9b4bf;
+    --rule: #37414b;
+    --rule-strong: #56646f;
+    --accent: #75dfbe;
+    --accent-fill: #23313b;
+    --accent-line: #75dfbe;
+    --muted: #939ca4;
+    --muted-fill: #303844;
+    --warn: #ffb180;
+    }
+  }
+  :root[data-theme="dark"] {
+    --paper: #14171d;
+    --panel: #1e232a;
+    --ink: #f6f5f1;
+    --ink-soft: #cbd2da;
+    --ink-faint: #a9b4bf;
+    --rule: #37414b;
+    --rule-strong: #56646f;
+    --accent: #75dfbe;
+    --accent-fill: #23313b;
+    --accent-line: #75dfbe;
+    --muted: #939ca4;
+    --muted-fill: #303844;
+    --warn: #ffb180;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: "Pretendard Variable", Pretendard, "Apple SD Gothic Neo",
+      "Noto Sans KR", "Malgun Gothic", ui-sans-serif, -apple-system, "Segoe UI", Roboto, sans-serif;
+    line-height: 1.75;
+    word-break: keep-all;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .mono, .eyebrow, .spec dt, .spec dd, code, .kicker, figcaption .tag {
+    font-family: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+  }
+
+  a { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: 2px; }
+  a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+  .sheet {
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 3.5rem 1.5rem 5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 2.8rem;
+  }
+
+  .backlink {
+    display: inline-flex; align-items: center; gap: 0.4rem;
+    font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+    font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase;
+    color: var(--ink-faint); text-decoration: none; margin-bottom: -1.6rem;
+  }
+  .backlink:hover { color: var(--accent); }
+
+  .masthead { display: flex; flex-direction: column; gap: 0.85rem; }
+  .eyebrow { margin: 0; font-size: 0.7rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--accent); }
+  h1 { margin: 0; font-size: clamp(2.2rem, 7.5vw, 3.4rem); font-weight: 800; letter-spacing: -0.035em; line-height: 1.0; }
+  .subtitle { margin: 0; font-size: clamp(1rem, 2.6vw, 1.2rem); font-weight: 700; color: var(--ink-soft); letter-spacing: -0.01em; text-wrap: balance; }
+  .dek { margin: 0.2rem 0 0; max-width: 62ch; color: var(--ink-soft); font-size: 1.02rem; }
+
+  .spec { margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr)); border-top: 1px solid var(--rule-strong); border-bottom: 1px solid var(--rule-strong); }
+  .spec > div { padding: 0.85rem 1rem 0.9rem; border-left: 1px solid var(--rule); }
+  .spec > div:first-child { border-left: none; padding-left: 0; }
+  .spec dt { margin: 0 0 0.25rem; font-size: 0.65rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-faint); }
+  .spec dd { margin: 0; font-size: 0.93rem; color: var(--ink); font-variant-numeric: tabular-nums; }
+
+  section { display: flex; flex-direction: column; gap: 1rem; }
+  section > h2 {
+    margin: 0; display: grid; grid-template-columns: 2.1rem 1fr; gap: 0.85rem; align-items: start;
+    font-size: 1.3rem; font-weight: 800; letter-spacing: -0.02em; line-height: 1.35; text-wrap: balance;
+  }
+  section > h2 .n {
+    font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+    font-size: 0.78rem; font-weight: 500; color: var(--accent);
+    border: 1px solid var(--rule-strong); border-radius: 2px;
+    text-align: center; line-height: 1.55rem; height: 1.7rem; margin-top: 0.2rem;
+    font-variant-numeric: tabular-nums;
+  }
+  section p { margin: 0; max-width: 66ch; }
+  section ul { margin: 0; padding-left: 1.15rem; max-width: 66ch; display: flex; flex-direction: column; gap: 0.55rem; }
+  section li::marker { color: var(--accent); }
+
+  strong { font-weight: 700; }
+  em { font-style: normal; color: var(--accent); font-weight: 600; }
+  code { font-size: 0.87em; background: var(--panel); border: 1px solid var(--rule); border-radius: 3px; padding: 0.05em 0.35em; white-space: nowrap; }
+
+  .eq {
+    background: var(--panel); border: 1px solid var(--rule); border-left: 3px solid var(--accent-line);
+    padding: 1rem 1.1rem; overflow-x: auto;
+    font-family: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 0.98rem; white-space: nowrap;
+  }
+  .eq .cap { display: block; font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-faint); margin-bottom: 0.5rem; white-space: normal; }
+  .eq .line + .line { margin-top: 0.45rem; }
+
+  figure { margin: 0.4rem 0; background: var(--panel); border: 1px solid var(--rule); }
+  .plate { overflow-x: auto; padding: 1.2rem 1rem 0.5rem; }
+  .plate svg { display: block; min-width: 620px; width: 100%; height: auto; }
+  figcaption { border-top: 1px solid var(--rule); padding: 0.7rem 1rem 0.8rem; font-size: 0.84rem; color: var(--ink-soft); line-height: 1.6; }
+  figcaption .tag { color: var(--accent); font-size: 0.67rem; letter-spacing: 0.12em; text-transform: uppercase; margin-right: 0.5rem; }
+
+  .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 0; border: 1px solid var(--rule); background: var(--panel); }
+  .pair > div { padding: 0.95rem 1.05rem 1.05rem; }
+  .pair > div + div { border-left: 1px solid var(--rule); }
+  .pair .kicker { display: block; font-size: 0.66rem; letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 0.45rem; }
+  .pair .fast .kicker { color: var(--accent); }
+  .pair .slow .kicker { color: var(--muted); }
+  .pair .fast { border-top: 2px solid var(--accent-line); }
+  .pair .slow { border-top: 2px solid var(--muted); }
+  .pair p { margin: 0; font-size: 0.9rem; color: var(--ink-soft); }
+  .pair .slow p { color: var(--ink-faint); }
+
+  .note { border: 1px solid var(--rule); border-top: 2px solid var(--accent-line); background: var(--panel); padding: 1rem 1.1rem; font-size: 0.93rem; color: var(--ink-soft); max-width: 66ch; }
+  .note b { color: var(--ink); }
+
+  table.data { border-collapse: collapse; font-size: 0.88rem; min-width: 30rem; }
+  .scroller { overflow-x: auto; border: 1px solid var(--rule); background: var(--panel); }
+  table.data th, table.data td { text-align: left; padding: 0.6rem 0.9rem; border-bottom: 1px solid var(--rule); }
+  table.data th { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: 0.66rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-faint); font-weight: 500; }
+  table.data td { color: var(--ink-soft); font-variant-numeric: tabular-nums; }
+  table.data tr:last-child td { border-bottom: none; }
+  table.data td.hi { color: var(--accent); font-weight: 700; }
+
+  footer { border-top: 1px solid var(--rule-strong); padding-top: 1.4rem; display: flex; flex-direction: column; gap: 0.9rem; font-size: 0.88rem; color: var(--ink-soft); }
+  footer h2 { margin: 0; font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: 0.7rem; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-faint); }
+  footer ul { margin: 0; padding-left: 1.15rem; display: flex; flex-direction: column; gap: 0.45rem; }
+  .colophon { color: var(--ink-faint); font-size: 0.8rem; border-top: 1px solid var(--rule); padding-top: 0.9rem; }
+
+  @media (max-width: 560px) {
+    .pair { grid-template-columns: 1fr; }
+    .pair > div + div { border-left: none; }
+    .spec > div { border-left: none; padding-left: 0; }
+  }
+  @media (prefers-reduced-motion: reduce) { * { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; } }
+</style>
+
+<div class="sheet">
+
+  <a class="backlink" href="../index.html">&larr; AI Concepts Archive</a>
+
+  <header class="masthead">
+    <p class="eyebrow">AI Concepts · 실무 노트</p>
+    <h1>RepViT · 모바일 CNN의 배포 변환</h1>
+    <p class="subtitle">분류 헤드가 두 개인데 왜 배포 모델에는 하나만 남을까?</p>
+    <p class="dek">RepViT-M1.0의 깊이별 합성곱과 증류 헤드를 각각 병합한다. 합성 입력으로 변환 오차를 확인하고, ImageNet 정확도와 장치 지연을 해석한다.</p>
+  </header>
+
+  <dl class="spec">
+    <div><dt>적용 시점</dt><dd>학습 완료 → 내보내기 전</dd></div>
+    <div><dt>예제</dt><dd>Python 3 · 표준 문법</dd></div>
+    <div><dt>근거</dt><dd>원문과 가상 계산 구분</dd></div>
+  </dl>
+
+<section><h2><span class="n">01</span>문제가 생기는 순간</h2><p>카메라용 분류기에 RepViT-M1.0의 증류 체크포인트를 불러오자 파라미터가 730만 개가 넘는다. 논문 표에는 680만 개라고 쓰여 있다. 가중치 파일을 잘못 고른 걸까? 먼저 학습 그래프와 배포 그래프가 각각 어떤 연산을 포함하는지 확인하자.</p>
+    <p>RepViT는 경량 비전 트랜스포머에서 공간과 채널을 나눠 처리하는 설계를 가져온 CNN이다. <a href="https://github.com/THU-MIG/RepViT/blob/298f42075eda5d2e6102559fad260c970769d34e/model/repvit.py#L313-L346">저자 코드의 M1.0</a>에 224×224 이미지를 넣으면 첫 두 합성곱이 가로세로를 각각 두 번 절반으로 줄인다. 네 단계의 특징맵은 56×56×56 → 28×28×112 → 14×14×224 → 7×7×448 순이다. 표기는 높이×너비×채널이다.</p>
+    <p>첫 보폭 1 블록에서는 채널별로 이웃 픽셀을 섞고, SE가 입력에 따라 채널을 조절한다. 이어 1×1 합성곱으로 56채널을 112채널로 늘리고 GELU를 거쳐 56채널로 줄인 뒤 채널 혼합기의 입력을 더한다. SE는 일부 블록에만 있다. 보폭 2 블록은 해상도가 달라져 아래 항등 경로를 그대로 쓸 수 없다.</p></section>
+<section><h2><span class="n">02</span>계산 원리</h2><p><strong>공간 경로는 더한다.</strong> <a href="https://github.com/THU-MIG/RepViT/blob/298f42075eda5d2e6102559fad260c970769d34e/model/repvit.py#L83-L121">RepVGGDW</a>에는 3×3 depthwise와 그 뒤의 BN, 편향이 있는 1×1 depthwise, 항등 경로가 있다. 세 출력을 더한 뒤 다시 BN을 적용한다. 평가 모드에서 첫 BN을 3×3에 접은 결과를 K₃, b₃라고 하자. 1×1 가중치 K₁은 3×3 중앙에 놓고, 항등 커널 I는 중앙만 1로 둔다. 세 경로를 더한 뒤 마지막 BN의 배율 a = γ/√(분산 + ε)와 평균 μ, 편향 β를 적용한다. 여기서 1×1은 채널별 필터다. 뒤에서 여러 채널을 섞는 1×1과 역할이 다르다.</p>
+    <p><strong>분류 헤드는 평균한다.</strong> 전역 평균 풀링으로 얻은 448차원 특징 h가 두 헤드에 공통으로 들어간다. <a href="https://github.com/THU-MIG/RepViT/blob/298f42075eda5d2e6102559fad260c970769d34e/model/repvit.py#L162-L215">증류 옵션을 켠 분류기</a>는 학습 때 두 출력을 따로 반환하고 평가 때 두 로짓을 평균한다. 각 헤드의 BN을 선형층에 먼저 접으면 (W₁h+b₁ + W₂h+b₂)/2를 하나의 선형층으로 계산할 수 있다. softmax를 각 헤드에 먼저 적용한 뒤 확률을 평균하면 일반적으로 값이 달라진다.</p><div class="eq"><span class="cap">핵심 식</span>K = a·(K₃ + pad(K₁) + I)　·　b = a·(b₃ + b₁ − μ) + β</div></section>
+<section><h2><span class="n">03</span>숫자로 확인하기</h2><p><strong>설명용 계산.</strong> 한 채널의 3×3 필터에서 중앙과 오른쪽만 각각 2와 −1이고 편향은 1이다. 중앙 입력 3, 오른쪽 입력 2라면 출력은 5다. 1×1 경로는 0.5×3 + 0.5 = 2, 항등 경로는 3이다. 바깥 BN의 a = 0.5, μ = 2, β = 1이면 최종 출력은 5다. 병합 커널의 중앙은 1.75, 오른쪽은 −0.5, 편향은 0.75다. 아래 코드는 오른쪽 이웃이 패딩인 경우도 확인한다.</p><figure><svg viewBox="0 0 480 164" role="img" aria-label="가상 입력의 최종 출력값 · 내부 · 세 경로:5, 내부 · 병합:5, 경계 · 세 경로:6, 경계 · 병합:6" style="width:100%;display:block">
+    <g fill="var(--ink)" font-size="15"><g transform="translate(0 6)">
+          <text x="8" y="21">내부 · 세 경로</text>
+          <rect x="142" y="7" width="268" height="16" rx="3" fill="var(--rule)"/>
+          <rect x="142" y="7" width="223.33" height="16" rx="3" fill="var(--accent)"/>
+          <text x="470" y="21" text-anchor="end">5</text></g><g transform="translate(0 44)">
+          <text x="8" y="21">내부 · 병합</text>
+          <rect x="142" y="7" width="268" height="16" rx="3" fill="var(--rule)"/>
+          <rect x="142" y="7" width="223.33" height="16" rx="3" fill="var(--accent)"/>
+          <text x="470" y="21" text-anchor="end">5</text></g><g transform="translate(0 82)">
+          <text x="8" y="21">경계 · 세 경로</text>
+          <rect x="142" y="7" width="268" height="16" rx="3" fill="var(--rule)"/>
+          <rect x="142" y="7" width="268.00" height="16" rx="3" fill="var(--accent)"/>
+          <text x="470" y="21" text-anchor="end">6</text></g><g transform="translate(0 120)">
+          <text x="8" y="21">경계 · 병합</text>
+          <rect x="142" y="7" width="268" height="16" rx="3" fill="var(--rule)"/>
+          <rect x="142" y="7" width="268.00" height="16" rx="3" fill="var(--accent)"/>
+          <text x="470" y="21" text-anchor="end">6</text></g></g></svg>
+    <figcaption>설명용 예제 · 가상 입력의 최종 출력값 · 막대는 0에서 시작한다.</figcaption></figure><details open><summary>Python 3으로 계산 확인</summary><pre class="eq" style="white-space:pre-wrap;overflow-wrap:anywhere">def branches(center, right):
+    spatial = 2 * center - right + 1
+    point = 0.5 * center + 0.5
+    return 0.5 * (spatial + point + center - 2) + 1
+
+def fused(center, right):
+    return 1.75 * center - 0.5 * right + 0.75
+
+for pair in [(3, 2), (3, 0), (0, 0), (-2, 4)]:
+    assert branches(*pair) == fused(*pair)
+assert fused(3, 2) == 5
+assert fused(3, 0) == 6</pre></details></section>
+<section><h2><span class="n">04</span>실험 설계와 실패 조건</h2><p><strong>코드 검증 · 2026-12-21.</strong> <a href="https://github.com/THU-MIG/RepViT/releases/download/v1.0/repvit_m1_0_distill_300e.pth">저자 공개 M1.0 증류 가중치(300에폭)</a>를 불러와 원본은 보존하고 복사본에만 <a href="https://github.com/THU-MIG/RepViT/blob/298f42075eda5d2e6102559fad260c970769d34e/utils.py#L227">replace_batchnorm</a>을 적용했다. CPU FP32, 단일 스레드, PyTorch 2.8.0, torchvision 0.23.0, timm 0.9.16에서 확인했다. RepVGGDW 23개가 각각 단일 합성곱이 되면서 Conv2d 모듈 수는 126개에서 103개로, Linear는 2개에서 1개로 바뀌었다. 등록 파라미터 수는 7,302,796개에서 6,810,312개로 줄었다. 뒤의 수를 백만 단위 소수 첫째 자리로 반올림하면 논문 표의 6.8M과 일치한다.</p>
+    <p>배치 1의 3×224×224 입력을 사용했다. 모두 0인 입력, 좌상단 세 채널만 1인 입력, 시드 21의 표준정규 입력에서 변환 전후 로짓의 최대 절대 차이는 각각 약 1.53×10⁻⁵, 1.67×10⁻⁵, 8.34×10⁻⁶이었다. 이 검사는 세 입력에서 부동소수점 변환을 점검한다. 실제 사진의 분류 정확도와 정수 커널 속도는 별도 평가가 필요하다.</p>
+    <details><summary>저자 저장소에서 검증하기 · Python과 PyTorch</summary><p>저자 저장소 커밋 298f420의 루트에 위 파일을 원래 이름으로 놓고 실행한다. 계산 환경에 따라 마지막 자릿수가 달라질 수 있다.</p><pre class="eq" style="white-space:pre-wrap;overflow-wrap:anywhere">from copy import deepcopy
+import torch
+from torch import nn
+from model.repvit import repvit_m1_0, RepVGGDW
+from utils import replace_batchnorm
+
+torch.set_num_threads(1)
+model = repvit_m1_0(distillation=True).eval()
+state = torch.load(&quot;repvit_m1_0_distill_300e.pth&quot;,
+                   map_location=&quot;cpu&quot;, weights_only=True)
+model.load_state_dict(state[&quot;model&quot;], strict=True)
+fused = deepcopy(model)
+replace_batchnorm(fused)
+fused.eval()
+
+for net in (model, fused):
+    print(sum(p.numel() for p in net.parameters()))
+    for cls in (RepVGGDW, nn.Conv2d, nn.Linear):
+        print(cls.__name__, sum(isinstance(m, cls)
+                                for m in net.modules()))
+
+zeros = torch.zeros(1, 3, 224, 224)
+corner = zeros.clone()
+corner[:, :, 0, 0] = 1
+rng = torch.Generator().manual_seed(21)
+noise = torch.randn(zeros.shape, generator=rng)
+with torch.inference_mode():
+    for x in (zeros, corner, noise):
+        a, b = model(x), fused(x)
+        print((a - b).abs().max().item())
+        torch.testing.assert_close(a, b, atol=1e-4, rtol=1e-4)</pre></details>
+    <p><strong>제품 적용 가설.</strong> 합성곱을 합쳐도 SE와 GELU의 실행 위치에 따라 전체 지연이 달라질 수 있다. 동일한 실제 촬영 세션으로 FP32 원본, 병합본, 내보낸 그래프, INT8 변환본을 순서대로 비교한다. PTQ는 병합본에서 다시 보정한다. 목표 NPU와 컴파일러 버전을 고정하고 배치 1에서 예열 후 장치 동기화를 포함해 추론 전용과 전처리·복사·후처리 포함 p95를 따로 잰다. CPU 전환 횟수와 조명별 재현율도 기록한다.</p><div class="note"><b>주의할 점</b> 훈련 모드의 배치 통계는 입력에 따라 바뀐다. 고정된 이동 통계를 쓰는 평가 모드에서 비교한다. 바깥 BN을 빼먹거나 두 헤드의 가중치만 평균하고 편향을 버리면 로짓이 달라진다. 입력 의존적인 SE나 GELU는 이 덧셈으로 제거할 수 없다.</div></section>
+<section><h2><span class="n">05</span>연구 결과의 해석</h2><p><strong>논문 결과.</strong> <a href="https://openaccess.thecvf.com/content/CVPR2024/papers/Wang_RepViT_Revisiting_Mobile_CNN_From_ViT_Perspective_CVPR_2024_paper.pdf">CVPR 2024 표 1·2</a>에서 RepViT-M1.0의 ImageNet-1K 224×224, 300에폭 Top-1은 증류 없이 78.6%, RegNetY-16GF 교사로 증류하면 80.0%다. 차이는 1.4%p다. 증류 450에폭의 80.3%를 비교하면 학습 기간도 달라진다.</p>
+    <p>논문의 1.0 ms는 iPhone 12, Core ML Tools, 배치 1에서 보고한 분류 모델 지연이다. 해당 측정 설명에는 연산별 정밀도와 카메라 전후처리 포함 범위가 명시되지 않았다. 다른 NPU의 INT8 지연이나 카메라 전체 처리 시간으로 환산하지 않는다.</p><p>이어서 읽기 · <a href="efficient-backbone.html">경량 백본</a> · <a href="knowledge-distillation.html">Knowledge Distillation</a> · <a href="structural-reparameterization.html">Structural Re-parameterization</a> · <a href="peft-adapters.html">PEFT — Adapter·Prefix·IA³</a> · <a href="quantization-error.html">양자화 오차 분석과 혼합 정밀도</a></p></section>
+
+  <footer>
+    <h2>더 읽을거리</h2>
+    <ul>
+      <li><a href="https://arxiv.org/abs/2307.09283">RepViT: Revisiting Mobile CNN From ViT Perspective (CVPR 2024)</a></li>
+      <li><a href="https://github.com/THU-MIG/RepViT/blob/298f42075eda5d2e6102559fad260c970769d34e/model/repvit.py">RepViT · 저자 모델 구현</a></li>
+      <li><a href="https://github.com/THU-MIG/RepViT/blob/298f42075eda5d2e6102559fad260c970769d34e/export_coreml.py">RepViT · Core ML 변환 코드</a></li>
+      <li><a href="https://arxiv.org/abs/2101.03697">RepVGG</a></li>
+      <li><a href="https://arxiv.org/abs/2206.04040">MobileOne</a></li>
+      <li><a href="https://arxiv.org/abs/1801.04381">MobileNetV2</a></li>
+      <li><a href="https://arxiv.org/abs/2311.05317">RepQ</a></li>
+    </ul>
+    <p class="colophon">AI Concepts Archive · 자동 생성 학습 노트 · 2026-12-21</p>
+  </footer>
+
+</div>

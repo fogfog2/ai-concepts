@@ -406,8 +406,8 @@
       "title": "경량 백본",
       "subtitle": "휴대폰에서 도는 신경망",
       "stage": "arch",
-      "summary": "공간과 채널을 분리해 8~9배를 아끼는 법, 그리고 FLOPs 를 줄여도 안 빨라지는 이유.",
-      "updated": "2026-12-12",
+      "summary": "분리 합성곱과 확장 블록의 비용을 따로 계산하고 MobileNetV4의 연산 위치와 메모리 전송량을 살펴본다.",
+      "updated": "2026-12-21",
       "slug": "efficient-backbone",
       "tags": [
         "vision",
@@ -430,6 +430,23 @@
         "arch"
       ],
       "url": "docs/graph-neural-networks.html",
+      "local": true,
+      "hasVideo": false
+    },
+    {
+      "title": "RepViT · 모바일 CNN의 배포 변환",
+      "subtitle": "분류 헤드가 두 개인데 왜 배포 모델에는 하나만 남을까?",
+      "stage": "arch",
+      "summary": "RepViT-M1.0의 깊이별 합성곱과 증류 헤드를 각각 병합한다. 합성 입력으로 변환 오차를 확인하고, ImageNet 정확도와 장치 지연을 해석한다.",
+      "updated": "2026-12-21",
+      "slug": "repvit",
+      "tags": [
+        "vision",
+        "arch",
+        "on-device",
+        "efficiency"
+      ],
+      "url": "docs/repvit.html",
       "local": true,
       "hasVideo": false
     },
@@ -976,8 +993,8 @@
       "title": "PEFT — Adapter·Prefix·IA³",
       "subtitle": "LoRA 말고도 있는 길",
       "stage": "align",
-      "summary": "어디에 무엇을 끼워넣을지의 선택지 비교. 추론 지연이 갈리는 지점.",
-      "updated": "2026-08-10",
+      "summary": "그룹별 합성곱의 LoRA 병합 조건과 RepViT의 계수 수를 계산하고 BN 통계와 학습 파라미터를 구분한다.",
+      "updated": "2026-12-21",
       "slug": "peft-adapters",
       "tags": [
         "common",
@@ -1203,8 +1220,8 @@
       "title": "Knowledge Distillation",
       "subtitle": "큰 모델의 판단을 옮겨 담다",
       "stage": "infer",
-      "summary": "정답 대신 큰 모델의 확률 분포를 배우게 하는 것이 왜 더 나은가.",
-      "updated": "2026-08-10",
+      "summary": "온도에 따른 오답의 확률비와 KL 기울기를 계산하고, 교사가 틀릴 때 학생을 평가하는 방법을 다룬다.",
+      "updated": "2026-12-21",
       "slug": "knowledge-distillation",
       "tags": [
         "common",
