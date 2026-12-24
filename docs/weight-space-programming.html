@@ -281,7 +281,7 @@ for alpha in [0.0, 0.5, 1.0]:
 <p><a href="lora.html">LoRA</a>도 작은 ΔW를 만들지만 A·B를 데이터와 경사로 학습한다. 위 투영 예제의 ΔW는 랭크 1 이하이지만 계산 이유가 다르다. 변화량의 모양이 저랭크라는 사실만으로 같은 학습법이 되지는 않는다. <a href="https://arxiv.org/abs/2202.05262">ROME</a>는 사실 연관을 표적 편집하는 별도 방법으로, 범용 LLM이 자연어 목표를 해석해 편집안을 구성하는 접근과 구분한다.</p>
 </section>
 <section>
-<h2><span class="n">05</span>어디에 쓰고, 어떻게 검증할 것인가</h2>
+<h2><span class="n">05</span>어디에 쓰고, 어떻게 검증할 것인가</h2><p>후속 연구 <a href="unwsp.html">UnWSP</a>는 확산 모델을 대상으로 Editor의 가중치 패치와 Tester의 이미지 평가를 반복해 개념 억제를 탐색한다.</p>
 <p>처음 적용할 대상은 원인과 목표가 좁은 실패다. 특정 입력에서 반복하는 소형 모델, 단순 환경의 정책, 구조를 이해할 수 있는 작은 네트워크가 출발점이 될 수 있다. 정확한 기계 동작이나 사업 지식을 새로 추가해야 하는 문제라면 가중치 편집만으로 해결된다고 가정하지 않고 데이터 기반 적응·검색·도구 연동과 비교한다.</p>
 <div class="scroller"><table class="data"><thead><tr><th>접근</th><th>변경 대상</th><th>핵심 차이</th></tr></thead><tbody>
 <tr><td>프롬프트·에이전트 개선</td><td>입력·도구·절차</td><td>대상 모델의 가중치는 고정</td></tr>
@@ -306,10 +306,10 @@ for alpha in [0.0, 0.5, 1.0]:
 <p>수정안을 고르는 데이터와 최종 시험 촬영 세션을 분리한다. 변화가 검증되면 배포용 양자화를 다시 실행하고 타깃 장비에서 같은 지표를 재측정한다. 원본 해시와 편집 차분을 보관해 되돌릴 수 있게 한다.</p>
 </section>
 
-  <p>관련 문서: <a href="unwsp.html">UnWSP</a>. 가중치 패치와 생성 결과 피드백으로 개념 억제·보존·화질의 균형을 찾는 방법.</p>
   <footer>
     <h2>더 읽을거리</h2>
     <ul>
+      <li><a href="../wsp.html">WSP 리서치 허브</a> · 분야별 논문 추세와 프롬프트 작성, <a href="wsp-lab.html">가중치 편집 검증 실험</a>.</li>
       <li><a href="https://rikiyat.github.io/blog/weight-space-programming/">Takehi et al., Sparks of Weight-Space Programming</a> — 2026-11-02. 사용자 지정 원문·초기 실험 보고.</li>
       <li><a href="https://github.com/RikiyaT/lm_understand-logs">저자 공개 로그·하네스·편집 코드</a> — 실험별 프롬프트, 모델 effort, 허용 도구, 최종 산출물.</li>
       <li><a href="https://huggingface.co/RikiyaT/Qwen3.5-0.8B-weight-space-programming">편집 Qwen 체크포인트와 재실행 기록</a> — 원문 결과·별도 재실행·설정 차이를 구분한다.</li>

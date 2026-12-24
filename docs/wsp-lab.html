@@ -1,0 +1,270 @@
+<meta charset="utf-8">
+<title>WSP 검증 실험 — 조명이 바뀌면 왜 불량이 될까?</title>
+
+<style>
+  /* 목록 페이지와 같은 톤. 문서 자체의 팔레트를 건드리지 않도록
+     currentColor 대신 자체 변수를 쓰고, 라이트/다크 양쪽을 정의한다. */
+  .site-nav {
+    --nav-bg: #f4f4f2; --nav-fg: #4d5654; --nav-line: #d5d7d3; --nav-hi: #0f6f63;
+    position: sticky; top: 0; z-index: 50;
+    display: flex; align-items: center; gap: .55rem;
+    padding: .5rem 1.1rem;
+    font: 500 .74rem/1 ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace;
+    letter-spacing: .06em;
+    background: var(--nav-bg);
+    color: var(--nav-fg);
+    border-bottom: 1px solid var(--nav-line);
+  }
+  @media (prefers-color-scheme: dark) {
+    .site-nav { --nav-bg: #101211; --nav-fg: #9fa9a6; --nav-line: #242927; --nav-hi: #3fc9b4; }
+  }
+  :root[data-theme="dark"] .site-nav { --nav-bg: #101211; --nav-fg: #9fa9a6; --nav-line: #242927; --nav-hi: #3fc9b4; }
+  :root[data-theme="light"] .site-nav { --nav-bg: #f4f4f2; --nav-fg: #4d5654; --nav-line: #d5d7d3; --nav-hi: #0f6f63; }
+  .site-nav a { color: var(--nav-fg); text-decoration: none; }
+  .site-nav a:hover, .site-nav a:focus-visible { color: var(--nav-hi); outline: none; }
+  .site-nav .sep { opacity: .45; }
+  .site-nav .cur { opacity: .7; }
+  @media print { .site-nav { display: none; } }
+</style>
+<nav class="site-nav"><a href="../index.html">← AI CONCEPTS</a><span class="sep">/</span><span class="cur">WSP 검증 실험</span></nav>
+<link rel="stylesheet" href="../docs-nav.css">
+<script src="../docs-nav.js" defer></script>
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<style>
+  :root {
+    --paper: #f1f0ec;
+    --panel: #e9e6df;
+    --ink: #25231f;
+    --ink-soft: #555149;
+    --ink-faint: #79746b;
+    --rule: #d4cec2;
+    --rule-strong: #aaa292;
+    --accent: #65502d;
+    --accent-fill: #e8ddc6;
+    --accent-line: #93743c;
+    --muted: #858071;
+    --muted-fill: #e2dfd6;
+    --warn: #9a432a;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+    --paper: #151410;
+    --panel: #201e18;
+    --ink: #eee8dc;
+    --ink-soft: #b9b1a1;
+    --ink-faint: #918775;
+    --rule: #343027;
+    --rule-strong: #514a3c;
+    --accent: #d6b675;
+    --accent-fill: #352a17;
+    --accent-line: #ab8749;
+    --muted: #a0937d;
+    --muted-fill: #28241d;
+    --warn: #e59c7d;
+    }
+  }
+  :root[data-theme="dark"] {
+    --paper: #151410;
+    --panel: #201e18;
+    --ink: #eee8dc;
+    --ink-soft: #b9b1a1;
+    --ink-faint: #918775;
+    --rule: #343027;
+    --rule-strong: #514a3c;
+    --accent: #d6b675;
+    --accent-fill: #352a17;
+    --accent-line: #ab8749;
+    --muted: #a0937d;
+    --muted-fill: #28241d;
+    --warn: #e59c7d;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: "Pretendard Variable", Pretendard, "Apple SD Gothic Neo",
+      "Noto Sans KR", "Malgun Gothic", ui-sans-serif, -apple-system, "Segoe UI", Roboto, sans-serif;
+    line-height: 1.75;
+    word-break: keep-all;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .mono, .eyebrow, .spec dt, .spec dd, code, .kicker, figcaption .tag {
+    font-family: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+  }
+
+  a { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: 2px; }
+  a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+  .sheet {
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 3.5rem 1.5rem 5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 2.8rem;
+  }
+
+  .backlink {
+    display: inline-flex; align-items: center; gap: 0.4rem;
+    font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+    font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase;
+    color: var(--ink-faint); text-decoration: none; margin-bottom: -1.6rem;
+  }
+  .backlink:hover { color: var(--accent); }
+
+  .masthead { display: flex; flex-direction: column; gap: 0.85rem; }
+  .eyebrow { margin: 0; font-size: 0.7rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--accent); }
+  h1 { margin: 0; font-size: clamp(2.2rem, 7.5vw, 3.4rem); font-weight: 800; letter-spacing: -0.035em; line-height: 1.0; }
+  .subtitle { margin: 0; font-size: clamp(1rem, 2.6vw, 1.2rem); font-weight: 700; color: var(--ink-soft); letter-spacing: -0.01em; text-wrap: balance; }
+  .dek { margin: 0.2rem 0 0; max-width: 62ch; color: var(--ink-soft); font-size: 1.02rem; }
+
+  .spec { margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr)); border-top: 1px solid var(--rule-strong); border-bottom: 1px solid var(--rule-strong); }
+  .spec > div { padding: 0.85rem 1rem 0.9rem; border-left: 1px solid var(--rule); }
+  .spec > div:first-child { border-left: none; padding-left: 0; }
+  .spec dt { margin: 0 0 0.25rem; font-size: 0.65rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-faint); }
+  .spec dd { margin: 0; font-size: 0.93rem; color: var(--ink); font-variant-numeric: tabular-nums; }
+
+  section { display: flex; flex-direction: column; gap: 1rem; }
+  section > h2 {
+    margin: 0; display: grid; grid-template-columns: 2.1rem 1fr; gap: 0.85rem; align-items: start;
+    font-size: 1.3rem; font-weight: 800; letter-spacing: -0.02em; line-height: 1.35; text-wrap: balance;
+  }
+  section > h2 .n {
+    font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+    font-size: 0.78rem; font-weight: 500; color: var(--accent);
+    border: 1px solid var(--rule-strong); border-radius: 2px;
+    text-align: center; line-height: 1.55rem; height: 1.7rem; margin-top: 0.2rem;
+    font-variant-numeric: tabular-nums;
+  }
+  section p { margin: 0; max-width: 66ch; }
+  section ul { margin: 0; padding-left: 1.15rem; max-width: 66ch; display: flex; flex-direction: column; gap: 0.55rem; }
+  section li::marker { color: var(--accent); }
+
+  strong { font-weight: 700; }
+  em { font-style: normal; color: var(--accent); font-weight: 600; }
+  code { font-size: 0.87em; background: var(--panel); border: 1px solid var(--rule); border-radius: 3px; padding: 0.05em 0.35em; white-space: nowrap; }
+
+  .eq {
+    background: var(--panel); border: 1px solid var(--rule); border-left: 3px solid var(--accent-line);
+    padding: 1rem 1.1rem; overflow-x: auto;
+    font-family: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 0.98rem; white-space: nowrap;
+  }
+  .eq .cap { display: block; font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-faint); margin-bottom: 0.5rem; white-space: normal; }
+  .eq .line + .line { margin-top: 0.45rem; }
+
+  figure { margin: 0.4rem 0; background: var(--panel); border: 1px solid var(--rule); }
+  .plate { overflow-x: auto; padding: 1.2rem 1rem 0.5rem; }
+  .plate svg { display: block; min-width: 620px; width: 100%; height: auto; }
+  figcaption { border-top: 1px solid var(--rule); padding: 0.7rem 1rem 0.8rem; font-size: 0.84rem; color: var(--ink-soft); line-height: 1.6; }
+  figcaption .tag { color: var(--accent); font-size: 0.67rem; letter-spacing: 0.12em; text-transform: uppercase; margin-right: 0.5rem; }
+
+  .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 0; border: 1px solid var(--rule); background: var(--panel); }
+  .pair > div { padding: 0.95rem 1.05rem 1.05rem; }
+  .pair > div + div { border-left: 1px solid var(--rule); }
+  .pair .kicker { display: block; font-size: 0.66rem; letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 0.45rem; }
+  .pair .fast .kicker { color: var(--accent); }
+  .pair .slow .kicker { color: var(--muted); }
+  .pair .fast { border-top: 2px solid var(--accent-line); }
+  .pair .slow { border-top: 2px solid var(--muted); }
+  .pair p { margin: 0; font-size: 0.9rem; color: var(--ink-soft); }
+  .pair .slow p { color: var(--ink-faint); }
+
+  .note { border: 1px solid var(--rule); border-top: 2px solid var(--accent-line); background: var(--panel); padding: 1rem 1.1rem; font-size: 0.93rem; color: var(--ink-soft); max-width: 66ch; }
+  .note b { color: var(--ink); }
+
+  table.data { border-collapse: collapse; font-size: 0.88rem; min-width: 30rem; }
+  .scroller { overflow-x: auto; border: 1px solid var(--rule); background: var(--panel); }
+  table.data th, table.data td { text-align: left; padding: 0.6rem 0.9rem; border-bottom: 1px solid var(--rule); }
+  table.data th { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: 0.66rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-faint); font-weight: 500; }
+  table.data td { color: var(--ink-soft); font-variant-numeric: tabular-nums; }
+  table.data tr:last-child td { border-bottom: none; }
+  table.data td.hi { color: var(--accent); font-weight: 700; }
+
+  footer { border-top: 1px solid var(--rule-strong); padding-top: 1.4rem; display: flex; flex-direction: column; gap: 0.9rem; font-size: 0.88rem; color: var(--ink-soft); }
+  footer h2 { margin: 0; font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: 0.7rem; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-faint); }
+  footer ul { margin: 0; padding-left: 1.15rem; display: flex; flex-direction: column; gap: 0.45rem; }
+  .colophon { color: var(--ink-faint); font-size: 0.8rem; border-top: 1px solid var(--rule); padding-top: 0.9rem; }
+
+  @media (max-width: 560px) {
+    .pair { grid-template-columns: 1fr; }
+    .pair > div + div { border-left: none; }
+    .spec > div { border-left: none; padding-left: 0; }
+  }
+  @media (prefers-reduced-motion: reduce) { * { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; } }
+</style>
+
+<div class="sheet">
+
+  <a class="backlink" href="../index.html">&larr; AI Concepts Archive</a>
+
+  <header class="masthead">
+    <p class="eyebrow">Weight Space Programming · 2026-12-24</p>
+    <h1>WSP 검증 실험</h1>
+    <p class="subtitle">가중치 하나를 고치고 다른 조건에서 다시 시험한다</p>
+    <p class="dek">가상 금속판의 검사 모델로 판정 기준 변경과 직접 편집을 비교한다. 밝은 조명에서 찾은 수정안이 어두운 조명에서도 통하는지 확인한다.</p>
+  </header>
+<!-- vision-reel:start -->
+<link rel="stylesheet" href="../vision-reels.css?v=3">
+<script src="../vision-reels.js?v=4" defer></script>
+<div id="video-explainer"><details class="vision-reel vr-candidate" id="candidate-e582a8b063fff2f9">
+  <summary><span>Weight Space Programming · WSP 검증 실험 · 같은 부품인데 왜 불량이 됐을까?</span><small>개념 해설 · 1분 45초</small></summary><div class="vr-content">
+  <p><strong>제작 방식</strong> · 가상 금속판의 3D 투영과 선형 분류기의 18개 판정 결과를 그렸습니다. Supertonic 3 한국어 F2로 수정 전후의 차이를 해설합니다.</p>
+  <video controls playsinline preload="none" data-poster="../media/vision/wsp-lab/overview.preview.jpg" src="../media/vision/wsp-lab/overview.mp4" aria-label="Weight Space Programming · WSP 검증 실험 · 같은 부품인데 왜 불량이 됐을까?"><track kind="captions" src="../media/vision/wsp-lab/ko.vtt" srclang="ko" label="한국어"></video>
+  <div class="vr-votes" role="group" aria-label="내 영상 평가" data-video-id="wsp-lab/overview.mp4">
+      <button type="button" data-vote="like" aria-pressed="false">좋아요</button>
+      <button type="button" data-vote="dislike" aria-pressed="false">싫어요</button>
+      <span role="status"></span></div><div class="vr-links"><a href="../videos.html">영상 보관함</a><a href="../media/vision/wsp-lab/script.txt">시간표와 전체 대본</a><a href="https://rikiyat.github.io/blog/weight-space-programming/">참고 자료</a></div></div></details></div>
+
+<!-- vision-reel:end -->
+  <dl class="spec">
+    <div><dt>입력</dt><dd>위치와 조명</dd></div>
+    <div><dt>모델</dt><dd>선형 분류기</dd></div>
+    <div><dt>비교</dt><dd>6개 위치 × 3개 조명</dd></div>
+    <div><dt>자료</dt><dd>합성 데이터</dd></div>
+  </dl>
+
+<section>
+<h2><span class="n">01</span>밝은 곳에서만 부품을 잘못 거부한다면</h2>
+<p><a href="../wsp.html">WSP 리서치 허브</a>에서 연구 흐름을 확인하고 <a href="../wsp.html#prompt">편집 프롬프트</a>를 작성할 수 있다. 여기서는 요청문에 왜 보존 조건을 넣어야 하는지 가상 검사기로 확인한다.</p>
+<p>가로 60 mm, 세로 40 mm, 두께 6 mm의 금속판에 지름 10 mm의 구멍이 있다. 가로 방향 중심 편차가 1 mm 이상이면 불량으로 정한다. 실제 영상을 처리하지 않고, 센서가 읽은 편차와 밝기 지수 두 값을 선형 분류기의 입력으로 제공한다.</p>
+<div class="eq"><span class="cap">원본 가중치 [1, 0.4]</span><div class="line">점수 = 측정 편차 / 1 mm + 0.4 × 밝기 지수</div><div class="line">점수 ≥ 1 이면 불량</div></div>
+<p>밝기 지수는 밝음 +1, 보통 0, 어두움 −1이다. 편차가 0.8 mm인 정상 판의 점수는 밝을 때 1.2다. 정상인데도 거부된다. 이 실패를 고치되 다른 조명에서 놓치는 불량을 늘리지 않는 것이 목표다.</p>
+<figure><img style="width:100%" src="../media/vision/wsp-lab/figure-1.png" alt="중심 편차 0.8 mm인 가상 금속판의 형상과 불량 판정 기준"><figcaption>도판 1. 설계 치수로 투영한 가상 금속판. 실측 자료와 구분한다.</figcaption></figure>
+</section>
+<section>
+<h2><span class="n">02</span>판정 기준과 가중치를 따로 바꾼다</h2>
+<p><a href="weight-space-programming.html">Weight-Space Programming</a>에서 편집자 역할의 언어 모델은 목표와 증거를 보고 대상 가중치를 직접 읽거나 쓰는 코드를 제안할 수 있다. 이 실험에서는 편집 원리를 분리하기 위해 두 후보를 직접 설계했다. 언어 모델의 탐색 성능은 측정하지 않았다.</p>
+<p>A는 점수를 그대로 둔 채 기준을 1.4로 높인다. B는 기준을 유지하고 밝기 가중치를 0으로 만든다. 가중치 변화량은 [0, −0.4]다. 밝은 곳에서 본 정상 판은 A와 B 모두 통과한다. 이제 밝기와 위치를 바꿔 보자.</p>
+<figure><img style="width:100%" src="../media/vision/wsp-lab/figure-2.png" alt="원본과 판정 기준 변경, 밝기 계수 변경의 점수 비교"><figcaption>도판 2. 밝은 조명에서 편차 0.8 mm인 조건 하나를 비교했다.</figcaption></figure>
+</section>
+<section id="experiment">
+<h2><span class="n">03</span>검증 실험</h2>
+<p>위치 여섯 가지를 조명 세 가지에서 반복한다. 밝은 여섯 조건은 설계에 쓰고, 보통과 어두운 열두 조건은 보존 여부를 확인하는 데 쓴다. 격자 한 칸은 조건 하나다. 정수로 0.1 단위까지 계산해 경계에서 반올림 오류를 피한다.</p>
+<div id="probe"></div><script src="../wsp-probe.js" defer></script>
+<p>원본은 정상 판을 한 번 거부하고 불량을 두 번 놓친다. A는 정상 거부를 없애지만 불량을 다섯 번 놓친다. 예를 들어 어두울 때 편차 1.6 mm의 점수는 1.2다. 기준을 1.4로 올리면서 이 불량까지 통과한다. B는 18개 조건에서 모두 맞힌다.</p>
+<p>밝기 항을 출력에서 빼는 단순 후처리도 같은 결과를 낸다. 위치 정보가 정확하면 이 합성 문제의 정답을 이미 알 수 있기 때문이다. 위치 센서가 0.2 mm씩 작게 읽으면 B도 편차 1 mm인 판을 세 조명에서 모두 놓친다. 이는 한 형상을 세 번 검사한 결과다.</p>
+<figure><img style="width:100%" src="../media/vision/wsp-lab/figure-3.png" alt="오판 건수는 원본 3건, 기준 변경 5건, 가중치 변경 0건, 센서 오차 추가 시 3건"><figcaption>도판 3. 각 조건에서 정상 9건, 불량 9건을 검사했다. 세 조명에서 같은 부품 형상을 반복한다.</figcaption></figure>
+</section>
+<section id="downloads">
+<h2><span class="n">04</span>개발자에게 필요한 기록</h2>
+<p>편집 전 모델 버전, 실패한 입력, 바꿔도 되는 층, 관측 가능한 값과 실행 예산을 지정한다. 원본과 간단한 보정도 함께 평가한다. 탐색에서 보지 않은 조건에서 불량 누락이 늘어나면 변경을 거부한다. 저장한 복사본을 다시 열어 같은 점수가 나오는지도 점검한다.</p>
+<p><a href="../media/vision/wsp-lab/wsp-lab.pdf">인쇄용 PDF</a> · <a href="../media/vision/wsp-lab/experiment.zip" download>실험 코드, 재실행 안내와 원자료</a> · <a href="../media/vision/wsp-lab/overview.mp4" download>본편 MP4</a> · <a href="../media/vision/wsp-lab/ko.vtt" download>한국어 자막</a></p>
+</section>
+
+  <footer>
+    <h2>더 읽을거리</h2>
+    <ul>
+      <li><a href="https://rikiyat.github.io/blog/weight-space-programming/">Takehi et al. · Sparks of Weight-Space Programming</a> (2026) · 가중치 직접 편집을 제안한 원 보고.</li>
+      <li><a href="https://github.com/RikiyaT/lm_understand-logs">공식 코드와 실험 로그</a> · 실제 편집자에게 허용한 입력과 실행 기록.</li>
+      <li><a href="https://arxiv.org/abs/2612.35333">Metzl et al. · 뇌우 예측 모델의 직접 편집 실험</a> · 단순 보정과 다른 계절의 대조 시험을 설계한 사례.</li>
+      <li><a href="../wsp.html#fields">분야별 검증 질문과 프롬프트</a> · <a href="weight-space-learning.html">가중치 공간 학습</a>.</li>
+    </ul>
+    <p class="colophon">AI Concepts Archive · 자동 생성 학습 노트 · 2026-12-24</p>
+  </footer>
+
+</div>

@@ -895,6 +895,23 @@
       "hasVideo": false
     },
     {
+      "hasLab": true,
+      "title": "WSP 검증 실험",
+      "subtitle": "조명이 바뀌면 왜 불량이 될까?",
+      "stage": "align",
+      "summary": "Weight Space Programming으로 바꿀 가중치와 보존할 동작을 정한다. 검사 모델을 18개 조건에서 비교하고 연구 동향과 프롬프트 작성으로 이어간다.",
+      "updated": "2026-12-24",
+      "slug": "wsp-lab",
+      "tags": [
+        "common",
+        "alignment",
+        "training"
+      ],
+      "url": "docs/wsp-lab.html",
+      "local": true,
+      "hasVideo": true
+    },
+    {
       "title": "Weight-Space Programming",
       "subtitle": "LLM이 신경망 가중치를 읽고 고친다",
       "stage": "align",

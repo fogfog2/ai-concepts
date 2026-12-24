@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080d14">
+  <meta name="description" content="Weight Space Programming과 관련 분야의 논문 추세, 한국어 영상, 프롬프트 작성과 가중치 편집 실험">
+  <title>WSP 리서치 허브 · AI Concepts</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath stroke='%2355e6c2' stroke-width='4' d='M16 1v30M1 16h30M5 5l22 22M5 27L27 5'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="wsp.css">
+  <script src="data/wsp.js" defer></script>
+  <script src="wsp-surface.js" defer></script>
+  <script src="wsp.js" defer></script>
+  <script src="vision-reels.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#overview">본문으로 이동</a>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="index.html"><svg viewBox="0 0 36 36" aria-hidden="true"><path d="M18 1v34M1 18h34M3.28 9l29.44 18M9 3.28l18 29.44M3.28 27L32.72 9M9 32.72L27 3.28"/></svg>AI Concepts</a>
+    <nav aria-label="WSP 탐색"><a href="#overview" aria-current="location">개요</a><a href="#fields">관련 분야</a><a href="#prompt">프롬프트 랩</a><a href="#lab">검증 실험</a><button id="shelf" aria-haspopup="dialog"><i data-icon="bookmark"></i>내 서재<span hidden></span></button></nav>
+    <button id="update" title="데이터 기준과 업데이트" aria-haspopup="dialog"><span class="status"></span><span id="stamp"></span><i data-icon="refresh"></i></button>
+  </div>
+</header>
+<main>
+  <section class="hero" id="overview">
+    <div class="wrap">
+      <div class="art"><canvas id="surface" aria-label="가중치 공간에서 원본과 편집 지점을 이은 개념도"></canvas></div>
+      <div class="intro">
+        <div class="kicker">WEIGHT SPACE PROGRAMMING</div>
+        <h1>WSP 리서치 허브</h1>
+        <p>언어 모델이 신경망의 가중치를 직접 읽고 수정하는 기술입니다. <br>최신 연구를 살펴보고, 내 모델에 맞는 편집 실험을 설계하세요.</p>
+        <div class="actions"><a class="primary" href="#prompt"><i data-icon="terminal"></i>프롬프트 만들기</a><button id="play" class="secondary"><i data-icon="play"></i>해설 영상<span>1:45</span></button></div>
+      </div>
+      <button id="motion" class="icon" aria-label="그림 움직임 멈추기"><i data-icon="pause"></i></button>
+    </div>
+  </section>
+  <div class="wrap">
+    <div class="dashboard">
+      <section class="panel trends">
+        <div class="row"><h2><i data-icon="trend"></i>연구 트렌드<button class="icon" id="about" aria-label="집계 기준 보기"><i data-icon="info"></i></button></h2>
+          <div class="tools"><div class="switch" aria-label="집계 방식"><button aria-pressed="true" id="weekly">주간</button><button id="total" aria-pressed="false">누적</button></div>
+          <select id="period" aria-label="표시 기간"><option value="4">최근 4주</option><option value="8" selected>최근 8주</option></select></div>
+        </div>
+        <div id="legend" class="actions"></div>
+        <div id="chart"><div id="plot"></div><div id="tooltip" hidden></div></div>
+        <div class="chartfoot"><span id="unit"></span><button id="papers">논문 목록<i data-icon="right"></i></button></div>
+        <div class="row digest"><p id="insight" aria-live="polite"></p><button class="more" id="analysis">흐름 읽기<i data-icon="right"></i></button></div>
+      </section>
+      <section class="panel briefing">
+        <div class="row"><h2><i data-icon="news"></i>연구 브리핑</h2><button class="more" id="allNews">전체 보기<i data-icon="right"></i></button></div>
+        <div id="news"></div>
+      </section>
+    </div>
+    <section id="fields" class="block">
+      <div class="row"><h2>관련 분야 탐색</h2><a class="more" href="docs/weight-space-programming.html">WSP 기초 읽기<i data-icon="arrow"></i></a></div>
+      <div id="topics"></div>
+    </section>
+    <section id="prompt" class="block">
+      <div class="row"><h2>프롬프트 랩</h2><button class="more" id="reset"><i data-icon="refresh"></i>초기화</button></div>
+      <p class="sub">모델 접근 범위와 성공 조건을 정하면 실험 요청문이 바뀝니다. 입력 내용은 이 탭에서만 처리합니다.</p>
+      <div class="builder">
+        <form class="panel" id="builder">
+          <div class="row"><h3>실험 조건</h3><button class="more" id="llmExample" type="button">LLM 반복 응답 예시<i data-icon="right"></i></button></div>
+          <div class="pair"><label>연구 방향<select name="field" id="field"></select></label><label>모델 접근<select name="access"><option value="weights">가중치 읽기 · 편집</option><option value="read">가중치 읽기 전용</option><option value="api">API 입출력만</option></select></label></div>
+          <label>대상 모델과 버전<input name="model" placeholder="예시 · 사내 분류기 v1.2" autocomplete="off"></label>
+          <label>바꾸려는 동작과 실패 사례<textarea name="goal" rows="2"></textarea></label>
+          <label>유지할 동작과 중단 기준<textarea name="keep" rows="2"></textarea></label>
+          <div class="pair"><label>비교 방법<input name="baseline"></label><label>대상 모델 실행 예산<input name="budget" value="탐색용 순전파 최대 20회"></label></div>
+        </form>
+        <div class="panel result">
+          <div class="row"><h3><i data-icon="terminal"></i>실험 요청문</h3><button id="copy" class="primary"><i data-icon="copy"></i>복사</button></div>
+          <div id="added"></div>
+          <pre id="output" tabindex="0" aria-label="생성된 실험 요청문"></pre>
+          <button class="more" id="exportPrompt"><i data-icon="down"></i>텍스트 저장</button>
+        </div>
+      </div>
+      <div class="panel checks"><div class="row"><h3>실험 전 체크리스트 <span id="count"></span></h3><button class="more" id="clear">체크 해제</button></div>
+        <div id="tasks"></div><p id="saveStatus">체크 상태만 이 브라우저에 저장합니다.</p>
+      </div>
+    </section>
+    <section class="block" id="lab">
+      <div class="row"><h2>가중치 편집 검증 실험</h2><button class="more" id="watch"><i data-icon="play"></i>해설 영상</button></div>
+      <p class="sub">영상 속 가상 금속판으로 실험해 보세요. 구멍 중심이 1 mm 이상 벗어나면 불량입니다.</p>
+      <div id="probe" class="panel"></div>
+      <div class="links" id="resources">
+        <a href="docs/wsp-lab.html">실험 해설<i data-icon="arrow"></i></a>
+        <a href="media/vision/wsp-lab/wsp-lab.pdf">인쇄용 PDF<i data-icon="down"></i></a>
+        <a href="media/vision/wsp-lab/experiment.zip" download>코드와 원자료<i data-icon="down"></i></a>
+        <a href="media/vision/wsp-lab/script.txt">시간별 대본<i data-icon="arrow"></i></a>
+      </div>
+    </section>
+  </div>
+</main>
+<footer><div class="wrap row"><a href="index.html">AI Concepts</a><a href="#overview">맨 위로 ↑</a></div></footer>
+<dialog id="detail" aria-labelledby="dialogTitle"><div class="row"><h2 id="dialogTitle"></h2><button class="icon close" aria-label="닫기"><i data-icon="close"></i></button></div><div id="detailBody"></div></dialog>
+<dialog id="movie" aria-label="가중치 편집 한국어 해설">
+  <div class="row"><h2>같은 부품인데 왜 불량이 됐을까?</h2><button class="icon close" aria-label="영상 닫기"><i data-icon="close"></i></button></div>
+  <video controls playsinline preload="none" poster="media/vision/wsp-lab/overview.preview.jpg" src="media/vision/wsp-lab/overview.mp4">
+    <track kind="captions" src="media/vision/wsp-lab/ko.vtt" srclang="ko" label="한국어">
+  </video>
+  <div class="links"><a href="media/vision/wsp-lab/script.txt">대본</a><a href="media/vision/wsp-lab/overview.mp4" download>MP4 저장</a>
+    <div class="votes" data-video-id="wsp-lab/overview.mp4"><button data-vote="like" aria-pressed="false">좋아요</button><button data-vote="dislike" aria-pressed="false">싫어요</button><span class="sr" role="status"></span></div>
+  </div>
+</dialog>
+<div id="toast" role="status"></div>
+<script src="wsp-probe.js" defer></script>
+</body></html>
