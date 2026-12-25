@@ -368,7 +368,7 @@
       ],
       "url": "docs/autoencoders-vae.html",
       "local": true,
-      "hasVideo": false
+      "hasVideo": true
     },
     {
       "title": "U-Net과 인코더·디코더",
@@ -431,7 +431,7 @@
       ],
       "url": "docs/graph-neural-networks.html",
       "local": true,
-      "hasVideo": false
+      "hasVideo": true
     },
     {
       "title": "RepViT · 모바일 CNN의 배포 변환",
@@ -479,7 +479,7 @@
       ],
       "url": "docs/diffusion-models.html",
       "local": true,
-      "hasVideo": false
+      "hasVideo": true
     },
     {
       "title": "CLIP",
