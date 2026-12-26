@@ -1,0 +1,303 @@
+<meta charset="utf-8">
+<title>ORB와 거리 비율 검사 — 가장 닮은 딸기 씨를 고르면 왜 틀릴까?</title>
+
+<style>
+  /* 목록 페이지와 같은 톤. 문서 자체의 팔레트를 건드리지 않도록
+     currentColor 대신 자체 변수를 쓰고, 라이트/다크 양쪽을 정의한다. */
+  .site-nav {
+    --nav-bg: #f4f4f2; --nav-fg: #4d5654; --nav-line: #d5d7d3; --nav-hi: #0f6f63;
+    position: sticky; top: 0; z-index: 50;
+    display: flex; align-items: center; gap: .55rem;
+    padding: .5rem 1.1rem;
+    font: 500 .74rem/1 ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace;
+    letter-spacing: .06em;
+    background: var(--nav-bg);
+    color: var(--nav-fg);
+    border-bottom: 1px solid var(--nav-line);
+  }
+  @media (prefers-color-scheme: dark) {
+    .site-nav { --nav-bg: #101211; --nav-fg: #9fa9a6; --nav-line: #242927; --nav-hi: #3fc9b4; }
+  }
+  :root[data-theme="dark"] .site-nav { --nav-bg: #101211; --nav-fg: #9fa9a6; --nav-line: #242927; --nav-hi: #3fc9b4; }
+  :root[data-theme="light"] .site-nav { --nav-bg: #f4f4f2; --nav-fg: #4d5654; --nav-line: #d5d7d3; --nav-hi: #0f6f63; }
+  .site-nav a { color: var(--nav-fg); text-decoration: none; }
+  .site-nav a:hover, .site-nav a:focus-visible { color: var(--nav-hi); outline: none; }
+  .site-nav .sep { opacity: .45; }
+  .site-nav .cur { opacity: .7; }
+  @media print { .site-nav { display: none; } }
+</style>
+<nav class="site-nav"><a href="../index.html">← AI CONCEPTS</a><span class="sep">/</span><span class="cur">ORB와 거리 비율 검사</span></nav>
+<link rel="stylesheet" href="../docs-nav.css">
+<script src="../docs-nav.js" defer></script>
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<style>
+  :root {
+    --paper: #f7f8f5;
+    --panel: #eaf0ef;
+    --ink: #142d3c;
+    --ink-soft: #405969;
+    --ink-faint: #596d77;
+    --rule: #cbd8d6;
+    --rule-strong: #91aba9;
+    --accent: #006b66;
+    --accent-fill: #daeeeb;
+    --accent-line: #17867e;
+    --muted: #708683;
+    --muted-fill: #e3ebe8;
+    --warn: #b44621;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+    --paper: #0d202b;
+    --panel: #132d3b;
+    --ink: #ebf5f3;
+    --ink-soft: #c5d8db;
+    --ink-faint: #a1bbc4;
+    --rule: #31505a;
+    --rule-strong: #5a818a;
+    --accent: #6fe0d1;
+    --accent-fill: #1e453f;
+    --accent-line: #57c1b4;
+    --muted: #94a8a4;
+    --muted-fill: #1f3a45;
+    --warn: #ffb48b;
+    }
+  }
+  :root[data-theme="dark"] {
+    --paper: #0d202b;
+    --panel: #132d3b;
+    --ink: #ebf5f3;
+    --ink-soft: #c5d8db;
+    --ink-faint: #a1bbc4;
+    --rule: #31505a;
+    --rule-strong: #5a818a;
+    --accent: #6fe0d1;
+    --accent-fill: #1e453f;
+    --accent-line: #57c1b4;
+    --muted: #94a8a4;
+    --muted-fill: #1f3a45;
+    --warn: #ffb48b;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: "Pretendard Variable", Pretendard, "Apple SD Gothic Neo",
+      "Noto Sans KR", "Malgun Gothic", ui-sans-serif, -apple-system, "Segoe UI", Roboto, sans-serif;
+    line-height: 1.75;
+    word-break: keep-all;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .mono, .eyebrow, .spec dt, .spec dd, code, .kicker, figcaption .tag {
+    font-family: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+  }
+
+  a { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: 2px; }
+  a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+  .sheet {
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 3.5rem 1.5rem 5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 2.8rem;
+  }
+
+  .backlink {
+    display: inline-flex; align-items: center; gap: 0.4rem;
+    font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+    font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase;
+    color: var(--ink-faint); text-decoration: none; margin-bottom: -1.6rem;
+  }
+  .backlink:hover { color: var(--accent); }
+
+  .masthead { display: flex; flex-direction: column; gap: 0.85rem; }
+  .eyebrow { margin: 0; font-size: 0.7rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--accent); }
+  h1 { margin: 0; font-size: clamp(2.2rem, 7.5vw, 3.4rem); font-weight: 800; letter-spacing: -0.035em; line-height: 1.0; }
+  .subtitle { margin: 0; font-size: clamp(1rem, 2.6vw, 1.2rem); font-weight: 700; color: var(--ink-soft); letter-spacing: -0.01em; text-wrap: balance; }
+  .dek { margin: 0.2rem 0 0; max-width: 62ch; color: var(--ink-soft); font-size: 1.02rem; }
+
+  .spec { margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr)); border-top: 1px solid var(--rule-strong); border-bottom: 1px solid var(--rule-strong); }
+  .spec > div { padding: 0.85rem 1rem 0.9rem; border-left: 1px solid var(--rule); }
+  .spec > div:first-child { border-left: none; padding-left: 0; }
+  .spec dt { margin: 0 0 0.25rem; font-size: 0.65rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-faint); }
+  .spec dd { margin: 0; font-size: 0.93rem; color: var(--ink); font-variant-numeric: tabular-nums; }
+
+  section { display: flex; flex-direction: column; gap: 1rem; }
+  section > h2 {
+    margin: 0; display: grid; grid-template-columns: 2.1rem 1fr; gap: 0.85rem; align-items: start;
+    font-size: 1.3rem; font-weight: 800; letter-spacing: -0.02em; line-height: 1.35; text-wrap: balance;
+  }
+  section > h2 .n {
+    font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+    font-size: 0.78rem; font-weight: 500; color: var(--accent);
+    border: 1px solid var(--rule-strong); border-radius: 2px;
+    text-align: center; line-height: 1.55rem; height: 1.7rem; margin-top: 0.2rem;
+    font-variant-numeric: tabular-nums;
+  }
+  section p { margin: 0; max-width: 66ch; }
+  section ul { margin: 0; padding-left: 1.15rem; max-width: 66ch; display: flex; flex-direction: column; gap: 0.55rem; }
+  section li::marker { color: var(--accent); }
+
+  strong { font-weight: 700; }
+  em { font-style: normal; color: var(--accent); font-weight: 600; }
+  code { font-size: 0.87em; background: var(--panel); border: 1px solid var(--rule); border-radius: 3px; padding: 0.05em 0.35em; white-space: nowrap; }
+
+  .eq {
+    background: var(--panel); border: 1px solid var(--rule); border-left: 3px solid var(--accent-line);
+    padding: 1rem 1.1rem; overflow-x: auto;
+    font-family: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 0.98rem; white-space: nowrap;
+  }
+  .eq .cap { display: block; font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-faint); margin-bottom: 0.5rem; white-space: normal; }
+  .eq .line + .line { margin-top: 0.45rem; }
+
+  figure { margin: 0.4rem 0; background: var(--panel); border: 1px solid var(--rule); }
+  .plate { overflow-x: auto; padding: 1.2rem 1rem 0.5rem; }
+  .plate svg { display: block; min-width: 620px; width: 100%; height: auto; }
+  figcaption { border-top: 1px solid var(--rule); padding: 0.7rem 1rem 0.8rem; font-size: 0.84rem; color: var(--ink-soft); line-height: 1.6; }
+  figcaption .tag { color: var(--accent); font-size: 0.67rem; letter-spacing: 0.12em; text-transform: uppercase; margin-right: 0.5rem; }
+
+  .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 0; border: 1px solid var(--rule); background: var(--panel); }
+  .pair > div { padding: 0.95rem 1.05rem 1.05rem; }
+  .pair > div + div { border-left: 1px solid var(--rule); }
+  .pair .kicker { display: block; font-size: 0.66rem; letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 0.45rem; }
+  .pair .fast .kicker { color: var(--accent); }
+  .pair .slow .kicker { color: var(--muted); }
+  .pair .fast { border-top: 2px solid var(--accent-line); }
+  .pair .slow { border-top: 2px solid var(--muted); }
+  .pair p { margin: 0; font-size: 0.9rem; color: var(--ink-soft); }
+  .pair .slow p { color: var(--ink-faint); }
+
+  .note { border: 1px solid var(--rule); border-top: 2px solid var(--accent-line); background: var(--panel); padding: 1rem 1.1rem; font-size: 0.93rem; color: var(--ink-soft); max-width: 66ch; }
+  .note b { color: var(--ink); }
+
+  table.data { border-collapse: collapse; font-size: 0.88rem; min-width: 30rem; }
+  .scroller { overflow-x: auto; border: 1px solid var(--rule); background: var(--panel); }
+  table.data th, table.data td { text-align: left; padding: 0.6rem 0.9rem; border-bottom: 1px solid var(--rule); }
+  table.data th { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: 0.66rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-faint); font-weight: 500; }
+  table.data td { color: var(--ink-soft); font-variant-numeric: tabular-nums; }
+  table.data tr:last-child td { border-bottom: none; }
+  table.data td.hi { color: var(--accent); font-weight: 700; }
+
+  footer { border-top: 1px solid var(--rule-strong); padding-top: 1.4rem; display: flex; flex-direction: column; gap: 0.9rem; font-size: 0.88rem; color: var(--ink-soft); }
+  footer h2 { margin: 0; font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: 0.7rem; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-faint); }
+  footer ul { margin: 0; padding-left: 1.15rem; display: flex; flex-direction: column; gap: 0.45rem; }
+  .colophon { color: var(--ink-faint); font-size: 0.8rem; border-top: 1px solid var(--rule); padding-top: 0.9rem; }
+
+  @media (max-width: 560px) {
+    .pair { grid-template-columns: 1fr; }
+    .pair > div + div { border-left: none; }
+    .spec > div { border-left: none; padding-left: 0; }
+  }
+  @media (prefers-reduced-motion: reduce) { * { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; } }
+</style>
+
+<div class="sheet">
+
+  <a class="backlink" href="../index.html">&larr; AI Concepts Archive</a>
+
+  <header class="masthead">
+    <p class="eyebrow">73편 · ORB matching · 2026-12-26</p>
+    <h1>ORB와 거리 비율 검사</h1>
+    <p class="subtitle">가장 닮은 딸기 씨를 고르면 왜 틀릴까?</p>
+    <p class="dek">35° 회전 사진에서 ORB 후보 400쌍을 두 이웃의 해밍 거리 비율로 걸렀습니다.</p>
+  </header>
+<!-- vision-reel:start -->
+<link rel="stylesheet" href="../vision-reels.css?v=3">
+<script src="../vision-reels.js?v=4" defer></script>
+<div id="video-explainer"><details class="vision-reel vr-candidate" id="candidate-a7c202c864c36a04">
+  <summary><span>ORB와 거리 비율 검사 · 가장 닮은 딸기 씨를 고르면 왜 틀릴까?</span><small>73편 본편 · 1분 19초</small></summary><div class="vr-content">
+  <p><strong>제작 방식</strong> · 35° 회전 사진에서 ORB 후보 400쌍을 두 이웃의 해밍 거리 비율로 걸렀습니다. Supertonic 3 한국어 F2 해설입니다.</p>
+  <video controls playsinline preload="none" data-poster="../media/vision/orb-ratio-test/overview.preview.jpg" src="../media/vision/orb-ratio-test/overview.mp4" aria-label="ORB와 거리 비율 검사 · 가장 닮은 딸기 씨를 고르면 왜 틀릴까?"><track kind="captions" src="../media/vision/orb-ratio-test/ko.vtt" srclang="ko" label="한국어"></video>
+  <div class="vr-votes" role="group" aria-label="내 영상 평가" data-video-id="orb-ratio-test/overview.mp4">
+      <button type="button" data-vote="like" aria-pressed="false">좋아요</button>
+      <button type="button" data-vote="dislike" aria-pressed="false">싫어요</button>
+      <span role="status"></span></div><div class="vr-links"><a href="../videos.html">영상 보관함</a><a href="../media/vision/orb-ratio-test/script.txt">시간표와 전체 대본</a><a href="../videos.html?series=71-75">71–75편 모아보기</a><a href="#experiment">웹 실험</a><a href="#downloads">실험 자료</a><a href="https://doi.org/10.1109/ICCV.2011.6126544">참고 자료</a><a href="ransac-inliers.html#candidate-d9088920d5dfdfb5">다음 편 · RANSAC과 기하 검증</a></div></div></details></div>
+
+<!-- vision-reel:end -->
+  <dl class="spec">
+    <div><dt>입력</dt><dd>사진 1장</dd></div>
+    <div><dt>평가 대상</dt><dd>후보 400쌍</dd></div>
+    <div><dt>바꾼 조건</dt><dd>거리 비율</dd></div>
+    <div><dt>지표</dt><dd>오연결 (쌍)</dd></div>
+  </dl>
+
+<section><h2><span class="n">01</span> 어떤 점을 다시 찾을까?</h2>
+<p>딸기 한 장의 사진에서 같은 표면 위치를 찾는다. 원본의 중앙 정사각형을 480 × 480픽셀로 줄였다. 입력은 흑백이고 표시용 사진에는 색을 남겼다. 실제 과일을 다시 촬영한 결과와는 차이가 있다.</p>
+<figure>
+<a href="../media/vision/orb-ratio-test/figure-1.png"><img width="3000" height="1750" loading="lazy" src="../media/vision/orb-ratio-test/figure-1.png" alt="가장 닮은 딸기 씨를 고르면 왜 틀릴까?" style="display:block;width:100%;height:auto"></a>
+<figcaption><span class="tag">FIG. 01</span>노란 원은 원래 점 또는 그 점을 옮긴 정답이다. 파란 십자는 계산으로 찾은 위치다.　<a href="../media/vision/orb-ratio-test/figure-1.png" download>원본 PNG</a></figcaption>
+</figure>
+</section>
+<section><h2><span class="n">02</span> ORB와 거리 비율 검사의 계산 과정</h2>
+<p>ORB는 여러 해상도에서 검출한 특징점의 방향에 맞춰 밝기 비교 쌍을 정한다. 256비트 부호가 다른 자리 수가 해밍 거리다. 여기에 두 이웃의 거리 비율 검사를 별도로 적용했다. 첫 거리 < 기준 × 둘째 거리인 쌍을 남긴다.</p>
+<figure>
+<a href="../media/vision/orb-ratio-test/figure-2.png"><img width="3000" height="1750" loading="lazy" src="../media/vision/orb-ratio-test/figure-2.png" alt="계산 과정" style="display:block;width:100%;height:auto"></a>
+<figcaption><span class="tag">FIG. 02</span>사진 속 좌표와 중간 계산을 본편과 같은 실험에서 가져왔다.　<a href="../media/vision/orb-ratio-test/figure-2.png" download>원본 PNG</a></figcaption>
+</figure>
+</section>
+<section id="experiment"><h2><span class="n">03</span> 거리 비율 바꿔 보기</h2>
+<p>실제 회전 위치와 3픽셀 넘게 떨어진 쌍을 오연결로 센다. 비율을 바꿔도 후보의 좌표는 고정된다. 아래에서 한 점의 오차와 전체 결과를 함께 확인해 보자.</p>
+<style>
+#fruit-test {background:var(--panel);padding:clamp(14px,3vw,26px);border:1px solid var(--rule);border-radius:14px}
+#fruit-test .pair {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:center}
+#fruit-test button {font:inherit;font-weight:bold;color:var(--ink);background:var(--paper);border:1px solid var(--rule-strong);padding:9px 13px;border-radius:8px;cursor:pointer}
+#fruit-test [aria-pressed="true"] {color:var(--paper);background:var(--accent);border-color:var(--accent)}
+#fruit-test img {width:100%;height:auto;border-radius:6px} #fruit-test [hidden] {display:none}
+#fruit-test .options {display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}
+#fruit-test strong {display:block;font-size:2rem;line-height:1.35;color:var(--accent)}
+#fruit-test p {font-size:1rem;margin:10px 0}
+@media(max-width:600px){#fruit-test .pair {grid-template-columns:1fr;gap:4px}}
+</style>
+<div id="fruit-test">
+<div class="options" role="group" aria-label="거리 비율"><button type="button" aria-pressed="true">전체</button><button type="button" aria-pressed="false">&lt; 0.9</button><button type="button" aria-pressed="false">&lt; 0.75</button><button type="button" aria-pressed="false">&lt; 0.55</button></div>
+<div class="pair"><div><img src="../media/vision/orb-ratio-test/example-0.jpg" alt="전체에서 비교한 위치" width="720" height="720" ><img src="../media/vision/orb-ratio-test/example-1.jpg" alt="&lt; 0.9에서 비교한 위치" width="720" height="720" hidden><img src="../media/vision/orb-ratio-test/example-2.jpg" alt="&lt; 0.75에서 비교한 위치" width="720" height="720" hidden><img src="../media/vision/orb-ratio-test/example-3.jpg" alt="&lt; 0.55에서 비교한 위치" width="720" height="720" hidden></div>
+<div aria-live="polite"><p>오연결 (쌍)</p><strong>125</strong>
+<p class="details">남긴 400쌍   ·   정답 275쌍</p><p class="point">표시한 점의 오차 189.64 px  ·  채택</p>
+<p>노란 원은 정답, 파란 십자는 계산한 위치다.</p></div></div></div>
+<script>
+(() => {
+ const root=document.getElementById("fruit-test"), rows=[{"condition": "전체", "value": "125", "detail": "남긴 400쌍   ·   정답 275쌍", "file": "example-0.jpg", "point": "표시한 점의 오차 189.64 px  ·  채택"}, {"condition": "< 0.9", "value": "42", "detail": "남긴 299쌍   ·   정답 257쌍", "file": "example-1.jpg", "point": "표시한 점의 오차 189.64 px  ·  채택"}, {"condition": "< 0.75", "value": "11", "detail": "남긴 232쌍   ·   정답 221쌍", "file": "example-2.jpg", "point": "표시한 점의 오차 189.64 px  ·  제외"}, {"condition": "< 0.55", "value": "5", "detail": "남긴 185쌍   ·   정답 180쌍", "file": "example-3.jpg", "point": "표시한 점의 오차 189.64 px  ·  제외"}];
+ const buttons=root.querySelectorAll("button"), images=root.querySelectorAll("img");
+ buttons.forEach((button,i)=>button.addEventListener("click",()=>{
+    buttons.forEach((b,j)=>{b.setAttribute("aria-pressed",String(i===j));images[j].hidden=i!==j});
+    root.querySelector("strong").textContent=rows[i].value;
+    root.querySelector(".details").textContent=rows[i].detail;
+    root.querySelector(".point").textContent=rows[i].point;
+ }));
+})();
+</script>
+<div class="scroller"><table class="data" style="width:100%"><thead><tr><th>거리 비율</th><th>오연결 (쌍)</th><th>보조 지표</th></tr></thead><tbody><tr><th scope="row">전체</th><td>125</td><td>남긴 400쌍   ·   정답 275쌍</td></tr><tr><th scope="row">&lt; 0.9</th><td>42</td><td>남긴 299쌍   ·   정답 257쌍</td></tr><tr><th scope="row">&lt; 0.75</th><td>11</td><td>남긴 232쌍   ·   정답 221쌍</td></tr><tr><th scope="row">&lt; 0.55</th><td>5</td><td>남긴 185쌍   ·   정답 180쌍</td></tr></tbody></table></div>
+</section>
+<section><h2><span class="n">04</span> 어디까지 믿을 수 있을까?</h2>
+<p>가장 가까운 두 후보의 차이가 작은 점을 빼면 오연결이 줄어든다. 정확히 연결했던 점도 빠지므로 정답 수와 남긴 쌍 수를 함께 확인한다. 이 실험에서는 서로 반대 방향으로도 일치하는지 검사하지 않았다.</p>
+<figure>
+<a href="../media/vision/orb-ratio-test/figure-3.png"><img width="3000" height="1750" loading="lazy" src="../media/vision/orb-ratio-test/figure-3.png" alt="오연결 (쌍) 비교" style="display:block;width:100%;height:auto"></a>
+<figcaption><span class="tag">FIG. 03</span>같은 사진을 네 조건에서 계산했다. 각 조건은 별도로 촬영한 표본이 아니다.　<a href="../media/vision/orb-ratio-test/figure-3.png" download>원본 PNG</a></figcaption>
+</figure>
+<p>촬영 각도에 따른 곡면 변형과 가림은 포함하지 않았다. 선별대에 적용하려면 여러 개체와 조명에서 별도로 검증해야 한다.</p></section>
+<section id="downloads"><h2><span class="n">05</span> 실험 자료</h2>
+<p><a href="../media/vision/orb-ratio-test/notes.pdf" download>도판과 해설 PDF</a> · <a href="../media/vision/orb-ratio-test/experiment.zip" download>실험 코드·사진·측정값 ZIP</a></p>
+<p><a href="../media/vision/orb-ratio-test/overview.mp4" download>본편 MP4</a> · <a href="../media/vision/orb-ratio-test/ko.vtt" download>한국어 자막</a> · <a href="../media/vision/orb-ratio-test/script.txt">해설 대본</a></p>
+<p>ZIP에 연속 실험 5편을 함께 담았다. 압축을 풀고 README.md에 따라 실행한 뒤 results.json의 73번 항목에서 이 편의 원본 좌표와 오차를 확인할 수 있다.</p>
+</section>
+
+  <footer>
+    <h2>더 읽을거리</h2>
+    <ul>
+      <li><a href="https://doi.org/10.1109/ICCV.2011.6126544">Rublee 외 · ORB: An efficient alternative to SIFT or SURF</a></li>
+      <li><a href="https://github.com/opencv/opencv/blob/4.x/modules/features2d/src/orb.cpp">OpenCV 구현</a></li>
+      <li><a href="https://commons.wikimedia.org/wiki/File:Closeup_of_a_strawberry.jpg">Scott Bauer · USDA ARS K9188-1</a> · 공개 사진을 자르고 크기와 방향을 바꿔 사용했다.</li>
+      <li><a href="../videos.html?series=71-75">딸기 표면 실험 5편 모아보기</a></li>
+      <li><a href="https://www.cs.ubc.ca/~lowe/papers/ijcv04.pdf">Lowe · 1·2순위 거리의 비율 검사</a> · 여기서는 ORB 부호의 해밍 거리에 적용했다.</li>
+    </ul>
+    <p class="colophon">AI Concepts Archive · 자동 생성 학습 노트 · 2026-12-26</p>
+  </footer>
+
+</div>

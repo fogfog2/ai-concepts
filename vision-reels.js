@@ -36,7 +36,7 @@
   const kind = document.getElementById('video-kind');
   const search = document.getElementById('video-search');
   const selectedSeries = new URLSearchParams(location.search).get('series');
-  if (kind && ['34-55', '58-67', '68-70'].includes(selectedSeries)) {
+  if (kind && ['34-55', '58-67', '68-70', '71-75'].includes(selectedSeries)) {
     kind.value = selectedSeries;
   }
   function read(id) {
@@ -84,7 +84,7 @@
   filter?.addEventListener('change', update);
   kind?.addEventListener('change', () => {
     const url = new URL(location.href);
-    if (['34-55', '58-67', '68-70'].includes(kind.value)) url.searchParams.set('series', kind.value);
+    if (['34-55', '58-67', '68-70', '71-75'].includes(kind.value)) url.searchParams.set('series', kind.value);
     else url.searchParams.delete('series');
     history.replaceState(null, '', url);
     update();

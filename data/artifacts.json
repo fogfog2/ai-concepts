@@ -1899,6 +1899,101 @@
       "hasVideo": true
     },
     {
+      "hasLab": true,
+      "title": "정규화 상관 매칭",
+      "subtitle": "딸기 사진을 돌리면 왜 다른 씨를 고를까?",
+      "stage": "detect",
+      "summary": "사진만 돌리고 61×61 조각은 고정해 최고점이 옮겨 가는 과정을 비교했습니다.",
+      "updated": "2026-12-26",
+      "slug": "template-correlation",
+      "tags": [
+        "vision",
+        "feature"
+      ],
+      "url": "docs/template-correlation.html",
+      "local": true,
+      "hasVideo": true
+    },
+    {
+      "hasLab": true,
+      "title": "해리스 코너 검출",
+      "subtitle": "흐려진 딸기에서 같은 점을 다시 찾을 수 있을까?",
+      "stage": "detect",
+      "summary": "해리스 반응이 큰 32개 지점을 고르고 가우스 흐림에 따른 위치 변화를 측정했습니다.",
+      "updated": "2026-12-26",
+      "slug": "harris-repeatability",
+      "tags": [
+        "vision",
+        "feature"
+      ],
+      "url": "docs/harris-repeatability.html",
+      "local": true,
+      "hasVideo": true
+    },
+    {
+      "hasLab": true,
+      "title": "ORB와 거리 비율 검사",
+      "subtitle": "가장 닮은 딸기 씨를 고르면 왜 틀릴까?",
+      "stage": "detect",
+      "summary": "35° 회전 사진에서 ORB 후보 400쌍을 두 이웃의 해밍 거리 비율로 걸렀습니다.",
+      "updated": "2026-12-26",
+      "slug": "orb-ratio-test",
+      "tags": [
+        "vision",
+        "feature"
+      ],
+      "url": "docs/orb-ratio-test.html",
+      "local": true,
+      "hasVideo": true
+    },
+    {
+      "hasLab": true,
+      "title": "RANSAC과 기하 검증",
+      "subtitle": "같은 딸기 씨의 엉뚱한 점도 회전 검사를 통과할까?",
+      "stage": "detect",
+      "summary": "ORB 후보 400쌍에서 RANSAC의 허용 거리만 바꿔 채택된 점과 실제 오차를 대조했습니다.",
+      "updated": "2026-12-26",
+      "slug": "ransac-inliers",
+      "tags": [
+        "vision",
+        "feature"
+      ],
+      "url": "docs/ransac-inliers.html",
+      "local": true,
+      "hasVideo": true
+    },
+    {
+      "hasLab": true,
+      "title": "피라미드 루카스·카나데",
+      "subtitle": "빠르게 지나간 딸기를 작게 보면 왜 더 잘 따라갈까?",
+      "stage": "detect",
+      "summary": "같은 32픽셀 이동에서 시작 해상도만 바꿔 해리스 점 32개의 추적 오차를 측정했습니다.",
+      "updated": "2026-12-26",
+      "slug": "pyramidal-lk",
+      "tags": [
+        "vision",
+        "feature"
+      ],
+      "url": "docs/pyramidal-lk.html",
+      "local": true,
+      "hasVideo": true
+    },
+    {
+      "title": "온디바이스 손 관절 추적",
+      "subtitle": "가려진 손끝도 믿을 수 있을까?",
+      "stage": "detect",
+      "summary": "손 관절 21점과 사과를 한 기기에서 검출하고, 가림에 따른 위치 변화와 병렬 처리 시간을 측정했습니다.",
+      "updated": "2026-12-26",
+      "slug": "hand-tracking",
+      "tags": [
+        "vision",
+        "detection"
+      ],
+      "url": "https://fogfog2.github.io/ai-concepts/docs/hand-tracking.html",
+      "local": false,
+      "hasVideo": false
+    },
+    {
       "title": "지역 특징과 매칭",
       "subtitle": "같은 지점을 다시 찾기",
       "stage": "detect",
