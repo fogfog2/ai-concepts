@@ -1409,6 +1409,22 @@
       "hasVideo": true
     },
     {
+      "hasLab": true,
+      "title": "SnapBack 깊이 경계 보정",
+      "subtitle": "오렌지 껍질 끝의 점은 왜 허공에 뜰까?",
+      "stage": "apply",
+      "summary": "기본 모델을 고정한 채 깊이 경계를 고치는 방법을 살펴보고, 색 경계를 한 칸 옮겨 거리 오차를 비교합니다.",
+      "updated": "2026-12-31",
+      "slug": "snapback-depth",
+      "tags": [
+        "vision",
+        "enhance"
+      ],
+      "url": "docs/snapback-depth.html",
+      "local": true,
+      "hasVideo": true
+    },
+    {
       "title": "RAG",
       "subtitle": "모델 밖에 기억을 두다",
       "stage": "apply",
