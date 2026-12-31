@@ -8,7 +8,7 @@
   <title>WSP 리서치 허브 · AI Concepts</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath stroke='%2355e6c2' stroke-width='4' d='M16 1v30M1 16h30M5 5l22 22M5 27L27 5'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="wsp.css">
-  <script src="data/wsp.js" defer></script>
+  <script src="data/wsp.js?v=20270101-tomato" defer></script>
   <script src="wsp-surface.js" defer></script>
   <script src="wsp.js" defer></script>
   <script src="vision-reels.js" defer></script>
@@ -30,7 +30,7 @@
         <div class="kicker">WEIGHT SPACE PROGRAMMING</div>
         <h1>WSP 리서치 허브</h1>
         <p>언어 모델이 신경망의 가중치를 직접 읽고 수정하는 기술입니다. <br>최신 연구를 살펴보고, 내 모델에 맞는 편집 실험을 설계하세요.</p>
-        <div class="actions"><a class="primary" href="#prompt"><i data-icon="terminal"></i>프롬프트 만들기</a><button id="play" class="secondary"><i data-icon="play"></i>해설 영상<span>1:45</span></button></div>
+        <div class="actions"><a class="primary" href="#prompt"><i data-icon="terminal"></i>프롬프트 만들기</a><button id="play" class="secondary"><i data-icon="play"></i>해설 영상<span>2:06</span></button></div>
       </div>
       <button id="motion" class="icon" aria-label="그림 움직임 멈추기"><i data-icon="pause"></i></button>
     </div>
@@ -81,13 +81,13 @@
     </section>
     <section class="block" id="lab">
       <div class="row"><h2>가중치 편집 검증 실험</h2><button class="more" id="watch"><i data-icon="play"></i>해설 영상</button></div>
-      <p class="sub">영상 속 가상 금속판으로 실험해 보세요. 구멍 중심이 1 mm 이상 벗어나면 불량입니다.</p>
+      <p class="sub">방울토마토 팩의 가격표 색과 수량을 바꿔 보세요. 두 알이 겹쳐도 가중치 하나로 고칠 수 있을까요?</p>
       <div id="probe" class="panel"></div>
       <div class="links" id="resources">
         <a href="docs/wsp-lab.html">실험 해설<i data-icon="arrow"></i></a>
-        <a href="media/vision/wsp-lab/wsp-lab.pdf">인쇄용 PDF<i data-icon="down"></i></a>
-        <a href="media/vision/wsp-lab/experiment.zip" download>코드와 원자료<i data-icon="down"></i></a>
-        <a href="media/vision/wsp-lab/script.txt">시간별 대본<i data-icon="arrow"></i></a>
+        <a href="media/vision/wsp-lab/wsp-lab.pdf?v=20270101-tomato">인쇄용 PDF<i data-icon="down"></i></a>
+        <a href="media/vision/wsp-lab/experiment.zip?v=20270101-tomato" download>코드와 원자료<i data-icon="down"></i></a>
+        <a href="media/vision/wsp-lab/script.txt?v=20270101-tomato">시간별 대본<i data-icon="arrow"></i></a>
       </div>
     </section>
   </div>
@@ -95,14 +95,14 @@
 <footer><div class="wrap row"><a href="index.html">AI Concepts</a><a href="#overview">맨 위로 ↑</a></div></footer>
 <dialog id="detail" aria-labelledby="dialogTitle"><div class="row"><h2 id="dialogTitle"></h2><button class="icon close" aria-label="닫기"><i data-icon="close"></i></button></div><div id="detailBody"></div></dialog>
 <dialog id="movie" aria-label="가중치 편집 한국어 해설">
-  <div class="row"><h2>같은 부품인데 왜 불량이 됐을까?</h2><button class="icon close" aria-label="영상 닫기"><i data-icon="close"></i></button></div>
-  <video controls playsinline preload="none" poster="media/vision/wsp-lab/overview.preview.jpg" src="media/vision/wsp-lab/overview.mp4">
-    <track kind="captions" src="media/vision/wsp-lab/ko.vtt" srclang="ko" label="한국어">
+  <div class="row"><h2>방울토마토 다섯 알을 왜 여섯 알로 셌을까?</h2><button class="icon close" aria-label="영상 닫기"><i data-icon="close"></i></button></div>
+  <video controls playsinline preload="none" poster="media/vision/wsp-lab/overview.preview.jpg?v=20270101-tomato" src="media/vision/wsp-lab/overview.mp4?v=20270101-tomato">
+    <track kind="captions" src="media/vision/wsp-lab/ko.vtt?v=20270101-tomato" srclang="ko" label="한국어">
   </video>
-  <div class="links"><a href="media/vision/wsp-lab/script.txt">대본</a><a href="media/vision/wsp-lab/overview.mp4" download>MP4 저장</a>
+  <div class="links"><a href="media/vision/wsp-lab/script.txt?v=20270101-tomato">대본</a><a href="media/vision/wsp-lab/overview.mp4?v=20270101-tomato" download>MP4 저장</a>
     <div class="votes" data-video-id="wsp-lab/overview.mp4"><button data-vote="like" aria-pressed="false">좋아요</button><button data-vote="dislike" aria-pressed="false">싫어요</button><span class="sr" role="status"></span></div>
   </div>
 </dialog>
 <div id="toast" role="status"></div>
-<script src="wsp-probe.js" defer></script>
+<script src="wsp-probe.js?v=20270101-tomato" defer></script>
 </body></html>

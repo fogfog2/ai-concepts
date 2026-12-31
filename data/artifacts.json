@@ -897,10 +897,10 @@
     {
       "hasLab": true,
       "title": "WSP 검증 실험",
-      "subtitle": "조명이 바뀌면 왜 불량이 될까?",
+      "subtitle": "방울토마토 다섯 알을 왜 여섯 알로 셌을까?",
       "stage": "align",
-      "summary": "Weight Space Programming으로 바꿀 가중치와 보존할 동작을 정한다. 검사 모델을 18개 조건에서 비교하고 연구 동향과 프롬프트 작성으로 이어간다.",
-      "updated": "2026-12-24",
+      "summary": "빨간 가격표를 방울토마토로 세는 검사기의 가중치 하나를 고칩니다. 합성 팩 24장으로 단순 보정과 비교하고 두 알이 겹칠 때의 한계를 확인합니다.",
+      "updated": "2027-01-01",
       "slug": "wsp-lab",
       "tags": [
         "common",

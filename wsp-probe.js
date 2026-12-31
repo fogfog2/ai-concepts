@@ -1,81 +1,68 @@
-// Numeric controls mirror experiment.py. All boundary tests use integer tenths.
+// The same recorded measurements drive the hub, lesson and video.
 (() => {
-  const host=document.querySelector('#probe');
-  const shadow=host.attachShadow({mode:'open'});
-  const reference={"base":{"weight":0.4,"threshold":1.0,"drift":0.0,"rows":[{"light":1,"offset":0.0,"reading":0.0,"score":0.4,"reject":false,"truth":false,"error":"ok"},{"light":1,"offset":0.4,"reading":0.4,"score":0.8,"reject":false,"truth":false,"error":"ok"},{"light":1,"offset":0.8,"reading":0.8,"score":1.2,"reject":true,"truth":false,"error":"fp"},{"light":1,"offset":1.0,"reading":1.0,"score":1.4,"reject":true,"truth":true,"error":"ok"},{"light":1,"offset":1.2,"reading":1.2,"score":1.6,"reject":true,"truth":true,"error":"ok"},{"light":1,"offset":1.6,"reading":1.6,"score":2.0,"reject":true,"truth":true,"error":"ok"},{"light":0,"offset":0.0,"reading":0.0,"score":0.0,"reject":false,"truth":false,"error":"ok"},{"light":0,"offset":0.4,"reading":0.4,"score":0.4,"reject":false,"truth":false,"error":"ok"},{"light":0,"offset":0.8,"reading":0.8,"score":0.8,"reject":false,"truth":false,"error":"ok"},{"light":0,"offset":1.0,"reading":1.0,"score":1.0,"reject":true,"truth":true,"error":"ok"},{"light":0,"offset":1.2,"reading":1.2,"score":1.2,"reject":true,"truth":true,"error":"ok"},{"light":0,"offset":1.6,"reading":1.6,"score":1.6,"reject":true,"truth":true,"error":"ok"},{"light":-1,"offset":0.0,"reading":0.0,"score":-0.4,"reject":false,"truth":false,"error":"ok"},{"light":-1,"offset":0.4,"reading":0.4,"score":0.0,"reject":false,"truth":false,"error":"ok"},{"light":-1,"offset":0.8,"reading":0.8,"score":0.4,"reject":false,"truth":false,"error":"ok"},{"light":-1,"offset":1.0,"reading":1.0,"score":0.6,"reject":false,"truth":true,"error":"fn"},{"light":-1,"offset":1.2,"reading":1.2,"score":0.8,"reject":false,"truth":true,"error":"fn"},{"light":-1,"offset":1.6,"reading":1.6,"score":1.2,"reject":true,"truth":true,"error":"ok"}],"fp":1,"fn":2},"threshold":{"weight":0.4,"threshold":1.4,"drift":0.0,"rows":[{"light":1,"offset":0.0,"reading":0.0,"score":0.4,"reject":false,"truth":false,"error":"ok"},{"light":1,"offset":0.4,"reading":0.4,"score":0.8,"reject":false,"truth":false,"error":"ok"},{"light":1,"offset":0.8,"reading":0.8,"score":1.2,"reject":false,"truth":false,"error":"ok"},{"light":1,"offset":1.0,"reading":1.0,"score":1.4,"reject":true,"truth":true,"error":"ok"},{"light":1,"offset":1.2,"reading":1.2,"score":1.6,"reject":true,"truth":true,"error":"ok"},{"light":1,"offset":1.6,"reading":1.6,"score":2.0,"reject":true,"truth":true,"error":"ok"},{"light":0,"offset":0.0,"reading":0.0,"score":0.0,"reject":false,"truth":false,"error":"ok"},{"light":0,"offset":0.4,"reading":0.4,"score":0.4,"reject":false,"truth":false,"error":"ok"},{"light":0,"offset":0.8,"reading":0.8,"score":0.8,"reject":false,"truth":false,"error":"ok"},{"light":0,"offset":1.0,"reading":1.0,"score":1.0,"reject":false,"truth":true,"error":"fn"},{"light":0,"offset":1.2,"reading":1.2,"score":1.2,"reject":false,"truth":true,"error":"fn"},{"light":0,"offset":1.6,"reading":1.6,"score":1.6,"reject":true,"truth":true,"error":"ok"},{"light":-1,"offset":0.0,"reading":0.0,"score":-0.4,"reject":false,"truth":false,"error":"ok"},{"light":-1,"offset":0.4,"reading":0.4,"score":0.0,"reject":false,"truth":false,"error":"ok"},{"light":-1,"offset":0.8,"reading":0.8,"score":0.4,"reject":false,"truth":false,"error":"ok"},{"light":-1,"offset":1.0,"reading":1.0,"score":0.6,"reject":false,"truth":true,"error":"fn"},{"light":-1,"offset":1.2,"reading":1.2,"score":0.8,"reject":false,"truth":true,"error":"fn"},{"light":-1,"offset":1.6,"reading":1.6,"score":1.2,"reject":false,"truth":true,"error":"fn"}],"fp":0,"fn":5},"patch":{"weight":0.0,"threshold":1.0,"drift":0.0,"rows":[{"light":1,"offset":0.0,"reading":0.0,"score":0.0,"reject":false,"truth":false,"error":"ok"},{"light":1,"offset":0.4,"reading":0.4,"score":0.4,"reject":false,"truth":false,"error":"ok"},{"light":1,"offset":0.8,"reading":0.8,"score":0.8,"reject":false,"truth":false,"error":"ok"},{"light":1,"offset":1.0,"reading":1.0,"score":1.0,"reject":true,"truth":true,"error":"ok"},{"light":1,"offset":1.2,"reading":1.2,"score":1.2,"reject":true,"truth":true,"error":"ok"},{"light":1,"offset":1.6,"reading":1.6,"score":1.6,"reject":true,"truth":true,"error":"ok"},{"light":0,"offset":0.0,"reading":0.0,"score":0.0,"reject":false,"truth":false,"error":"ok"},{"light":0,"offset":0.4,"reading":0.4,"score":0.4,"reject":false,"truth":false,"error":"ok"},{"light":0,"offset":0.8,"reading":0.8,"score":0.8,"reject":false,"truth":false,"error":"ok"},{"light":0,"offset":1.0,"reading":1.0,"score":1.0,"reject":true,"truth":true,"error":"ok"},{"light":0,"offset":1.2,"reading":1.2,"score":1.2,"reject":true,"truth":true,"error":"ok"},{"light":0,"offset":1.6,"reading":1.6,"score":1.6,"reject":true,"truth":true,"error":"ok"},{"light":-1,"offset":0.0,"reading":0.0,"score":0.0,"reject":false,"truth":false,"error":"ok"},{"light":-1,"offset":0.4,"reading":0.4,"score":0.4,"reject":false,"truth":false,"error":"ok"},{"light":-1,"offset":0.8,"reading":0.8,"score":0.8,"reject":false,"truth":false,"error":"ok"},{"light":-1,"offset":1.0,"reading":1.0,"score":1.0,"reject":true,"truth":true,"error":"ok"},{"light":-1,"offset":1.2,"reading":1.2,"score":1.2,"reject":true,"truth":true,"error":"ok"},{"light":-1,"offset":1.6,"reading":1.6,"score":1.6,"reject":true,"truth":true,"error":"ok"}],"fp":0,"fn":0},"drift":{"weight":0.0,"threshold":1.0,"drift":-0.2,"rows":[{"light":1,"offset":0.0,"reading":-0.2,"score":-0.2,"reject":false,"truth":false,"error":"ok"},{"light":1,"offset":0.4,"reading":0.2,"score":0.2,"reject":false,"truth":false,"error":"ok"},{"light":1,"offset":0.8,"reading":0.6,"score":0.6,"reject":false,"truth":false,"error":"ok"},{"light":1,"offset":1.0,"reading":0.8,"score":0.8,"reject":false,"truth":true,"error":"fn"},{"light":1,"offset":1.2,"reading":1.0,"score":1.0,"reject":true,"truth":true,"error":"ok"},{"light":1,"offset":1.6,"reading":1.4,"score":1.4,"reject":true,"truth":true,"error":"ok"},{"light":0,"offset":0.0,"reading":-0.2,"score":-0.2,"reject":false,"truth":false,"error":"ok"},{"light":0,"offset":0.4,"reading":0.2,"score":0.2,"reject":false,"truth":false,"error":"ok"},{"light":0,"offset":0.8,"reading":0.6,"score":0.6,"reject":false,"truth":false,"error":"ok"},{"light":0,"offset":1.0,"reading":0.8,"score":0.8,"reject":false,"truth":true,"error":"fn"},{"light":0,"offset":1.2,"reading":1.0,"score":1.0,"reject":true,"truth":true,"error":"ok"},{"light":0,"offset":1.6,"reading":1.4,"score":1.4,"reject":true,"truth":true,"error":"ok"},{"light":-1,"offset":0.0,"reading":-0.2,"score":-0.2,"reject":false,"truth":false,"error":"ok"},{"light":-1,"offset":0.4,"reading":0.2,"score":0.2,"reject":false,"truth":false,"error":"ok"},{"light":-1,"offset":0.8,"reading":0.6,"score":0.6,"reject":false,"truth":false,"error":"ok"},{"light":-1,"offset":1.0,"reading":0.8,"score":0.8,"reject":false,"truth":true,"error":"fn"},{"light":-1,"offset":1.2,"reading":1.0,"score":1.0,"reject":true,"truth":true,"error":"ok"},{"light":-1,"offset":1.6,"reading":1.4,"score":1.4,"reject":true,"truth":true,"error":"ok"}],"fp":0,"fn":3}};
-  const cases=['원본','기준 높이기','밝기 계수 제거','센서 오차'];
-  shadow.innerHTML=`<style>
-    :host{display:block;container-type:inline-size}
-    *{box-sizing:border-box}
-    .frame{color:#ecf3fd;background:#101721;font:14px/1.7 'Noto Sans KR',system-ui,sans-serif;letter-spacing:-.02em;padding:6px;border-radius:10px;word-break:keep-all}
-    .modes{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:22px}
-    button{font:inherit;border:1px solid #314358;background:#161f2b;cursor:pointer;color:#cfdaea;padding:7px 15px;border-radius:8px}
-    button:hover,button[aria-pressed=true]{color:#62eac9;border-color:#62eac9;background:#10312e}
-    .columns{display:grid;grid-template-columns:1fr 1.6fr;align-items:center;gap:6%}
-    label{display:block;color:#c8d4e7}
-    output{float:right;color:#62eac9;font-variant-numeric:tabular-nums}
-    input{display:block;accent-color:#62eac9;width:100%;margin:10px 0 22px;cursor:pointer}
-    .matrix{width:100%;border-spacing:5px;text-align:center;table-layout:fixed}
-    th{font-size:13px;color:#bdc9da;font-weight:500}
-    td{border-radius:5px;background:#163333;color:#6fe3ce;height:41px;font-weight:600}
-    .fp{background:#402e1f;color:#ffb56b}.fn{background:#442433;color:#ffa19f}
-    .muted{color:#9badc5;font-size:13px}.score{text-align:center;margin-top:12px;font-size:16px}
-    .score b{color:#62eac9}
-    .result{border-top:1px solid #2c3949;margin-top:22px;padding-top:18px;color:#c7d5e7}
-    @container(max-width:780px){.columns{grid-template-columns:1fr;gap:15px}.frame{padding:16px}.modes{gap:6px}button{font-size:13px;padding:6px 10px}}
-    @container(max-width:460px){.frame{padding:6px}.matrix{border-spacing:3px}td,th{font-size:11px}td{height:33px}.score{font-size:14px}.modes{display:grid;grid-template-columns:1fr 1fr}}
-  </style><div class="frame">
-    <div class="modes">${cases.map(c=>'<button>'+c+'</button>').join('')}</div>
-    <div class="columns">
-      <div>
-        <label>밝기 가중치<output></output><input type="range" min="0" max="8"></label>
-        <label>불량 판정 기준<output></output><input type="range" min="6" max="16"></label>
-        <label>위치 센서 오차<output></output><input type="range" min="-4" max="4"></label>
-        <div class="muted">점수 = 측정 편차의 수치(mm) + 밝기 가중치 × 밝기 지수<br>점수가 기준 이상이면 불량으로 판정합니다.</div>
-      </div>
-      <div>
-        <table class="matrix"><caption>실제 중심 편차 (mm) · 조명별 판정</caption>
-          <thead><tr><th>조명</th>${reference.base.rows.slice(0,6).map(r=>'<th>'+r.offset.toFixed(1)+'</th>').join('')}</tr></thead>
-          <tbody></tbody>
-        </table>
-        <div class="score" role="status"></div>
-      </div>
-    </div>
-    <div class="result"></div>
-  </div>`;
-  const inputs=[...shadow.querySelectorAll('input')], outputs=shadow.querySelectorAll('output');
-  const buttons=[...shadow.querySelectorAll('button')];
-  const examples=Object.values(reference);
-  const values=d=>[d.weight,d.threshold,d.drift].map(x=>Math.round(x*10));
+  const host = document.querySelector('#probe');
+  if (!host || host.shadowRoot) return;
+  const rows = [{"id":"A-4-none","truth":4,"layout":0,"color":"none","overlap":false,"x":[4,0],"centroids":[[165.71,320.14],[417.71,326.92],[663.13,317.03],[168.98,559.93]]},{"id":"A-4-blue","truth":4,"layout":0,"color":"blue","overlap":false,"x":[4,0],"centroids":[[165.71,320.14],[417.71,326.92],[663.13,317.03],[168.98,559.93]]},{"id":"A-4-red","truth":4,"layout":0,"color":"red","overlap":false,"x":[5,1],"centroids":[[699.01,103.89],[165.71,320.14],[417.71,326.92],[663.13,317.03],[168.98,559.93]]},{"id":"A-5-none","truth":5,"layout":0,"color":"none","overlap":false,"x":[5,0],"centroids":[[165.71,320.14],[417.71,326.92],[663.13,317.03],[168.98,559.93],[419.22,565.53]]},{"id":"A-5-blue","truth":5,"layout":0,"color":"blue","overlap":false,"x":[5,0],"centroids":[[165.71,320.14],[417.71,326.92],[663.13,317.03],[168.98,559.93],[419.22,565.53]]},{"id":"A-5-red","truth":5,"layout":0,"color":"red","overlap":false,"x":[6,1],"centroids":[[699.01,103.89],[165.71,320.14],[417.71,326.92],[663.13,317.03],[168.98,559.93],[419.22,565.53]]},{"id":"A-6-none","truth":6,"layout":0,"color":"none","overlap":false,"x":[6,0],"centroids":[[165.71,320.14],[417.71,326.92],[663.13,317.03],[168.98,559.93],[667.02,561.62],[419.22,565.53]]},{"id":"A-6-blue","truth":6,"layout":0,"color":"blue","overlap":false,"x":[6,0],"centroids":[[165.71,320.14],[417.71,326.92],[663.13,317.03],[168.98,559.93],[667.02,561.62],[419.22,565.53]]},{"id":"A-6-red","truth":6,"layout":0,"color":"red","overlap":false,"x":[7,1],"centroids":[[699.01,103.89],[165.71,320.14],[417.71,326.92],[663.13,317.03],[168.98,559.93],[667.02,561.62],[419.22,565.53]]},{"id":"B-4-none","truth":4,"layout":1,"color":"none","overlap":false,"x":[4,0],"centroids":[[420.68,319.12],[669.98,324.54],[414.78,556.63],[178.8,560.89]]},{"id":"B-4-blue","truth":4,"layout":1,"color":"blue","overlap":false,"x":[4,0],"centroids":[[420.68,319.12],[669.98,324.54],[414.78,556.63],[178.8,560.89]]},{"id":"B-4-red","truth":4,"layout":1,"color":"red","overlap":false,"x":[5,1],"centroids":[[699.01,103.89],[420.68,319.12],[669.98,324.54],[414.78,556.63],[178.8,560.89]]},{"id":"B-5-none","truth":5,"layout":1,"color":"none","overlap":false,"x":[5,0],"centroids":[[420.68,319.12],[669.98,324.54],[414.78,556.63],[178.8,560.89],[667.82,563.15]]},{"id":"B-5-blue","truth":5,"layout":1,"color":"blue","overlap":false,"x":[5,0],"centroids":[[420.68,319.12],[669.98,324.54],[414.78,556.63],[178.8,560.89],[667.82,563.15]]},{"id":"B-5-red","truth":5,"layout":1,"color":"red","overlap":false,"x":[6,1],"centroids":[[699.01,103.89],[420.68,319.12],[669.98,324.54],[414.78,556.63],[178.8,560.89],[667.82,563.15]]},{"id":"B-6-none","truth":6,"layout":1,"color":"none","overlap":false,"x":[6,0],"centroids":[[172.48,314.35],[420.68,319.12],[669.98,324.54],[414.78,556.63],[178.8,560.89],[667.82,563.15]]},{"id":"B-6-blue","truth":6,"layout":1,"color":"blue","overlap":false,"x":[6,0],"centroids":[[172.48,314.35],[420.68,319.12],[669.98,324.54],[414.78,556.63],[178.8,560.89],[667.82,563.15]]},{"id":"B-6-red","truth":6,"layout":1,"color":"red","overlap":false,"x":[7,1],"centroids":[[699.01,103.89],[172.48,314.35],[420.68,319.12],[669.98,324.54],[414.78,556.63],[178.8,560.89],[667.82,563.15]]},{"id":"A-6-none-overlap","truth":6,"layout":0,"color":"none","overlap":true,"x":[5,0],"centroids":[[165.71,320.14],[417.71,326.92],[663.13,317.03],[487.42,550.61],[168.98,559.93]]},{"id":"A-6-blue-overlap","truth":6,"layout":0,"color":"blue","overlap":true,"x":[5,0],"centroids":[[165.71,320.14],[417.71,326.92],[663.13,317.03],[487.42,550.61],[168.98,559.93]]},{"id":"A-6-red-overlap","truth":6,"layout":0,"color":"red","overlap":true,"x":[6,1],"centroids":[[699.01,103.89],[165.71,320.14],[417.71,326.92],[663.13,317.03],[487.42,550.61],[168.98,559.93]]},{"id":"B-6-none-overlap","truth":6,"layout":1,"color":"none","overlap":true,"x":[5,0],"centroids":[[172.48,314.35],[490.13,322.67],[414.78,556.63],[178.8,560.89],[667.82,563.15]]},{"id":"B-6-blue-overlap","truth":6,"layout":1,"color":"blue","overlap":true,"x":[5,0],"centroids":[[172.48,314.35],[490.13,322.67],[414.78,556.63],[178.8,560.89],[667.82,563.15]]},{"id":"B-6-red-overlap","truth":6,"layout":1,"color":"red","overlap":true,"x":[6,1],"centroids":[[699.01,103.89],[172.48,314.35],[490.13,322.67],[414.78,556.63],[178.8,560.89],[667.82,563.15]]}];
+  const methods = {"base":{"weights":[1,0],"bias":0,"post":false,"rows":[{"id":"A-4-none","answer":4,"correct":true,"delta":0},{"id":"A-4-blue","answer":4,"correct":true,"delta":0},{"id":"A-4-red","answer":5,"correct":false,"delta":1},{"id":"A-5-none","answer":5,"correct":true,"delta":0},{"id":"A-5-blue","answer":5,"correct":true,"delta":0},{"id":"A-5-red","answer":6,"correct":false,"delta":1},{"id":"A-6-none","answer":6,"correct":true,"delta":0},{"id":"A-6-blue","answer":6,"correct":true,"delta":0},{"id":"A-6-red","answer":7,"correct":false,"delta":1},{"id":"B-4-none","answer":4,"correct":true,"delta":0},{"id":"B-4-blue","answer":4,"correct":true,"delta":0},{"id":"B-4-red","answer":5,"correct":false,"delta":1},{"id":"B-5-none","answer":5,"correct":true,"delta":0},{"id":"B-5-blue","answer":5,"correct":true,"delta":0},{"id":"B-5-red","answer":6,"correct":false,"delta":1},{"id":"B-6-none","answer":6,"correct":true,"delta":0},{"id":"B-6-blue","answer":6,"correct":true,"delta":0},{"id":"B-6-red","answer":7,"correct":false,"delta":1},{"id":"A-6-none-overlap","answer":5,"correct":false,"delta":-1},{"id":"A-6-blue-overlap","answer":5,"correct":false,"delta":-1},{"id":"A-6-red-overlap","answer":6,"correct":true,"delta":0},{"id":"B-6-none-overlap","answer":5,"correct":false,"delta":-1},{"id":"B-6-blue-overlap","answer":5,"correct":false,"delta":-1},{"id":"B-6-red-overlap","answer":6,"correct":true,"delta":0}],"hits":12,"stress":2},"bias":{"weights":[1,0],"bias":-1,"post":false,"rows":[{"id":"A-4-none","answer":3,"correct":false,"delta":-1},{"id":"A-4-blue","answer":3,"correct":false,"delta":-1},{"id":"A-4-red","answer":4,"correct":true,"delta":0},{"id":"A-5-none","answer":4,"correct":false,"delta":-1},{"id":"A-5-blue","answer":4,"correct":false,"delta":-1},{"id":"A-5-red","answer":5,"correct":true,"delta":0},{"id":"A-6-none","answer":5,"correct":false,"delta":-1},{"id":"A-6-blue","answer":5,"correct":false,"delta":-1},{"id":"A-6-red","answer":6,"correct":true,"delta":0},{"id":"B-4-none","answer":3,"correct":false,"delta":-1},{"id":"B-4-blue","answer":3,"correct":false,"delta":-1},{"id":"B-4-red","answer":4,"correct":true,"delta":0},{"id":"B-5-none","answer":4,"correct":false,"delta":-1},{"id":"B-5-blue","answer":4,"correct":false,"delta":-1},{"id":"B-5-red","answer":5,"correct":true,"delta":0},{"id":"B-6-none","answer":5,"correct":false,"delta":-1},{"id":"B-6-blue","answer":5,"correct":false,"delta":-1},{"id":"B-6-red","answer":6,"correct":true,"delta":0},{"id":"A-6-none-overlap","answer":4,"correct":false,"delta":-2},{"id":"A-6-blue-overlap","answer":4,"correct":false,"delta":-2},{"id":"A-6-red-overlap","answer":5,"correct":false,"delta":-1},{"id":"B-6-none-overlap","answer":4,"correct":false,"delta":-2},{"id":"B-6-blue-overlap","answer":4,"correct":false,"delta":-2},{"id":"B-6-red-overlap","answer":5,"correct":false,"delta":-1}],"hits":6,"stress":0},"patch":{"weights":[1,-1],"bias":0,"post":false,"rows":[{"id":"A-4-none","answer":4,"correct":true,"delta":0},{"id":"A-4-blue","answer":4,"correct":true,"delta":0},{"id":"A-4-red","answer":4,"correct":true,"delta":0},{"id":"A-5-none","answer":5,"correct":true,"delta":0},{"id":"A-5-blue","answer":5,"correct":true,"delta":0},{"id":"A-5-red","answer":5,"correct":true,"delta":0},{"id":"A-6-none","answer":6,"correct":true,"delta":0},{"id":"A-6-blue","answer":6,"correct":true,"delta":0},{"id":"A-6-red","answer":6,"correct":true,"delta":0},{"id":"B-4-none","answer":4,"correct":true,"delta":0},{"id":"B-4-blue","answer":4,"correct":true,"delta":0},{"id":"B-4-red","answer":4,"correct":true,"delta":0},{"id":"B-5-none","answer":5,"correct":true,"delta":0},{"id":"B-5-blue","answer":5,"correct":true,"delta":0},{"id":"B-5-red","answer":5,"correct":true,"delta":0},{"id":"B-6-none","answer":6,"correct":true,"delta":0},{"id":"B-6-blue","answer":6,"correct":true,"delta":0},{"id":"B-6-red","answer":6,"correct":true,"delta":0},{"id":"A-6-none-overlap","answer":5,"correct":false,"delta":-1},{"id":"A-6-blue-overlap","answer":5,"correct":false,"delta":-1},{"id":"A-6-red-overlap","answer":5,"correct":false,"delta":-1},{"id":"B-6-none-overlap","answer":5,"correct":false,"delta":-1},{"id":"B-6-blue-overlap","answer":5,"correct":false,"delta":-1},{"id":"B-6-red-overlap","answer":5,"correct":false,"delta":-1}],"hits":18,"stress":0},"post":{"weights":[1,0],"bias":0,"post":true,"rows":[{"id":"A-4-none","answer":4,"correct":true,"delta":0},{"id":"A-4-blue","answer":4,"correct":true,"delta":0},{"id":"A-4-red","answer":4,"correct":true,"delta":0},{"id":"A-5-none","answer":5,"correct":true,"delta":0},{"id":"A-5-blue","answer":5,"correct":true,"delta":0},{"id":"A-5-red","answer":5,"correct":true,"delta":0},{"id":"A-6-none","answer":6,"correct":true,"delta":0},{"id":"A-6-blue","answer":6,"correct":true,"delta":0},{"id":"A-6-red","answer":6,"correct":true,"delta":0},{"id":"B-4-none","answer":4,"correct":true,"delta":0},{"id":"B-4-blue","answer":4,"correct":true,"delta":0},{"id":"B-4-red","answer":4,"correct":true,"delta":0},{"id":"B-5-none","answer":5,"correct":true,"delta":0},{"id":"B-5-blue","answer":5,"correct":true,"delta":0},{"id":"B-5-red","answer":5,"correct":true,"delta":0},{"id":"B-6-none","answer":6,"correct":true,"delta":0},{"id":"B-6-blue","answer":6,"correct":true,"delta":0},{"id":"B-6-red","answer":6,"correct":true,"delta":0},{"id":"A-6-none-overlap","answer":5,"correct":false,"delta":-1},{"id":"A-6-blue-overlap","answer":5,"correct":false,"delta":-1},{"id":"A-6-red-overlap","answer":5,"correct":false,"delta":-1},{"id":"B-6-none-overlap","answer":5,"correct":false,"delta":-1},{"id":"B-6-blue-overlap","answer":5,"correct":false,"delta":-1},{"id":"B-6-red-overlap","answer":5,"correct":false,"delta":-1}],"hits":18,"stress":0}};
+  const names = {base:'원래 검사기',bias:'항상 1 빼기',patch:'가중치 편집',post:'출력에서 빼기'};
+  const url = new URL('media/vision/wsp-lab/', document.currentScript.src);
+  const root = host.attachShadow({mode:'open'});
+  const group = (id,label,options) => `<div class="group" role="group" aria-label="${label}"><b>${label}</b>
+    ${Object.entries(options).map(([value,text])=>`<button data-key="${id}" data-value="${value}">${text}</button>`).join('')}</div>`;
+  root.innerHTML = `<style>
+    :host{display:block;min-width:0;text-align:left;color:#eef8ff;background:#091724;border-radius:20px;overflow:hidden}
+    *{box-sizing:border-box}section{padding:clamp(14px,3.5vw,30px);font:15px/1.55 system-ui,sans-serif;letter-spacing:-.02em;container-type:inline-size}
+    .group{display:flex;gap:6px;align-items:center;margin:0 0 9px}.group b{width:54px;font-size:14px;color:#bdd0e3}
+    button{border:1px solid #3e556c;background:#14273a;color:inherit;font:inherit;font-weight:650;border-radius:9px;min-height:41px;flex:1;padding:6px 2px;cursor:pointer;white-space:nowrap}
+    button[aria-pressed=true]{color:#04271f;background:#62ebce;border-color:#62ebce}button:focus-visible{outline:3px solid #ffda73;outline-offset:2px}
+    .tray{aspect-ratio:7/6;max-width:420px;margin:auto;background-size:400% 600%;background-repeat:no-repeat;border-radius:14px}
+    .body{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:22px;align-items:center}
+    .stats{color:#ffdb83;text-align:center;margin:11px 0 0;font-weight:700}
+    .card{margin-top:8px;border:1px solid #31475c;padding:10px 14px;border-radius:11px}
+    .card>div{display:flex;justify-content:space-between;align-items:baseline}.card small{font-size:14px;color:#bad0df}.card b{font-size:18px}
+    .ok{color:#65f1cf}.bad{color:#ff977e}.foot{margin:18px 0 0;padding-top:13px;border-top:1px solid #324658;color:#d3e1f0}
+    @container(max-width:615px){.body{grid-template-columns:1fr;gap:5px}.tray{max-width:300px}.card{padding:8px 13px}button{font-size:14px}.group b{width:47px}}
+  </style>
+  <section>
+    <div class="body"><div>
+    ${group('truth','수량',{4:'4알',5:'5알',6:'6알'})}
+    ${group('color','가격표',{red:'빨강',blue:'파랑',none:'없음'})}
+    ${group('layout','배치',{0:'A',1:'B'})}
+    ${group('overlap','간격',{0:'떨어짐',1:'두 알 겹침 · 6알'})}
+    ${group('mask','보기',{0:'합성 팩',1:'빨간 영역'})}
+    </div><div><div class="tray" role="img"></div><div class="stats"></div></div></div>
+    <div aria-live="polite"><div class="answers"></div><div class="foot"></div></div>
+  </section>`;
+  const q=s=>root.querySelector(s);
+  const state={truth:5,color:'red',layout:0,overlap:0,mask:0};
   function update(){
-    const settings=inputs.map((el,i)=>{
-      outputs[i].textContent=(el.value/10).toFixed(1)+(i===2?' mm':'');
-      return +el.value;
-    });
-    const [weight,threshold,drift]=settings;
-    buttons.forEach((b,i)=>b.setAttribute('aria-pressed',values(examples[i]).every((v,k)=>v===settings[k])));
-    let fp=0,fn=0;
-    const rows=reference.base.rows.map(r=>{
-      const score=Math.round(r.offset*10)+drift+weight*r.light;
-      const reject=score>=threshold;
-      const error=reject===r.truth?'ok':reject?'fp':'fn';
-      if(error==='fp')fp++;
-      if(error==='fn')fn++;
-      const label={ok:'○',fp:'거부',fn:'누락'}[error];
-      const description='점수 '+(score/10).toFixed(1)+' · '+(reject?'불량':'정상')+' 판정 · '+(error==='ok'?'정답':label);
-      return '<td class="'+error+'" title="'+description+'" aria-label="'+description+'">'+label+'</td>';
-    });
-    shadow.querySelector('tbody').innerHTML=['밝음 +1','보통 0','어둠 −1'].map((light,i)=>'<tr><th>'+light+'</th>'+rows.slice(6*i,6*i+6).join('')+'</tr>').join('');
-    shadow.querySelector('.score').innerHTML='<b>'+(18-fp-fn)+' / 18 정답</b>　정상 거부 '+fp+'건 · 불량 누락 '+fn+'건';
-    const message=drift?'위치 입력에 오차가 있습니다. 센서가 정확할 때와 같은 설정으로 비교하세요.':
-      fn>reference.base.fn?'원본보다 더 많은 불량을 놓쳤습니다. 정상 거부만 보고 채택하면 안 됩니다.':
-      fp+fn===0?'18개 조건을 통과했습니다. 센서 오차를 −0.2 mm로 바꿔 보세요.':
-      '밝기 가중치를 낮추고 조명에 따라 판정이 달라지는 칸을 찾아보세요.';
-    shadow.querySelector('.result').textContent=message+' ○는 올바른 판정입니다. 여섯 형상을 조명 세 가지에서 반복한 합성 계산입니다.';
+    for(const b of root.querySelectorAll('button')){
+      b.setAttribute('aria-pressed',String(state[b.dataset.key])===b.dataset.value);
+    }
+    const i=rows.findIndex(r=>r.truth===state.truth && r.layout===state.layout && r.color===state.color && r.overlap===Boolean(state.overlap));
+    const row=rows[i], [r,p]=row.x, tray=q('.tray');
+    tray.dataset.sample=row.id;
+    tray.style.backgroundImage='url("'+new URL(state.mask?'masks.png':'packs.webp',url)+'?v=20270101-tomato")';
+    tray.style.backgroundPosition=(i%4*100/3)+'% '+(Math.floor(i/4)*20)+'%';
+    const description=state.mask?'빨간 영역':'합성 팩';
+    tray.setAttribute('aria-label',description+' · 실제 '+row.truth+'알 · '+(row.overlap?'두 알 겹침':'서로 떨어짐'));
+    q('.stats').textContent='전체 '+r+'개  ·  위쪽 '+p+'개  ·  실제 '+row.truth+'알';
+    const eq={base:r+' × 1 + '+p+' × 0',bias:r+' − 1',patch:r+' × 1 + '+p+' × (−1)',post:r+' − '+p};
+    q('.answers').innerHTML=Object.entries(methods).map(([key,v])=>{
+      const item=v.rows[i];
+      if(item.id!==row.id)throw new Error('측정 순서 불일치');
+      return `<div class="card" data-method="${key}"><div><strong>${names[key]}</strong><b class="${item.correct?'ok':'bad'}">${item.answer}알 · ${item.correct?'정답':'오답'}</b></div><small>${eq[key]} = ${item.answer}</small></div>`;
+    }).join('');
+    q('.foot').textContent=row.overlap?(p?'원래 검사기는 겹친 두 알을 하나로 세고 가격표를 한 번 더 세서 우연히 맞혔습니다.':'붙어 있는 두 알은 빨간 영역 하나입니다. 위쪽에서 빼 줄 가격표도 없습니다.'):p?'가격표만 파랑으로 바꿔 보세요. 실제 개수는 같아도 위쪽에서 세는 수가 달라집니다.':'위쪽에서 센 수가 0이므로 편집한 검사기는 전체 개수를 유지합니다. 항상 하나를 빼면 한 알이 모자랍니다.';
   }
-  inputs.forEach(el=>el.oninput=update);
-  buttons.forEach((b,i)=>b.onclick=()=>{
-    inputs.forEach((el,j)=>el.value=values(examples[i])[j]);update();
+  root.addEventListener('click',e=>{
+    const b=e.target.closest('button');
+    if(!b)return;
+    const {key,value}=b.dataset;
+    state[key]=key==='color'?value:Number(value);
+    if(key==='overlap'&&state.overlap)state.truth=6;
+    if(state.truth<6)state.overlap=0;
+    update();
   });
-  buttons[0].click();
+  update();
 })();
