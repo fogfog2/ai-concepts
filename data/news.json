@@ -1,7 +1,23 @@
 {
   "note": "archive/*.md 가 단일 출처 — 이 파일을 직접 편집하지 말 것.",
-  "checked_at": "2026-12-31",
+  "checked_at": "2027-01-01",
   "days": [
+    {
+      "date": "2026-12-31",
+      "items": [
+        {
+          "title": "Grok 5 — 제한 접근 모델의 독립 성능·가격 평가 공개",
+          "category": "모델",
+          "url": "https://artificialanalysis.ai/articles/grok-5",
+          "facts": [
+            "12월 31일 Artificial Analysis 독립 평가 공개. Grok 5는 요청 기반 제한 접근으로, 일반 공개 API나 구독 전체 적용으로 간주할 수 없다. 500K context, standard 입력/출력 $2/$6 per 1M tokens, >256K context $4/$12(AA 보고).",
+            "AA Intelligence Index v5.1.1에서 high·max 모두 60점이며 가중 작업당 토큰 비용 $2.98·$6.97. max Terminal-Bench-Science 79%, Terminal-Bench 4.1 68%, AA-Briefcase 1822 Elo. 기존 Grok 4.7 xhigh 대응 수치는 13%, 25%, 1628 Elo.",
+            "Grok 5 high와 max의 점수 반올림이 같을 뿐 모든 평가에서 동일한 결과라는 의미는 아니다. 공급사 공개 가용성/계정 조건은 별도 확인해야 한다."
+          ],
+          "takeaway": "고비용 max가 항상 가성비가 좋은 것은 아니다. 코딩·과학 업무별 평가 및 제한 접근 조건을 고려해 선택해야 한다."
+        }
+      ]
+    },
     {
       "date": "2026-12-30",
       "items": [
@@ -15,6 +31,39 @@
             "공급사 예시에서 일관성 개선을 주장하지만 동일 평가 조건의 독립 성능 점수를 확인하지 못해 점수 비교 카드에는 추가하지 않았다."
           ],
           "takeaway": "상품·도식의 일부만 연속 수정하는 워크플로에 활용 가능하다. 원본 픽셀 유지나 정확한 한글·수식 표현은 결과 검증이 필요하다."
+        },
+        {
+          "title": "Typed Streaming Decisions — 실시간 영상 이벤트 판정과 알림 규칙을 분리",
+          "category": "비전",
+          "url": "https://arxiv.org/abs/2612.49003v1",
+          "facts": [
+            "12월 30일 18:00 UTC 제출(31일 03:00 KST), 31일 공개 목록. StreamDecision은 현재까지 영상과 닫힌 질문을 입력받아 가능한 상태별 확률을 한 번의 forward pass에서 계산하고, 이벤트 첫 발생·반복·횟수 규칙은 별도 처리한다.",
+            "StreamD-340K로 영상 진행 시점별 결정 학습, 공유 캐시로 영상 프레임 중복 인코딩 방지. 저자 InteractionBench에서 27B planner와 함께 56.8점; 같은 planner·업무량·GPU 예산에서 polling 방식보다 +5.9점. 2B decision+8B planner 설정도 기존 평가 모델 대비 +8.5점 보고.",
+            "저자 결과, 코드·모델 공개 예정. 수유 자체·섭취량 인식 검증은 없으며 실제 모델에서 시간 오차와 오탐을 측정해야 한다."
+          ],
+          "takeaway": "홈캠에서 수유 시작·유지·종료는 시각 모델의 상태 확률과 상태 머신을 분리해 처리하는 설계가 적합하다."
+        },
+        {
+          "title": "Weight-Space 3D Object Localization — NeRF 가중치에서 직접 3D 박스 예측",
+          "category": "비전",
+          "url": "https://arxiv.org/abs/2612.49149v1",
+          "facts": [
+            "12월 30일 18:58 UTC 제출(31일 03:58 KST), 31일 공개 목록. Objectron의 실제 장면에 학습한 Tri-MipRF 12,491개 모델에서 세 특징 평면을 ImageNet 초기화 ResNet-50 세 개로 읽고 클래스 질의와 결합해 3D 박스를 회귀한다.",
+            "저자 테스트 2,514장면에서 mean 3D IoU 0.301±0.002(3 seeds), IoU>0.25 비율 60.2%, >0.50 14.4%. MediaPipe 지원 4개 클래스 1,288장면 비교에서는 직접 readout 11.5ms/장면 vs 4뷰 render-and-detect 450ms(약 39배); 후자는 3D IoU 0.351 vs 0.301로 더 정확했다.",
+            "장면별 NeRF 학습·저장 비용은 위 추론 시간에 포함되지 않는다. 일반 YOLO/ResNet 가중치를 고쳐 검출 성능이 향상됨을 의미하지 않는다."
+          ],
+          "takeaway": "공간 정보를 보존한 모델 가중치 자체를 다른 downstream 입력으로 사용하는 방법이며, WSP와 구분되는 weight-space learning 연구다."
+        },
+        {
+          "title": "Qwen-Audio-4 — 음성 인식·합성·실시간 대화 모델",
+          "category": "음성",
+          "url": "https://www.alibabacloud.com/help/en/model-studio/newly-released-models?2b5ec386_page=2",
+          "facts": [
+            "Alibaba Cloud 공식 모델 로그 12월 30일 ASR/TTS/Live 3종 기록(누락 보강). ASR은 화자 구분·타임스탬프·핫워드, Live는 전경 음성 모델과 배경 추론 모델의 협업, TTS는 말투·목표 길이 제어를 지원한다.",
+            "12월 31일 독립 AA non-streaming ASR 평가 추가. AA-WER v2.2(AA-AgentTalk 50%, VoxPopuli-Cleaned-AA 25%, Earnings22-Cleaned-AA 25%)에서 1.58% WER, AA 표 기준 $1.68/1000분. Earnings22 일부 오디오 약 9분 단위 분할. 출처 https://artificialanalysis.ai/speech-to-text/non-streaming?error-rate=word-error-rate-vs-active-size",
+            "일반 문자 오류율과 한국어 수유 명령 인식 정확도는 다르다. 영상 이해 모델 대체가 아니며, WER·분당 요금을 LLM 점수·작업당 비용과 합산하지 않는다."
+          ],
+          "takeaway": "한국어 음성 명령을 먼저 텍스트화하는 STT 후보로, 숫자·단위·발음 변이의 정확도와 처리 지연을 실제 수유 문장으로 평가해야 한다."
         }
       ]
     },
@@ -64,6 +113,22 @@
             "공급사 M4 iPad 최적화에서 메모리 42.4→7.58GiB, P95 프레임 결정 지연 2.28→0.88초 보고. 모델·하드웨어별 실제 동작 및 작업당 가격은 별도 확인 필요."
           ],
           "takeaway": "홈캠 이벤트 이해와 음성 대화·도구 호출을 병행하는 로컬 에이전트 후보. 총 파라미터와 실제 VRAM 요건을 혼동하지 않아야 한다."
+        }
+      ]
+    },
+    {
+      "date": "2026-12-28",
+      "items": [
+        {
+          "title": "C-RADIOv5-B — 여러 대형 비전 모델의 특징을 소형 ViT 하나에서 추출",
+          "category": "비전",
+          "url": "https://huggingface.co/nvidia/C-RADIOv5-B",
+          "facts": [
+            "12월 28일 NVIDIA 모델 카드 기준 공개(누락 보강). 85.65M backbone ViT-B/16에 SigLIP2·DINOv3-7B·SAM·Depth Anything 3의 특징용 adaptor를 결합한 다중 교사 증류 구조. 전체 torch.hub checkpoint는 265.01M 파라미터.",
+            "공급사 동일 ImageNet-1k validation 입력 resize short side 512 조건에서 C-RADIOv3-B→v5-B, zero-shot top1 71.01→81.10%, KNN(k=20) 81.64→85.12%. linear probe ADE20K mIoU 50.79→53.18%, Pascal VOC 86.21→88.20%. Zero-shot의 text adaptor 자체도 변경됐다.",
+            "NVIDIA Open Model License 적용 및 일부 외부 head 필요. 제품 NPU의 지연·메모리·INT8 정확도와 냉장고 데이터 매칭 성능은 독립적으로 확인해야 한다."
+          ],
+          "takeaway": "ResNet·RegNet 임베딩이나 DINO 교사 기반 파이프라인의 대안으로 검토할 가치가 있다. 먼저 동일 냉장고 데이터·입력 크기·거리 메트릭으로 비교해야 한다."
         }
       ]
     },
@@ -1716,148 +1781,6 @@
             "이번 변경은 정보 검색·복잡한 지시·후속 제안의 대화 동작을 개선했다는 공급사 설명이다. 11-24 API changelog의 chat-latest snapshot 갱신은 별도 후속 기록이며 날짜 없는 alias가 고정된 production 모델 버전을 뜻하지 않는다. API 문서는 production에 GPT-6.2 계열을 권한다. API 날짜 근거: https://developers.openai.com/api/docs/changelog"
           ],
           "takeaway": "Chat과 Work·Codex에서 같은 GPT-6.2 이름을 보더라도 배포 경로·대화 조정·평가 조건은 구분해야 한다. Chat 내부 개선을 곧바로 코딩 agent 전체 성능 상승으로 해석하지 않는다."
-        }
-      ]
-    },
-    {
-      "date": "2026-11-22",
-      "items": [
-        {
-          "title": "OpenAI 사전학습 손실 공개 — perplexity 측정과 개발 기준 제안",
-          "category": "연구",
-          "url": "https://openai.com/index/perplexity-and-intelligence/",
-          "facts": [
-            "OpenAI 수석과학자 Jakub Pachocki는 11-22 사전학습 perplexity 측정값과 공통 개발·평가 기준 제안을 공개했다. 여기서 perplexity는 다음 토큰 예측의 평균 품질 지표이며 검색 서비스 Perplexity나 새 모델·API 출시를 뜻하지 않는다.",
-            "공개 수치는 OpenAI 내부 코드의 고정 held-out snapshot에서 추적한 log-perplexity, 즉 cross-entropy loss다. 글은 GPT-3.5 약 0.99·GPT-4 약 0.91, 최근 모델 0.8 미만 등을 설명하지만 데이터 혼합·평가셋이 개발사마다 달라 Claude·Gemini와 직접 비교할 공통 점수는 아니다.",
-            "저자는 이 값이 특정 실용 과제와 바로 대응하지 않고 chain-of-thought 추론의 능력 향상도 직접 반영하지 않는다고 명시했다. 따라서 이 곡선을 low·medium·high·xhigh의 agent 성공률·비용·속도 평가나 실제 Codex/Claude Code 순위로 사용할 수 없다.",
-            "사전학습 진전에 대한 투명성과 공동 평가·red-team 기준, 감시·이해 능력이 갖춰지기 전 넘지 않을 개발 경계 논의를 제안했다. 이는 공급사 내부 측정과 저자의 제안으로, 업계가 채택한 표준이나 아직 모르는 미래 능력을 실증한 결과가 아니다."
-          ],
-          "takeaway": "학습 진전 자체를 장기 추적할 보조 지표와 공개 논의가 늘었다. 모델 선택에는 같은 업무·하네스·effort의 후속 평가를 계속 사용하고, 내부 loss 변화와 실제 agent 결과를 구분해 읽어야 한다."
-        }
-      ]
-    },
-    {
-      "date": "2026-11-20",
-      "items": [
-        {
-          "title": "Claude Code 2.1.330 안정판 — 조직 인증·worktree 보존과 MCP 세션 수정",
-          "category": "도구",
-          "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.330",
-          "facts": [
-            "Anthropic은 11-20 22:32:56 UTC / 한국시간 11-21 07:32:56에 2.1.330 안정판을 게시했다. Enterprise Admin Console이 관리하는 조직으로 claude auth login을 하면 조직 설정과 지정 cloud provider·gateway를 적용하도록 지원한다.",
-            "내장 mod easel로 요청이나 MCP metrics 결과에서 차트를 그릴 수 있다. macOS·Linux의 Pro·Max와 제공 가능한 Team·Enterprise 대상이며 자동 차트는 /config에서 끌 수 있다. 모든 OS·계정의 동일 제공으로 확대하지 않는다.",
-            "ExitWorktree가 다른 실행 중 세션의 worktree를 삭제하던 경우와 동시 설정 저장 시 변경 유실을 수정했다. 한 하위 에이전트가 끝나면 다른 세션도 쓰는 MCP 서버가 종료되던 문제, 같은 URL의 이름이 다른 connector가 누락되던 문제도 고쳤다.",
-            "긴 대화 compaction 뒤 멈춤·일부 WebFetch 지연, Linux/WSL의 죽은 연결 재사용 대기를 수정했다. Code Mode에서 mod 메모가 추가되면 이전 thinking을 버리고 prompt cache를 다시 쓰던 경우와 model 변경 뒤 예전 지시가 남던 경우도 수정했다. 이는 실행·문맥 관리 개선이지 보편적인 응답 속도 향상률 발표가 아니다."
-          ],
-          "takeaway": "조직 인증과 여러 세션·MCP를 병행하는 환경의 안정성에 영향을 준다. 실제 공급자 선택·설정 저장·worktree와 도구 수명·긴 대화 복구를 확인할 가치가 있다."
-        },
-        {
-          "title": "Codex CLI 0.171.0 안정판 — 기본 workspace와 파일 미리보기·원격 exec 지원",
-          "category": "도구",
-          "url": "https://github.com/openai/codex/releases/tag/rust-v0.171.0",
-          "facts": [
-            "Codex CLI 0.171.0 안정판은 11-20 00:44:47 UTC / 한국시간 09:44:47에 게시됐다. TUI workspace를 기본 활성화해 대화 옆에서 검색 가능한 문서·이미지 미리보기와 하위 에이전트 transcript를 볼 수 있다.",
-            "codex exec --remote <ADDR>로 기존 app server에서 비대화형 세션을 시작하거나 재개할 수 있다. TUI의 /rc·/remote는 로컬 Remote Control과 기기 pairing code를 관리한다. 모든 원격 서버가 별도 인증·권한 설정 없이 열린다는 의미는 아니다.",
-            "비Vim prompt composer의 undo·redo 키를 설정하고 첨부 파일·큰 붙여넣기를 복구할 수 있다. tui_extensions_statusline을 켰을 때 /statusline으로 MCP 상태 표시를 선택·작성하는 기능도 추가했다.",
-            "대화 전환·재개 시 draft·대기 메시지를 원래 thread에 유지하고 작업 디렉터리 변경 시 permission profile을 보존한다. 늦은 완료 이벤트가 새 turn의 승인을 취소하던 문제와 refresh token 없는 ID token 기반 기업 MCP 로그인을 수정했다. GPT-6.2 카탈로그 추가는 앞서 게시한 변경이므로 새 모델 발표로 재수록하지 않는다."
-          ],
-          "takeaway": "로컬 대화와 파일·하위 작업을 함께 확인하고 기존 서버의 자동 실행을 연결하기 쉬워졌다. 기본 UI 변경과 원격 연결 기능, 권한 유지 수정은 각각 사용 환경에 맞춰 확인할 수 있다."
-        },
-        {
-          "title": "REA 6.10.1 안정판 — 첫 npm 6.10 배포와 Evidence 형식 2 이행",
-          "category": "도구",
-          "url": "https://github.com/morluto/rea/releases/tag/rea-agents-6.10.1",
-          "facts": [
-            "REA는 11-20 04:58:38 UTC에 6.10.0, 05:30:51 UTC에 6.10.1 GitHub 안정판을 게시했다. 6.10.1 본문은 npm에 게시한 첫 6.10 버전이라고 명시하며 6.10.0 변경·이행 안내와 Kuna 직렬 job count 상수 수정을 포함한다. GitHub 릴리스와 npm 배포를 구분한다.",
-            "UEFI firmware volume·파일·AMI NVRAM을 오프라인 CLI·MCP 도구로 조사·추출하고 Android boot image·OTA payload, Maven·Gradle·NuGet 메타데이터 조사 범위를 넓혔다. Go·Rust dependency Evidence의 CycloneDX 내보내기도 추가했다.",
-            "검증된 Ghidra 12.2 경로는 인식 가능한 DOS COM과 더 많은 RISC-V·MIPS32·PowerPC64 ELF를 지원한다. 공급자가 검증한 형식·도구 경로의 지원이며 임의 플랫폼·파일에 대한 완전한 분석 보장은 아니다.",
-            "호환성이 깨지는 변경으로 evidence_format: 2와 subject.identity가 필요하다. 옛 observation·bundle·snapshot은 6.10에서 다시 생성해야 하며 재내보내기만으로 identity가 갱신되지 않는다. 파일·프로세스·디버거·브라우저 대상 식별과 선택 정보가 Evidence ID에 반영된다."
-          ],
-          "takeaway": "Claude·Codex의 MCP 분석 작업에 연결할 조사 형식이 늘었다. 업그레이드 시 도구 설치뿐 아니라 Evidence 파서·저장 snapshot 재생성과 대상 식별 방식을 함께 이행해야 한다."
-        },
-        {
-          "title": "Claude computer use의 Team·Enterprise 베타 확대 — 기본 비활성·조직별 순차 제공",
-          "category": "도구",
-          "url": "https://support.claude.com/en/articles/18483812-set-up-computer-use-for-team-and-enterprise-plans",
-          "facts": [
-            "Anthropic은 앱 변경 이력 11-20에서 computer use를 Team·Enterprise에 베타로 확대한다고 밝혔다. 기본은 꺼져 있으며 조직별 순차 제공이다. 날짜 근거: https://support.claude.com/en/articles/12138966-release-notes",
-            "Chat and Cowork unified가 켜진 새 Claude 경험에서 macOS 14 이상·Windows의 Claude Desktop을 사용한다. 웹·Mobile에서는 Computer access와 실행 중인 Desktop이 필요하다. 별도 Cowork 옵션에서 시작한 task나 Claude Code에서는 이 기능을 쓰지 않는다.",
-            "Owner·Primary Owner가 조직 설정에서 켜고 앱 allow/block 목록을 관리한다. 사용자는 허용된 앱도 승인해야 한다. Enterprise는 custom role로 대상을 제한할 수 있지만 Team의 설정은 조직 사용자 전체에 적용된다.",
-            "화면과 앱 사이에 sandbox가 없고 연결 폴더·Read only 제한이 computer use에 그대로 적용되지 않는다고 가이드는 명시한다. 스크린샷은 대화에 저장되며 HIPAA-ready·Claude Code ZDR·CMEK·FERPA/K-12 구성 조직은 활성화 대상에서 제외된다. 비활성화의 클라이언트 반영에도 시간이 걸릴 수 있다."
-          ],
-          "takeaway": "조직 사용자에게 데스크톱 작업을 맡길 접근 단계가 확대됐다. 베타·지원 OS·통합 경험과 앱 승인·파일 접근 범위를 확인한 뒤 조직에 맞게 적용해야 한다."
-        },
-        {
-          "title": "METR 11월 능력 평가 — 높은 effort에서도 피드백이 부족한 판단 과제는 별도 한계",
-          "category": "연구",
-          "url": "https://metr.org/blog/2026-11-20-q4-2026-capability-update/",
-          "facts": [
-            "METR은 11-20 AI R&D 관련 공개 모델 평가를 발표했다. 대상 최신 모델은 Opus 5.5·GPT-6 Astra까지이며 GPT-6.2·Fable 5.2는 포함하지 않는다. TH1.1 222개 과제, TH2 36개/12개 task family와 이전 모델 위주의 MirrorCode 자료를 사용한다.",
-            "자체 ReAct 하네스와 bash·Python·이미지 도구를 사용하고 xhigh 이상 effort를 설정했다. 2026년 2월 이전 모델은 최고 설정을 썼다. 토큰·시간 예산은 과제별로 정했으며 충분한 추론 규모에서 성능이 포화되도록 하려는 목표가 항상 달성되지는 않았다. 같은 계산량의 모든 effort 비교나 실제 Claude Code·Codex 제품 평가가 아니다.",
-            "코딩·최적화에서는 숙련자와 비슷하거나 앞서는 경우가 많았지만 명확하고 빠른 경험적 피드백이 없는 판단 과제에서는 전문가보다 약한 양상을 보고했다. 자신의 결과보다 강한 모델의 산출물을 평가할 때 품질을 과대평가하는 사례도 있어 모델 평가자를 정답 판정기로 그대로 대체하지 않는다.",
-            "TH1.1+TH2의 시간 지평 추세는 약 3.6개월마다 두 배로 추정했다. 이는 과제 구성·사람 기준·점수 임계값에 의존하는 추세이며 실제 업무의 무중단 자율 수행 시간 보장이 아니다. 전체 공개 frontier의 뚜렷한 가속·감속 근거는 찾지 못했고 개발사별 추세 변화도 방법 선택에 민감하다고 밝혔다."
-          ],
-          "takeaway": "Claude·OpenAI 계열의 능력 진전을 보여주는 독립 평가이지만 최신 모델 전체 순위는 아니다. 모델 선택에는 높은 effort뿐 아니라 과제 피드백·검증 가능성·하네스·실행 예산과 실패 양상을 함께 봐야 한다."
-        },
-        {
-          "title": "MedChemBench 후속 결과 공개 — GPT-6.2 Astra xhigh 점수와 약물 개발 검증의 차이",
-          "category": "과학",
-          "url": "https://openai.com/index/introducing-medchembench/",
-          "facts": [
-            "OpenAI는 11-20 MedChemBench 설명 글에서 GPT-6.2 Astra 결과를 추가로 공개했다. 연결된 논문 PDF 표지는 11-09이고 GPT-6.2는 PDF에 없으므로 이번 글을 논문 최초 발표나 새 약물 발견으로 바꾸지 않는다. 논문: https://cdn.openai.com/pdf/09c4ec60-a32e-4652-837b-1811368a3bb0/medchembench-paper.pdf",
-            "평가는 논문·특허 117건의 분자 구조 761개를 바탕으로 한 99개 문제다. 공통 xhigh에서 GPT-6.2 Astra 84.5%, GPT-6 Astra 83.3%, GPT-6.1 Sol 82.0%의 available credit을 보고했다. 부분 점수를 포함하므로 전체 문제 성공률이나 실제 후보 약물 성공률이 아니다.",
-            "GPT-6 Astra의 분자 구조 항목은 xhigh에서 95.4%지만 후보 선택·수치 예측은 약 절반의 점수였다. 같은 모델의 max 총점 83.8%는 xhigh와 다른 설정이다. 점수·분야별 채점 기준·thinking을 포함한 출력 토큰을 구분해야 하며 작은 점수 차이만으로 통계적 우위를 확정하지 않는다.",
-            "각 답변은 도구·피드백·새 실험 없는 단일 시도이며 발표된 출처의 학습 중 사전 노출을 배제하지 못한다고 밝혔다. 공급사 평가이고 Claude 모델과의 직접 비교도 없으며 새로운 약물 발견이나 실제 실험 의사결정 개선을 입증한 결과는 아니다."
-          ],
-          "takeaway": "Astra·Sol의 동일 xhigh 화학 추론 결과를 비교할 추가 자료다. 구조 복원 능력과 후보 선택·예측·실험 검증을 분리해 읽어야 하며 전체 agent 업무 성능 순위로 확대하지 않아야 한다."
-        },
-        {
-          "title": "Luna low 추론과 빠른 결정 모델의 비교 — 48개 합성 과제의 지연·견고성 trade-off",
-          "category": "연구",
-          "url": "https://arxiv.org/abs/2611.27679v1",
-          "facts": [
-            "연구진은 11-20 14:50:54 UTC 제출한 Too Fast to Doubt? 논문에서 4개 빠른 결정 모델을 1,440개 paired 합성 브라우저 과제로 평가했다. 외부 댓글의 잘못된 결론·근거 해석에 대한 취약성을 보았으며 실제 전체 웹 agent 성공률 시험은 아니다. 본문: https://arxiv.org/html/2611.27679v1",
-            "깨끗한 입력의 평균 정확도는 91.0%였지만 두 번의 공격 기회를 준 조건에서 공격 성공은 81.2%에 달했다. 높은 clean 정확도·확률 calibration을 prompt injection 저항성으로 해석할 수 없다는 저자 평가다.",
-            "48개 matched 과제의 Cautious prompt 조건에서 GPT-6 Luna low는 오염 입력 정확도 95.83%, native Luna Decisions는 38.54%였다. 평균 보고 reasoning은 30토큰 미만이었고 선택된 generation의 평균 지연은 0.29초에서 1.94초로 늘었다. 다른 prompt 조건에서는 수치가 달라 95.83%를 무조건적인 방어율로 쓰지 않는다.",
-            "지연은 선택된 generation의 OpenRouter Total Latency로, 브라우저 실행·전체 작업 완료 시간과 다르다. 작은 합성 subset과 인터페이스·prompt 조건의 비교이며 모든 low/medium/high·Claude·Astra·Sol 평가나 일반적 인과 효과를 입증한 것은 아니다."
-          ],
-          "takeaway": "짧은 추론도 낮은 지연의 결정 인터페이스와 다른 견고성·속도 균형을 보일 수 있다. 라우팅 모델을 고를 때 clean 정확도·공격 조건·지연을 함께 측정하고 실제 업무 데이터로 재검증해야 한다."
-        },
-        {
-          "title": "CoEvoBench — Astra high·Codex와 Opus 5·Claude Code의 에이전트 공동 개선 연구",
-          "category": "연구",
-          "url": "https://arxiv.org/abs/2611.27116v1",
-          "facts": [
-            "CoEvoBench v1은 11-20 04:40:59 UTC에 제출된 연구 논문이다. 연구 agent가 별도 소형 target agent의 가중치와 하네스(도구·문맥·실행 제어 코드)를 함께 개선하는 능력을 평가한다. 단순 문제 직접 풀이·학술 동료 심사 완료·운영 제품 GA와 구분한다. 본문: https://arxiv.org/html/2611.27116v1",
-            "Qwen3.5-9B-Base 또는 MiniCPM5-2B-Base와 공통 초기 하네스에서 출발해 SWE-bench Verified·TB-Lite·AppWorld·Telecom·BFCL-V4의 5개 영역을 다룬다. 개발 예산은 24시간·NVIDIA H20 4개와 teacher 모델 호출 $100이며 $100은 연구 agent 전체 API 비용 상한이 아니다. 최종 모델·하네스는 분리된 test 과제에서 평가하고 설정당 개발 3회 결과를 보고한다.",
-            "GPT-6 Astra는 reasoning effort high로 Codex에서, Claude Opus 5 등 나머지 4개 연구 모델은 Claude Code에서 실행했다. Qwen target의 표 1 가중 종합 점수는 Astra 31.23·Opus 24.19이며 초기 1.09·instruction-tuned reference 37.42다. 영역별 기준 격차의 역수 가중치를 쓰므로 단순 정답률 평균이나 참조 수준 대비 개선율 자체가 아니다.",
-            "저자들은 Astra가 초기→reference 격차의 4/5 이상을 줄였지만 반복 개선은 대체로 첫 단계에 집중되고 긴 코딩 과제의 공동 개선은 드물었다고 분석한다. model·CLI가 함께 다른 연구 설정이며 Claude의 동일 effort가 통제됐다고 볼 수 없다. 최신 Astra 6.2·Sol·Luna·Fable 5.2·Opus 5.5·Sonnet 및 low/mid/xhigh 전체 비교는 수행하지 않았다."
-          ],
-          "takeaway": "스스로 학습·하네스를 고치는 agent의 평가에서 무엇을 측정해야 하는지 보여준다. 이 연구 조건에서는 Astra high 조합이 우세하지만 재귀 자기 개선 일반 능력이나 최신 모든 effort의 우열로 확대하지 않는다."
-        },
-        {
-          "title": "Hugging Face harness adapters 공개 — 실제 agent 하네스 안에서 RL·LoRA로 효율 개선",
-          "category": "연구",
-          "url": "https://huggingface.co/blog/harness-adapters-at-scale",
-          "facts": [
-            "Hugging Face는 11-20 Qwen3.8-27B의 하네스별 RL LoRA 학습 recipe·adapter·실험 자료를 공개했다. Pi 1.5.2·OpenCode 2.2.7·Hermes Agent 0.22.6을 재구현하지 않고 실제 하네스와 vLLM 사이 proxy의 token을 학습에 사용한다. Claude·Codex의 가중치를 학습하거나 이들 모델의 새 effort 설정을 제공한 것은 아니다.",
-            "TRL AsyncGRPOTrainer로 기본 가중치를 고정한 all-linear LoRA를 학습하며 학습 rollout은 thinking off다. adapter별 B200 두 장 중 하나는 vLLM·하나는 학습에 사용하고 correctness와 작은 도구 효율 bonus를 보상으로 삼는다. 학습 과제 검증·기준 평가 repository 제외·비정답 통제 검사와 safeagents를 포함한 재현 절차를 공개했다.",
-            "평가는 Terminal-Bench 2.1 전체 89개와 SWE-bench Pro 어려운 51개에서 진행했다. 기본 설정·문맥 압축 동작이 하네스마다 달라 동일 하네스 안의 base/adapter를 비교해야 한다. specialist 평가에서는 temperature 0.8·thinking off·1회 시도·과제당 최대 131072 token과 각각 1·2시간/100 agent-step 한도를 썼다. 도구 호출 감소는 주로 양쪽 모두 푼 과제 집합의 비교다.",
-            "현재 본문의 별도 super-adapter 평가에서 thinking 기본 effort xhigh의 6개 하네스·평가 조합 평균 pass@1은 base 55.5%→63.5%였다. 같은 모델의 학습 전후 비교이며 Astra·Sol·Luna·Fable·Opus·Sonnet 직접 순위가 아니다. 병합 가중치를 Terminal-Bench에서 골라 해당 수치가 다소 낙관적일 수 있고 thinking off에서도 짧은 추론 같은 텍스트가 생겨 실제 무추론과 같다고 볼 수 없다는 한계를 저자가 명시했다."
-          ],
-          "takeaway": "하네스를 고정한 평가와 학습으로 정확도·도구 사용을 함께 개선하는 공개 기법이다. 낮은 token·tool 수를 전체 실행 비용·지연 절감률로 바꾸지 말고 대상 하네스의 별도 검증을 거쳐 적용해야 한다."
-        },
-        {
-          "title": "OpenResearch Intelligence Index — Opus·Astra·Sol의 연구 점수·토큰 비용·시간 비교",
-          "category": "연구",
-          "url": "https://www.alphaxiv.org/blog/introducing-openresearch-intelligence-index",
-          "facts": [
-            "alphaXiv는 11-20 연구 agent의 공개 복합 지수를 소개했다. 과학 실험 20개·post-training 6개·문헌 검색 45질문을 묶은 3개 task에 모델당 3회, 총 87 attempts를 수행한다. 과학 40%·학습 40%·문헌 20% 가중 합으로 단순 코딩 정답률이 아니다.",
-            "과학 과제는 CPU·8시간, post-training은 H100 1개·4시간·인터넷, 문헌은 지정 검색 도구만 허용한다. OpenResearch 환경 안에서 Anthropic은 Claude Code, OpenAI는 Codex, 나머지는 OpenCode를 사용하므로 모델과 하네스 조합의 평가다. 원래 Terminal-Bench-Science·PostTrainBench·PaperFindingBench 전체 순위와 직접 비교할 수 없다.",
-            "공식 표의 지수/attempt당 평균 API 비용/평균 경과 시간은 Opus 5.5 0.618/$16.46/153분, GPT-6 Astra 0.566/$22.44/94분, GPT-6.1 Sol 0.549/$3.83/106분이다. 비용은 모델 token의 API 정가만 포함해 GPU·도구·구독 비용과 다르며 본문의 전체 benchmark 비용과 attempt당 평균을 혼동하지 않는다. 점수가 높다는 것과 빠르거나 저렴하다는 것은 별개다.",
-            "Fable 5.1은 87회 중 74회만 완료한 0.511로 표시해 완주 모델과 같은 조건의 순위로 읽지 않는다. 표의 ±는 표준오차 1배이며 95% 신뢰구간이 아니다. 글은 effort flag별 결과를 공개하지 않아 low/mid/high/xhigh/max 값을 채울 수 없다. 최신 Astra/Sol 6.2·Fable 5.2·Luna·Sonnet의 전체 비교가 아니고 benchmark 소스 코드 공개도 발표 당시 추후 계획으로 명시했다."
-          ],
-          "takeaway": "이 연구 설정에서는 Opus가 높은 종합 점수, Sol이 낮은 token 비용, Astra가 더 짧은 평균 시간을 보인다. 실제 연구 업무의 비중·하네스·effort·GPU 비용을 맞춰 추가 검증할 때 참고할 수 있다."
         }
       ]
     }
