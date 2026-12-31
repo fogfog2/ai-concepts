@@ -1,0 +1,864 @@
+<meta charset="utf-8">
+<title>Toner 입력 특징 보정 — 색 점수만 네 배로 키우면 학습도 달라질까?</title>
+
+<style>
+  /* 목록 페이지와 같은 톤. 문서 자체의 팔레트를 건드리지 않도록
+     currentColor 대신 자체 변수를 쓰고, 라이트/다크 양쪽을 정의한다. */
+  .site-nav {
+    --nav-bg: #f4f4f2; --nav-fg: #4d5654; --nav-line: #d5d7d3; --nav-hi: #0f6f63;
+    position: sticky; top: 0; z-index: 50;
+    display: flex; align-items: center; gap: .55rem;
+    padding: .5rem 1.1rem;
+    font: 500 .74rem/1 ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace;
+    letter-spacing: .06em;
+    background: var(--nav-bg);
+    color: var(--nav-fg);
+    border-bottom: 1px solid var(--nav-line);
+  }
+  @media (prefers-color-scheme: dark) {
+    .site-nav { --nav-bg: #101211; --nav-fg: #9fa9a6; --nav-line: #242927; --nav-hi: #3fc9b4; }
+  }
+  :root[data-theme="dark"] .site-nav { --nav-bg: #101211; --nav-fg: #9fa9a6; --nav-line: #242927; --nav-hi: #3fc9b4; }
+  :root[data-theme="light"] .site-nav { --nav-bg: #f4f4f2; --nav-fg: #4d5654; --nav-line: #d5d7d3; --nav-hi: #0f6f63; }
+  .site-nav a { color: var(--nav-fg); text-decoration: none; }
+  .site-nav a:hover, .site-nav a:focus-visible { color: var(--nav-hi); outline: none; }
+  .site-nav .sep { opacity: .45; }
+  .site-nav .cur { opacity: .7; }
+  @media print { .site-nav { display: none; } }
+</style>
+<nav class="site-nav"><a href="../index.html">← AI CONCEPTS</a><span class="sep">/</span><span class="cur">Toner 입력 특징 보정</span></nav>
+<link rel="stylesheet" href="../docs-nav.css">
+<script src="../docs-nav.js" defer></script>
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<style>
+  :root {
+    --paper: #f7f8f5;
+    --panel: #eaf0ef;
+    --ink: #142d3c;
+    --ink-soft: #405969;
+    --ink-faint: #596d77;
+    --rule: #cbd8d6;
+    --rule-strong: #91aba9;
+    --accent: #006b66;
+    --accent-fill: #daeeeb;
+    --accent-line: #17867e;
+    --muted: #708683;
+    --muted-fill: #e3ebe8;
+    --warn: #b44621;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+    --paper: #0d202b;
+    --panel: #132d3b;
+    --ink: #ebf5f3;
+    --ink-soft: #c5d8db;
+    --ink-faint: #a1bbc4;
+    --rule: #31505a;
+    --rule-strong: #5a818a;
+    --accent: #6fe0d1;
+    --accent-fill: #1e453f;
+    --accent-line: #57c1b4;
+    --muted: #94a8a4;
+    --muted-fill: #1f3a45;
+    --warn: #ffb48b;
+    }
+  }
+  :root[data-theme="dark"] {
+    --paper: #0d202b;
+    --panel: #132d3b;
+    --ink: #ebf5f3;
+    --ink-soft: #c5d8db;
+    --ink-faint: #a1bbc4;
+    --rule: #31505a;
+    --rule-strong: #5a818a;
+    --accent: #6fe0d1;
+    --accent-fill: #1e453f;
+    --accent-line: #57c1b4;
+    --muted: #94a8a4;
+    --muted-fill: #1f3a45;
+    --warn: #ffb48b;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: "Pretendard Variable", Pretendard, "Apple SD Gothic Neo",
+      "Noto Sans KR", "Malgun Gothic", ui-sans-serif, -apple-system, "Segoe UI", Roboto, sans-serif;
+    line-height: 1.75;
+    word-break: keep-all;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .mono, .eyebrow, .spec dt, .spec dd, code, .kicker, figcaption .tag {
+    font-family: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+  }
+
+  a { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: 2px; }
+  a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+  .sheet {
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 3.5rem 1.5rem 5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 2.8rem;
+  }
+
+  .backlink {
+    display: inline-flex; align-items: center; gap: 0.4rem;
+    font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+    font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase;
+    color: var(--ink-faint); text-decoration: none; margin-bottom: -1.6rem;
+  }
+  .backlink:hover { color: var(--accent); }
+
+  .masthead { display: flex; flex-direction: column; gap: 0.85rem; }
+  .eyebrow { margin: 0; font-size: 0.7rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--accent); }
+  h1 { margin: 0; font-size: clamp(2.2rem, 7.5vw, 3.4rem); font-weight: 800; letter-spacing: -0.035em; line-height: 1.0; }
+  .subtitle { margin: 0; font-size: clamp(1rem, 2.6vw, 1.2rem); font-weight: 700; color: var(--ink-soft); letter-spacing: -0.01em; text-wrap: balance; }
+  .dek { margin: 0.2rem 0 0; max-width: 62ch; color: var(--ink-soft); font-size: 1.02rem; }
+
+  .spec { margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr)); border-top: 1px solid var(--rule-strong); border-bottom: 1px solid var(--rule-strong); }
+  .spec > div { padding: 0.85rem 1rem 0.9rem; border-left: 1px solid var(--rule); }
+  .spec > div:first-child { border-left: none; padding-left: 0; }
+  .spec dt { margin: 0 0 0.25rem; font-size: 0.65rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-faint); }
+  .spec dd { margin: 0; font-size: 0.93rem; color: var(--ink); font-variant-numeric: tabular-nums; }
+
+  section { display: flex; flex-direction: column; gap: 1rem; }
+  section > h2 {
+    margin: 0; display: grid; grid-template-columns: 2.1rem 1fr; gap: 0.85rem; align-items: start;
+    font-size: 1.3rem; font-weight: 800; letter-spacing: -0.02em; line-height: 1.35; text-wrap: balance;
+  }
+  section > h2 .n {
+    font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+    font-size: 0.78rem; font-weight: 500; color: var(--accent);
+    border: 1px solid var(--rule-strong); border-radius: 2px;
+    text-align: center; line-height: 1.55rem; height: 1.7rem; margin-top: 0.2rem;
+    font-variant-numeric: tabular-nums;
+  }
+  section p { margin: 0; max-width: 66ch; }
+  section ul { margin: 0; padding-left: 1.15rem; max-width: 66ch; display: flex; flex-direction: column; gap: 0.55rem; }
+  section li::marker { color: var(--accent); }
+
+  strong { font-weight: 700; }
+  em { font-style: normal; color: var(--accent); font-weight: 600; }
+  code { font-size: 0.87em; background: var(--panel); border: 1px solid var(--rule); border-radius: 3px; padding: 0.05em 0.35em; white-space: nowrap; }
+
+  .eq {
+    background: var(--panel); border: 1px solid var(--rule); border-left: 3px solid var(--accent-line);
+    padding: 1rem 1.1rem; overflow-x: auto;
+    font-family: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 0.98rem; white-space: nowrap;
+  }
+  .eq .cap { display: block; font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-faint); margin-bottom: 0.5rem; white-space: normal; }
+  .eq .line + .line { margin-top: 0.45rem; }
+
+  figure { margin: 0.4rem 0; background: var(--panel); border: 1px solid var(--rule); }
+  .plate { overflow-x: auto; padding: 1.2rem 1rem 0.5rem; }
+  .plate svg { display: block; min-width: 620px; width: 100%; height: auto; }
+  figcaption { border-top: 1px solid var(--rule); padding: 0.7rem 1rem 0.8rem; font-size: 0.84rem; color: var(--ink-soft); line-height: 1.6; }
+  figcaption .tag { color: var(--accent); font-size: 0.67rem; letter-spacing: 0.12em; text-transform: uppercase; margin-right: 0.5rem; }
+
+  .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 0; border: 1px solid var(--rule); background: var(--panel); }
+  .pair > div { padding: 0.95rem 1.05rem 1.05rem; }
+  .pair > div + div { border-left: 1px solid var(--rule); }
+  .pair .kicker { display: block; font-size: 0.66rem; letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 0.45rem; }
+  .pair .fast .kicker { color: var(--accent); }
+  .pair .slow .kicker { color: var(--muted); }
+  .pair .fast { border-top: 2px solid var(--accent-line); }
+  .pair .slow { border-top: 2px solid var(--muted); }
+  .pair p { margin: 0; font-size: 0.9rem; color: var(--ink-soft); }
+  .pair .slow p { color: var(--ink-faint); }
+
+  .note { border: 1px solid var(--rule); border-top: 2px solid var(--accent-line); background: var(--panel); padding: 1rem 1.1rem; font-size: 0.93rem; color: var(--ink-soft); max-width: 66ch; }
+  .note b { color: var(--ink); }
+
+  table.data { border-collapse: collapse; font-size: 0.88rem; min-width: 30rem; }
+  .scroller { overflow-x: auto; border: 1px solid var(--rule); background: var(--panel); }
+  table.data th, table.data td { text-align: left; padding: 0.6rem 0.9rem; border-bottom: 1px solid var(--rule); }
+  table.data th { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: 0.66rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-faint); font-weight: 500; }
+  table.data td { color: var(--ink-soft); font-variant-numeric: tabular-nums; }
+  table.data tr:last-child td { border-bottom: none; }
+  table.data td.hi { color: var(--accent); font-weight: 700; }
+
+  footer { border-top: 1px solid var(--rule-strong); padding-top: 1.4rem; display: flex; flex-direction: column; gap: 0.9rem; font-size: 0.88rem; color: var(--ink-soft); }
+  footer h2 { margin: 0; font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: 0.7rem; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-faint); }
+  footer ul { margin: 0; padding-left: 1.15rem; display: flex; flex-direction: column; gap: 0.45rem; }
+  .colophon { color: var(--ink-faint); font-size: 0.8rem; border-top: 1px solid var(--rule); padding-top: 0.9rem; }
+
+  @media (max-width: 560px) {
+    .pair { grid-template-columns: 1fr; }
+    .pair > div + div { border-left: none; }
+    .spec > div { border-left: none; padding-left: 0; }
+  }
+  @media (prefers-reduced-motion: reduce) { * { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; } }
+</style>
+
+<div class="sheet">
+
+  <a class="backlink" href="../index.html">&larr; AI Concepts Archive</a>
+
+  <header class="masthead">
+    <p class="eyebrow">AI DAILY    /    82편    /    2026.12.29</p>
+    <h1>Toner 입력 특징 보정</h1>
+    <p class="subtitle">색 점수만 네 배로 키우면 학습도 달라질까?</p>
+    <p class="dek">같은 사과를 다른 숫자로 표현하면 첫 학습 결과도 달라진다. 색과 모양의 출력 비율을 맞췄을 때 실제 목표에 가까워지는지 따져 본다.</p>
+  </header>
+<!-- vision-reel:start -->
+<link rel="stylesheet" href="../vision-reels.css?v=3">
+<script src="../vision-reels.js?v=4" defer></script>
+<div id="video-explainer"><details class="vision-reel vr-candidate" id="candidate-d96e729f5dc9b77b">
+  <summary><span>Toner 입력 특징 보정 · 색 점수만 네 배로 키우면 학습도 달라질까?</span><small>82편 본편 · 1분 51초</small></summary><div class="vr-content">
+  <p><strong>제작 방식</strong> · AI Daily 12월 29일 연구 소개. 네 가지 가상 과일의 색과 모양 점수로 작은 행렬을 한 번 학습하고, 입력 보정 전후의 출력을 저자 코드와 대조했습니다. Supertonic 3 한국어 F2 해설입니다.</p>
+  <video controls playsinline preload="none" data-poster="../media/vision/toner-geometry/overview.preview.jpg" src="../media/vision/toner-geometry/overview.mp4" aria-label="Toner 입력 특징 보정 · 색 점수만 네 배로 키우면 학습도 달라질까?"><track kind="captions" src="../media/vision/toner-geometry/ko.vtt" srclang="ko" label="한국어"></video>
+  <div class="vr-votes" role="group" aria-label="내 영상 평가" data-video-id="toner-geometry/overview.mp4">
+      <button type="button" data-vote="like" aria-pressed="false">좋아요</button>
+      <button type="button" data-vote="dislike" aria-pressed="false">싫어요</button>
+      <span role="status"></span></div><div class="vr-links"><a href="../videos.html">영상 보관함</a><a href="../media/vision/toner-geometry/script.txt">시간표와 전체 대본</a><a href="#experiment">웹 실험</a><a href="#downloads">실험 자료</a><a href="https://arxiv.org/html/2612.47176v1">참고 자료</a></div></div></details></div>
+
+<!-- vision-reel:end -->
+  <dl class="spec">
+    <div><dt>입력</dt><dd>가상 사과 4개</dd></div>
+    <div><dt>가중치</dt><dd>2×2 행렬</dd></div>
+    <div><dt>변수</dt><dd>색 배율</dd></div>
+    <div><dt>실험</dt><dd>한 번 업데이트</dd></div>
+  </dl>
+
+<section><h2><span class="n">01</span> 과일은 그대로 두고 숫자만 바꾼다</h2>
+<p>붉고 둥근 사과, 초록색이고 둥근 사과, 붉고 긴 사과, 초록색이고 긴 사과를 가정한다. 붉으면 색 점수 +1, 초록색이면 −1이다. 둥글면 모양 점수 +1, 길면 −1이다. 색만 네 배로 표시하면 첫 사과의 좌표는 (1, 1)에서 (4, 1)로 바뀐다.</p>
+<figure>
+<a href="../media/vision/toner-geometry/figure-1.png"><img width="3000" height="1750" loading="lazy" src="../media/vision/toner-geometry/figure-1.png" alt="가상 사과 네 개의 좌표에서 가로축 방향만 길어지는 예" style="display:block;width:100%;height:auto"></a>
+<figcaption><span class="tag">FIG. 01</span>색 점수를 제곱해 평균을 구하면 16이고 모양은 1이다. 부호가 반대인 값이 상쇄되지 않는다.　<a href="../media/vision/toner-geometry/figure-1.png" download>원본 PNG</a></figcaption>
+</figure><p>Toner는 층에 들어오는 값들의 2차 모멘트를 추적한다. 각 입력을 열벡터로 두고 자기 전치와 곱한 행렬을 평균한다. 이 네 점은 색과 모양의 곱을 평균하면 0이므로 대각선에 16과 1만 남는다. 일반적인 입력에는 두 방향의 관계도 남을 수 있다.</p>
+</section>
+<section><h2><span class="n">02</span> 학습 방향을 두 차례 조절한다</h2>
+<p>논문의 MuonT는 입력 통계를 바탕으로 학습 방향을 조절한다. 먼저 큰 방향의 비중을 줄이고, 행렬의 방향을 정리하는 직교화를 근사한다. 그 뒤 더 약한 지수로 한 번 더 조절한다.</p>
+<figure>
+<a href="../media/vision/toner-geometry/figure-2.png"><img width="3000" height="1750" loading="lazy" src="../media/vision/toner-geometry/figure-2.png" alt="보정 전후의 크기 비와 지수" style="display:block;width:100%;height:auto"></a>
+<figcaption><span class="tag">FIG. 02</span>이 실험은 안쪽 지수 0.5, 바깥 지수 0.125를 사용한다. 첫 보정 직후 1.004는 중간 계산이다.　<a href="../media/vision/toner-geometry/figure-2.png" download>원본 PNG</a></figcaption>
+</figure><p>네 사과를 한 묶음으로 두고 가중치가 모두 0인 2×2 행렬을 한 번 학습했다. 목표는 배율을 바꾸기 전의 점수다. 두 지수를 모두 0으로 둔 경우와 비교했다. 학습률은 0.1, 가중치 감쇠는 0이다. 제곱 오차 여덟 개의 평균을 손실로 썼다.</p>
+</section>
+<section id="experiment"><h2><span class="n">03</span> 비율이 비슷하면 오차도 작을까?</h2>
+<p>배율을 바꾸면 첫 사과의 출력 두 개가 어디에 놓이는지 확인할 수 있다. 아래의 배수는 색 출력을 모양 출력으로 나눈 값이고, 오차는 네 사과 전체의 평균 제곱 오차다.</p>
+
+<style>
+#trial{padding:clamp(12px,3vw,28px);background:var(--panel);border:1px solid var(--rule);border-radius:18px;margin:20px auto}
+#trial .switch{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0 18px}
+#trial button{color:var(--ink);border:1px solid var(--rule-strong);background:var(--paper);border-radius:9px;font:inherit;font-size:15px;padding:8px 12px;cursor:pointer}
+#trial button[aria-pressed=true]{background:var(--accent);color:var(--paper);border-color:var(--accent);font-weight:bold}
+#trial button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+#trial strong{display:block;font-size:clamp(22px,3.4vw,32px);line-height:1.45;color:var(--accent)}
+#trial p{font-size:16px;line-height:1.65;margin:10px 0}
+#trial small{display:block;font-size:14px;line-height:1.55;margin:10px 0 18px;color:var(--ink-soft)}
+#trial .pair{display:grid;grid-template-columns:1fr 1fr;gap:14px;text-align:center}
+#trial .pair>div{min-width:0}
+#trial svg{display:block;width:100%;height:auto}
+#trial input[type=range]{width:100%;accent-color:var(--accent);margin:16px 0}
+</style>
+
+<div id="trial">
+<b>색 점수의 배율</b>
+<div class="switch"><button>1배</button><button>2배</button><button>4배</button><button>8배</button></div>
+<svg viewBox="0 0 660 436" aria-label="첫 사과의 두 출력과 목표 좌표" role="img" style="max-width:600px;background:#0a1827;margin:auto;border-radius:16px"></svg>
+<small>두 점에서 목표까지 점선을 그었습니다. 가로와 세로의 눈금은 같습니다. 두 값이 같을 때는 점이 겹칩니다.</small>
+<div class="pair" aria-live="polite">
+<div><b>보정 끔</b><strong></strong><p></p></div>
+<div><b>보정 켬</b><strong></strong><p></p></div>
+</div>
+<p class="detail"></p>
+</div>
+<script>
+(()=>{
+ const data={
+  "cases": [
+    {
+      "scale": 1,
+      "a": 0.0,
+      "b": 0.0,
+      "c": [
+        [
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0
+        ]
+      ],
+      "x": [
+        [
+          1.0,
+          1.0
+        ],
+        [
+          -1.0,
+          1.0
+        ],
+        [
+          1.0,
+          -1.0
+        ],
+        [
+          -1.0,
+          -1.0
+        ]
+      ],
+      "w": [
+        [
+          0.07168974436677779,
+          0.0
+        ],
+        [
+          0.0,
+          0.07168974436677779
+        ]
+      ],
+      "prediction": [
+        [
+          0.07168974436677779,
+          0.07168974436677779
+        ],
+        [
+          -0.07168974436677779,
+          0.07168974436677779
+        ],
+        [
+          0.07168974436677779,
+          -0.07168974436677779
+        ],
+        [
+          -0.07168974436677779,
+          -0.07168974436677779
+        ]
+      ],
+      "before": 1.0,
+      "inside": 1.0,
+      "response": 1.0,
+      "loss": 0.8617599307138184
+    },
+    {
+      "scale": 1,
+      "a": 0.5,
+      "b": 0.125,
+      "c": [
+        [
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0
+        ]
+      ],
+      "x": [
+        [
+          1.0,
+          1.0
+        ],
+        [
+          -1.0,
+          1.0
+        ],
+        [
+          1.0,
+          -1.0
+        ],
+        [
+          -1.0,
+          -1.0
+        ]
+      ],
+      "w": [
+        [
+          0.07168974482933245,
+          0.0
+        ],
+        [
+          0.0,
+          0.07168974482933245
+        ]
+      ],
+      "prediction": [
+        [
+          0.07168974482933245,
+          0.07168974482933245
+        ],
+        [
+          -0.07168974482933245,
+          0.07168974482933245
+        ],
+        [
+          0.07168974482933245,
+          -0.07168974482933245
+        ],
+        [
+          -0.07168974482933245,
+          -0.07168974482933245
+        ]
+      ],
+      "before": 1.0,
+      "inside": 1.0,
+      "response": 1.0,
+      "loss": 0.8617599298550299
+    },
+    {
+      "scale": 2,
+      "a": 0.0,
+      "b": 0.0,
+      "c": [
+        [
+          4.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0
+        ]
+      ],
+      "x": [
+        [
+          2.0,
+          1.0
+        ],
+        [
+          -2.0,
+          1.0
+        ],
+        [
+          2.0,
+          -1.0
+        ],
+        [
+          -2.0,
+          -1.0
+        ]
+      ],
+      "w": [
+        [
+          0.11326250799861699,
+          0.0
+        ],
+        [
+          0.0,
+          0.0728810075082108
+        ]
+      ],
+      "prediction": [
+        [
+          0.22652501599723399,
+          0.0728810075082108
+        ],
+        [
+          -0.22652501599723399,
+          0.0728810075082108
+        ],
+        [
+          0.22652501599723399,
+          -0.0728810075082108
+        ],
+        [
+          -0.22652501599723399,
+          -0.0728810075082108
+        ]
+      ],
+      "before": 2.0,
+      "inside": 2.0,
+      "response": 3.1081487995581507,
+      "loss": 0.7289065885585346
+    },
+    {
+      "scale": 2,
+      "a": 0.5,
+      "b": 0.125,
+      "c": [
+        [
+          4.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0
+        ]
+      ],
+      "x": [
+        [
+          2.0,
+          1.0
+        ],
+        [
+          -2.0,
+          1.0
+        ],
+        [
+          2.0,
+          -1.0
+        ],
+        [
+          -2.0,
+          -1.0
+        ]
+      ],
+      "w": [
+        [
+          0.06515069203073715,
+          0.0
+        ],
+        [
+          0.0,
+          0.07771798557050456
+        ]
+      ],
+      "prediction": [
+        [
+          0.1303013840614743,
+          0.07771798557050456
+        ],
+        [
+          -0.1303013840614743,
+          0.07771798557050456
+        ],
+        [
+          0.1303013840614743,
+          -0.07771798557050456
+        ],
+        [
+          -0.1303013840614743,
+          -0.07771798557050456
+        ]
+      ],
+      "before": 2.0,
+      "inside": 1.0009364759348938,
+      "response": 1.6765924014238232,
+      "loss": 0.8034898983527576
+    },
+    {
+      "scale": 4,
+      "a": 0.0,
+      "b": 0.0,
+      "c": [
+        [
+          16.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0
+        ]
+      ],
+      "x": [
+        [
+          4.0,
+          1.0
+        ],
+        [
+          -4.0,
+          1.0
+        ],
+        [
+          4.0,
+          -1.0
+        ],
+        [
+          -4.0,
+          -1.0
+        ]
+      ],
+      "w": [
+        [
+          0.10542105290476766,
+          0.0
+        ],
+        [
+          0.0,
+          0.10492952065694915
+        ]
+      ],
+      "prediction": [
+        [
+          0.42168421161907066,
+          0.10492952065694915
+        ],
+        [
+          -0.42168421161907066,
+          0.10492952065694915
+        ],
+        [
+          0.42168421161907066,
+          -0.10492952065694915
+        ],
+        [
+          -0.42168421161907066,
+          -0.10492952065694915
+        ]
+      ],
+      "before": 4.0,
+      "inside": 4.0,
+      "response": 4.0187376152961,
+      "loss": 0.5678001570410274
+    },
+    {
+      "scale": 4,
+      "a": 0.5,
+      "b": 0.125,
+      "c": [
+        [
+          16.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0
+        ]
+      ],
+      "x": [
+        [
+          4.0,
+          1.0
+        ],
+        [
+          -4.0,
+          1.0
+        ],
+        [
+          4.0,
+          -1.0
+        ],
+        [
+          -4.0,
+          -1.0
+        ]
+      ],
+      "w": [
+        [
+          0.058164174785884384,
+          0.0
+        ],
+        [
+          0.0,
+          0.0833379622036628
+        ]
+      ],
+      "prediction": [
+        [
+          0.23265669914353754,
+          0.0833379622036628
+        ],
+        [
+          -0.23265669914353754,
+          0.0833379622036628
+        ],
+        [
+          0.23265669914353754,
+          -0.0833379622036628
+        ],
+        [
+          -0.23265669914353754,
+          -0.0833379622036628
+        ]
+      ],
+      "before": 4.0,
+      "inside": 1.0039743616494203,
+      "response": 2.7917253193084677,
+      "loss": 0.7145425164531126
+    },
+    {
+      "scale": 8,
+      "a": 0.0,
+      "b": 0.0,
+      "c": [
+        [
+          64.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0
+        ]
+      ],
+      "x": [
+        [
+          8.0,
+          1.0
+        ],
+        [
+          -8.0,
+          1.0
+        ],
+        [
+          8.0,
+          -1.0
+        ],
+        [
+          -8.0,
+          -1.0
+        ]
+      ],
+      "w": [
+        [
+          0.11111083849759858,
+          0.0
+        ],
+        [
+          0.0,
+          0.11300371998975547
+        ]
+      ],
+      "prediction": [
+        [
+          0.8888867079807886,
+          0.11300371998975547
+        ],
+        [
+          -0.8888867079807886,
+          0.11300371998975547
+        ],
+        [
+          0.8888867079807886,
+          -0.11300371998975547
+        ],
+        [
+          -0.8888867079807886,
+          -0.11300371998975547
+        ]
+      ],
+      "before": 8.0,
+      "inside": 8.0,
+      "response": 7.865995102297269,
+      "loss": 0.39955428220767936
+    },
+    {
+      "scale": 8,
+      "a": 0.5,
+      "b": 0.125,
+      "c": [
+        [
+          64.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0
+        ]
+      ],
+      "x": [
+        [
+          8.0,
+          1.0
+        ],
+        [
+          -8.0,
+          1.0
+        ],
+        [
+          8.0,
+          -1.0
+        ],
+        [
+          -8.0,
+          -1.0
+        ]
+      ],
+      "w": [
+        [
+          0.05064844440080913,
+          0.0
+        ],
+        [
+          0.0,
+          0.08938338998030598
+        ]
+      ],
+      "prediction": [
+        [
+          0.40518755520647304,
+          0.08938338998030598
+        ],
+        [
+          -0.40518755520647304,
+          0.08938338998030598
+        ],
+        [
+          0.40518755520647304,
+          -0.08938338998030598
+        ],
+        [
+          -0.40518755520647304,
+          -0.08938338998030598
+        ]
+      ],
+      "before": 8.0,
+      "inside": 1.0158621706280022,
+      "response": 4.5331415075636405,
+      "loss": 0.591512227462506
+    }
+  ],
+  "target": [
+    [
+      1.0,
+      1.0
+    ],
+    [
+      -1.0,
+      1.0
+    ],
+    [
+      1.0,
+      -1.0
+    ],
+    [
+      -1.0,
+      -1.0
+    ]
+  ]
+}
+,lab=document.getElementById('trial'),buttons=lab.querySelectorAll('button');
+ function draw(idx){
+  const pair=data.cases.slice(idx*2,idx*2+2);
+  let svg='<g stroke="#37526b" stroke-width="2">';
+  for(let i=0;i<=4;i++){
+   let x=124+i*76,y=362-i*76;
+   svg+='<path d="M'+x+' 58 V362 M124 '+y+' H428"/>';
+  }
+  svg+='</g><g font-size="23" font-weight="600" fill="#fff"><text x="50" y="50">모양</text><text x="463" y="370">색</text><text x="103" y="396">0</text><text x="420" y="396">1</text><text x="96" y="65">1</text><circle cx="428" cy="58" r="10" fill="white"/><text x="456" y="65">목표 (1, 1)</text>';
+  pair.forEach((c,i)=>{
+    const x=124+304*c.prediction[0][0],y=362-304*c.prediction[0][1],clr=i?'#ffcf70':'#57d8ff';
+    svg+='<path stroke="'+clr+'" stroke-width="3" stroke-dasharray="7 7" d="M'+x+' '+y+' L428 58"/><circle cx="'+x+'" cy="'+y+'" r="'+(i?8:15)+'" fill="'+clr+'"/><circle cx="509" cy="'+(193+i*61)+'" r="10" fill="'+clr+'"/><text x="538" y="'+(200+i*61)+'">'+(i?'켬':'끔')+'</text>';
+    lab.querySelectorAll("strong")[i].textContent=c.response.toFixed(2)+'배';
+    lab.querySelectorAll('.pair p')[i].textContent='오차 '+c.loss.toFixed(3);
+  });
+  lab.querySelector("svg").innerHTML=svg+'</g>';
+  lab.querySelector(".detail").textContent=idx?'출력 비율은 1에 가까워졌지만, 이번 한 번의 학습에서는 평균 제곱 오차가 더 큽니다.':'입력 두 방향의 크기가 같습니다. 보정한 쪽과 끈 쪽의 결과가 겹칩니다.';
+  buttons.forEach((b,i)=>b.setAttribute('aria-pressed',String(idx===i)));
+ }
+ buttons.forEach((b,i)=>b.onclick=()=>draw(i));draw(2);
+})();
+</script><figure>
+<a href="../media/vision/toner-geometry/figure-3.png"><img width="3000" height="1750" loading="lazy" src="../media/vision/toner-geometry/figure-3.png" alt="색을 네 배로 바꿨을 때 첫 사과의 두 출력과 네 사과 전체 오차" style="display:block;width:100%;height:auto"></a>
+<figcaption><span class="tag">FIG. 03</span>수치는 반올림했다. 출력 비율은 반올림 전의 값으로 계산했다.　<a href="../media/vision/toner-geometry/figure-3.png" download>원본 PNG</a></figcaption>
+</figure><p>색 점수 4배에서 첫 사과의 목표는 (1, 1)이다. 보정을 켜면 비율은 4.02배에서 2.79배로 줄지만 두 출력 모두 1에서 더 멀어진다. 한 번의 학습에서 오차가 커진 결과만으로 긴 훈련의 성능을 판단할 수 없다. 여덟 조건을 저자 공개 코드의 CPU 기준 구현과 대조했을 때 가중치 원소별 최대 차이는 0.000001 미만이었다.</p>
+</section>
+<section><h2><span class="n">04</span> 토큰 수와 학습 시간을 따로 보자</h2>
+<p>논문에서 Marin 1.2B, 배치 400만 토큰 조건의 MuonT는 목표 검증 손실까지 필요한 토큰을 13% 줄이는 것으로 추정됐다. 반면 똑같이 241억 6천만 토큰을 학습한 시간은 Muon 15시간 53분, MuonT 16시간 10분이었다.</p>
+<p>H200 여덟 장을 사용했고 두 방법을 각각 한 번 측정했다. 실행 날짜와 코드 버전도 달랐다. 추정한 토큰 절감률을 그대로 시간 절감률로 읽을 수 없는 이유다. <a href='spar-agreement.html'>81편 답변 위험도 실험</a></p>
+</section>
+
+<section id="downloads"><h2><span class="n">05</span> 본편과 실험 자료</h2>
+<p><a href="../media/vision/toner-geometry/overview.mp4" download>본편 MP4</a> · <a href="../media/vision/toner-geometry/ko.vtt" download>한국어 자막</a> · <a href="../media/vision/toner-geometry/script.txt" download>시간표 대본</a></p>
+<p><a href="../media/vision/toner-geometry/notes.pdf" download>도판과 해설 PDF</a> · <a href="../media/vision/toner-geometry/experiment.zip" download>실험 코드와 측정값 ZIP</a></p>
+</section>
+
+  <footer>
+    <h2>더 읽을거리</h2>
+    <ul>
+      <li><a href="https://arxiv.org/abs/2612.47176">Toner: Improving Muon and AdamW with Input Geometry</a> · 사전 공개 논문</li>
+      <li><a href="https://arxiv.org/html/2612.47176v1#S4.T1">표 1 · 같은 양을 학습하는 데 든 시간과 메모리</a></li>
+      <li><a href="https://github.com/mohamad-amin/Toner/blob/90a2a6775c89aee0ccd71b8cc446788fab6853ac/src/toner/reference.py">저자 공식 MuonT 기준 구현 · 고정 버전</a></li>
+    </ul>
+    <p class="colophon">AI Concepts Archive · 자동 생성 학습 노트 · 2027-01-01</p>
+  </footer>
+
+</div>
