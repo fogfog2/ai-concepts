@@ -593,16 +593,18 @@
       "hasVideo": true
     },
     {
+      "hasLab": true,
       "title": "Super-Resolution",
-      "subtitle": "없는 픽셀을 지어내는 일",
+      "subtitle": "온디바이스 화질 향상과 영상 초해상도",
       "stage": "train",
-      "summary": "픽셀 오차를 줄이면 여러 답의 평균이 되어 흐려진다. 목표를 바꾼 과정과 그 대가.",
-      "updated": "2026-08-11",
+      "summary": "RAW 연사, 모바일 NPU의 INT8 확대, 경량 확산 모델을 비교한다. NanoVSR 실험에서 딸기 씨 주변의 복원 오차와 대기 시간을 확인한다.",
+      "updated": "2027-01-01",
       "slug": "super-resolution",
       "tags": [
         "vision",
         "enhance",
-        "generative"
+        "generative",
+        "on-device"
       ],
       "url": "docs/super-resolution.html",
       "local": true,
@@ -2057,21 +2059,6 @@
       "url": "docs/pyramidal-lk.html",
       "local": true,
       "hasVideo": true
-    },
-    {
-      "title": "온디바이스 손 관절 추적",
-      "subtitle": "가려진 손끝도 믿을 수 있을까?",
-      "stage": "detect",
-      "summary": "손 관절 21점과 사과를 한 기기에서 검출하고, 가림에 따른 위치 변화와 병렬 처리 시간을 측정했습니다.",
-      "updated": "2026-12-26",
-      "slug": "hand-tracking",
-      "tags": [
-        "vision",
-        "detection"
-      ],
-      "url": "https://fogfog2.github.io/ai-concepts/docs/hand-tracking.html",
-      "local": false,
-      "hasVideo": false
     },
     {
       "title": "지역 특징과 매칭",
