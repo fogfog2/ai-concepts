@@ -1425,6 +1425,22 @@
       "hasVideo": true
     },
     {
+      "hasLab": true,
+      "title": "SEU-Mem 영상 기억",
+      "subtitle": "여덟 번째 딸기 상자, 초록 스티커는 어느 쪽이었을까?",
+      "stage": "apply",
+      "summary": "딸기 상자 22개를 같은 448토큰으로 기억하도록 하고, 초록 스티커의 크기와 등장 순서에 따라 좌우를 구별하는지 확인했습니다.",
+      "updated": "2026-12-31",
+      "slug": "seu-memory",
+      "tags": [
+        "vision",
+        "efficiency"
+      ],
+      "url": "docs/seu-memory.html",
+      "local": true,
+      "hasVideo": true
+    },
+    {
       "title": "RAG",
       "subtitle": "모델 밖에 기억을 두다",
       "stage": "apply",
