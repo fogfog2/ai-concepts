@@ -1393,6 +1393,22 @@
       "hasVideo": false
     },
     {
+      "hasLab": true,
+      "title": "Qwen-Image-3.5 연속 편집",
+      "subtitle": "도장 색만 바꾸면 다른 픽셀은 그대로일까?",
+      "stage": "apply",
+      "summary": "직전 결과를 다시 입력하는 방법을 설명하고, 공개 야간 포스터 두 장에서 도장 밖의 RGB 차이를 직접 셉니다.",
+      "updated": "2026-12-31",
+      "slug": "qwen-iterative-edit",
+      "tags": [
+        "vision",
+        "generative"
+      ],
+      "url": "docs/qwen-iterative-edit.html",
+      "local": true,
+      "hasVideo": true
+    },
+    {
       "title": "RAG",
       "subtitle": "모델 밖에 기억을 두다",
       "stage": "apply",
